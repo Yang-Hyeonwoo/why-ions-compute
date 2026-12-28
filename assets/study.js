@@ -2366,8 +2366,8 @@
         return;
       }
       var p = new URL(a.getAttribute("href"), location.href).pathname.replace(/index\.html$/, "");
-      // 하위 폴더 탭(예: 프로젝트)은 그 안의 모든 페이지에서 강조
-      var on = p === here || (/\/[^/]+\/$/.test(p) && here.indexOf(p) === 0);
+      // 메뉴에 바로 걸린 링크는 홈뿐이다. 공개 주소가 하위 폴더(/why-ions-compute/)라 앞부분만 견주면 모든 페이지에서 홈이 강조된다
+      var on = p === here;
       a.classList.toggle("active", on);
       if (on) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
