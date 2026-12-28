@@ -2350,6 +2350,21 @@
     // 위 메뉴: 지금 페이지만 강조 (Quarto가 모든 페이지에서 '홈'을 강조하는 문제)
     var here = location.pathname.replace(/index\.html$/, "");
     document.querySelectorAll(".navbar a.nav-link[href]").forEach(function (a) {
+      if (a.classList.contains("dropdown-toggle")) {
+        // 펼침 메뉴: 안의 항목이 지금 페이지이거나, 그 묶음에 딸린 폴더(Day·프로젝트 → 학습)일 때만 강조
+        var hit = false;
+        ((a.parentNode && a.parentNode.querySelectorAll(".dropdown-item[href]")) || []).forEach(function (it) {
+          var q = new URL(it.getAttribute("href"), location.href).pathname.replace(/index\.html$/, "");
+          var same = q === here;
+          it.classList.toggle("active", same);
+          if (same) it.setAttribute("aria-current", "page");
+          else it.removeAttribute("aria-current");
+          if (same || (/\/projects\/$/.test(q) && here.indexOf(q) === 0)) hit = true;
+          if (/\/plan\.html$/.test(q) && here.indexOf(q.replace(/plan\.html$/, "days/")) === 0) hit = true;
+        });
+        a.classList.toggle("active", hit);
+        return;
+      }
       var p = new URL(a.getAttribute("href"), location.href).pathname.replace(/index\.html$/, "");
       // 하위 폴더 탭(예: 프로젝트)은 그 안의 모든 페이지에서 강조
       var on = p === here || (/\/[^/]+\/$/.test(p) && here.indexOf(p) === 0);
@@ -4809,7 +4824,7 @@
         var k = c.dataset.kind;
         var ok =
           (!f.kind || (f.kind === "other" ? k !== "review" && k !== "article" : k === f.kind)) &&
-          (!f.topic || c.dataset.topic === f.topic) &&
+          (!f.topic || c.dataset.topic.split(" ").indexOf(f.topic) >= 0) &&
           (!f.lab || c.dataset.lab.split("|").indexOf(f.lab) >= 0) &&
           terms.every(function (t) {
             return c.dataset.hay.indexOf(t) >= 0;

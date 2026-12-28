@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>정류와 기억 – Why Ions Compute?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../junctions/reading.html" rel="prev">
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-38b12a2c769cbf7df2ce7c55208cb0ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 2,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+  // 2026-11-03: 저장된 글자 크기를 그리기 전에 적용 (탭을 누를 때 글자가 잠깐 커졌다 돌아오는 깜빡임 방지)
+  try { var f = parseInt(localStorage.getItem('study-fs') || '2', 10); if (f >= 1 && f <= 4) document.documentElement.classList.add('study-fs-' + f); } catch (e) {}
+</script>
+<meta name="theme-color" content="#ffffff">
+<!-- 2026-11-02: 본문 글꼴은 Pretendard(study.css)라서 쓰지 않던 Noto Sans KR 내려받기를 뺐다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script>
+  // 사이트를 GitHub에 공개한 뒤 giscus 설정값을 넣으면 각 페이지 아래에 댓글창이 켜진다.
+  // https://giscus.app 에서 저장소를 고르면 아래 네 값이 나온다.
+  window.STUDY_CONFIG = {
+    giscus: null
+    // giscus: { repo: "아이디/저장소", repoId: "...", category: "Comments", categoryId: "..." }
+  };
+</script>
+
+
+<link rel="stylesheet" href="../assets/study.css">
+<link rel="stylesheet" href="../assets/projects.css">
+<link rel="stylesheet" href="../assets/apple.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed research-page quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Why Ions Compute?</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="검색"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="탐색 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">홈</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">이온 접합</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../junctions/index.html">
+ <span class="dropdown-text">개요</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/basics.html">
+ <span class="dropdown-text">접합의 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/history.html">
+ <span class="dropdown-text">연구의 흐름</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/mechanisms.html">
+ <span class="dropdown-text">왜 정류하나</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/open-questions.html">
+ <span class="dropdown-text">남은 문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/reading.html">
+ <span class="dropdown-text">읽기 순서</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../questions/rectification-memory.html">
+ <span class="dropdown-text">두 축의 질문: 정류와 기억</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">레저버 컴퓨팅</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../research.html">
+ <span class="dropdown-text">연구 개요</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../roadmap.html">
+ <span class="dropdown-text">로드맵 본문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../roadmap-qa.html">
+ <span class="dropdown-text">1장 질문과 답</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../roadmap-proposal.html">
+ <span class="dropdown-text">발표 준비</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../signals/emg.html">
+ <span class="dropdown-text">근전도(EMG)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../signals/emg-fatigue.html">
+ <span class="dropdown-text">근전도 · 컨셉 A: 피로 시계</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../questions/rectification-memory.html">
+ <span class="dropdown-text">두 축의 질문: 정류와 기억</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">학습</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../plan.html">
+ <span class="dropdown-text">커리큘럼</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/reading.html">
+ <span class="dropdown-text">이온 접합 읽기 순서</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/index.html">
+ <span class="dropdown-text">프로젝트</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">자료</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../papers.html">
+ <span class="dropdown-text">논문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notes.html">
+ <span class="dropdown-text">연구 노트</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ledger/terms.html">
+ <span class="dropdown-text">용어 사전</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../questions/rectification-memory.html">두 축의 질문: 정류와 기억</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">이온 접합 개요</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">접합의 기초</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">연구의 흐름</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/mechanisms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">왜 정류하나</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/open-questions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">남은 문제</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">읽기 순서</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../questions/rectification-memory.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">두 축의 질문: 정류와 기억</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">이 페이지</h2>
+   
+  <ul class="collapse">
+  <li><a href="#why" id="toc-why" class="nav-link active" data-scroll-target="#why">왜 이런 질문이 생기나</a></li>
+  <li><a href="#three" id="toc-three" class="nav-link" data-scroll-target="#three">정류, 이완, 기억은 서로 다른 측정이다</a></li>
+  <li><a href="#trap-resistance" id="toc-trap-resistance" class="nav-link" data-scroll-target="#trap-resistance">함정 하나: 저항 하나가 둘을 함께 키운다</a></li>
+  <li><a href="#trap-diode" id="toc-trap-diode" class="nav-link" data-scroll-target="#trap-diode">함정 둘: 다이오드와 축전기만으로도 된다</a></li>
+  <li><a href="#evidence" id="toc-evidence" class="nav-link" data-scroll-target="#evidence">무엇이 보이면 답에 가까워지나</a></li>
+  <li><a href="#now" id="toc-now" class="nav-link" data-scroll-target="#now">지금 아는 것</a></li>
+  <li><a href="#check" id="toc-check" class="nav-link" data-scroll-target="#check">스스로 확인</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">정류와 기억</h1>
+<p class="subtitle lead">정류가 강한 접합일수록 이전 신호를 더 잘 기억할까?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="unit-head">
+<p><strong>이 페이지의 질문</strong> 정류가 강한 접합일수록 이전 신호를 더 잘 기억할까? 더 정확히는, <span class="key">정류를 만드는 과정과 기억을 만드는 과정은 같은 과정인가?</span></p>
+<p><strong>왜 묻나</strong> 이온 접합과 레저버 컴퓨팅 두 축이 같은 소자에서 만나는 자리입니다.</p>
+<p><strong>한 줄 그림</strong> 정류 = 방향의 차이 · 이완 = 남는 시간 · 기억 = 맞힐 수 있는 과거</p>
+<p><strong>꼭 가져갈 것</strong> <span class="key">정류비와 응답 시간이 함께 커져도 같은 과정이라는 증거가 되지 않는다. 저항 하나가 둘을 함께 키울 수 있다.</span></p>
+</div>
+<section id="why" class="level2">
+<h2 class="anchored" data-anchor-id="why">왜 이런 질문이 생기나</h2>
+<p><strong>상황.</strong> 이온 접합에 정방향 펄스를 주면 이온이 접합에 쌓이고, 펄스가 끝난 뒤 천천히 빠집니다. 이온 접합 연구에서는 이 느림이 문제입니다. 다이오드가 늦게 꺼지기 때문입니다. <span class="key">레저버 컴퓨팅에서는 같은 느림이 쓸모입니다.</span> 앞선 입력의 흔적이 남아야 순서와 간격을 구별할 수 있습니다.</p>
+<p>그래서 이런 생각이 듭니다. "이온을 강하게 막는 접합이 흔적도 오래 남기지 않을까?" 그럴듯하지만, 확인하려면 먼저 세 가지를 나누어야 합니다.</p>
+</section>
+<section id="three" class="level2">
+<h2 class="anchored" data-anchor-id="three">정류, 이완, 기억은 서로 다른 측정이다</h2>
+<figure class="rv-fig figure">
+<!-- JX:meas3 -->
+<svg class="rv-svg" viewbox="0 0 720 330" role="img" aria-label="정류는 같은 크기의 양과 음의 전압에서 전류를 비교하고, 이완은 펄스를 끊은 뒤 전류의 감쇠를 보고, 기억은 지금의 전류로 몇 칸 전 입력을 맞히는 정도를 잰다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">같은 소자에서 따로 재는 세 가지</text><rect x="16.0" y="44.0" width="222.0" height="250.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="30.0" y="70.0" font-size="16" fill="#0e8a83" font-weight="800">정류</text><text x="30.0" y="91.0" font-size="12.5" fill="#2b2f36">어느 방향으로 더 흐르나</text><line x1="38.0" y1="192.0" x2="216.0" y2="192.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><rect x="66.0" y="122.0" width="42.0" height="70.0" rx="3" fill="#0e8a83"></rect><rect x="146.0" y="192.0" width="42.0" height="9.0" rx="2" fill="#0e8a83"></rect><text x="87.0" y="116.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="middle">+V</text><text x="167.0" y="184.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="middle">−V</text><text x="127.0" y="240.0" font-size="12.5" fill="#5f6368" text-anchor="middle">전류의 크기</text><text x="30.0" y="264.0" font-size="12.5" fill="#2b2f36">같은 크기의 +V와 −V에서,</text><text x="30.0" y="283.0" font-size="12.5" fill="#2b2f36">정한 시점의 전류를 비교한다.</text><rect x="249.0" y="44.0" width="222.0" height="250.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="263.0" y="70.0" font-size="16" fill="#a86a12" font-weight="800">이완</text><text x="263.0" y="91.0" font-size="12.5" fill="#2b2f36">흔적이 얼마나 오래 남나</text><line x1="271.0" y1="202.0" x2="449.0" y2="202.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><rect x="281" y="112" width="24" height="90" fill="#fdf3da"></rect><polyline points="271.0,202.0 281.0,202.0 283.0,128.0 305.0,136.0 305.0,158.0 310.8,163.9 316.7,168.9 322.5,173.3 328.3,177.2 334.2,180.5 340.0,183.3 345.8,185.8 351.7,188.0 357.5,189.8 363.3,191.5 369.2,192.9 375.0,194.1 380.8,195.1 386.7,196.0 392.5,196.8 398.3,197.5 404.2,198.1 410.0,198.6 415.8,199.1 421.7,199.5 427.5,199.8 433.3,200.1 439.2,200.4 445.0,200.6" fill="none" stroke="#a86a12" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="293.0" y="122.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="middle">펄스</text><text x="355.0" y="162.0" font-size="12.5" fill="#1d1d1f">0 V에서 감쇠</text><text x="360.0" y="240.0" font-size="12.5" fill="#5f6368" text-anchor="middle">시간 →</text><text x="263.0" y="264.0" font-size="12.5" fill="#2b2f36">펄스를 끊고 0 V로 둔 뒤</text><text x="263.0" y="283.0" font-size="12.5" fill="#2b2f36">전류가 줄어드는 모양을 본다.</text><rect x="482.0" y="44.0" width="222.0" height="250.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="496.0" y="70.0" font-size="16" fill="#2b59c3" font-weight="800">기억</text><text x="496.0" y="91.0" font-size="12.5" fill="#2b2f36">과거의 입력을 맞힐 수 있나</text><line x1="504.0" y1="202.0" x2="682.0" y2="202.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="504.0" y1="112.0" x2="504.0" y2="202.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><rect x="516.0" y="127.1" width="19.0" height="74.9" rx="2" fill="#2b59c3"></rect><rect x="543.0" y="138.0" width="19.0" height="64.0" rx="2" fill="#2b59c3"></rect><rect x="570.0" y="158.3" width="19.0" height="43.7" rx="2" fill="#2b59c3"></rect><rect x="597.0" y="178.6" width="19.0" height="23.4" rx="2" fill="#2b59c3"></rect><rect x="624.0" y="191.9" width="19.0" height="10.1" rx="2" fill="#2b59c3"></rect><rect x="651.0" y="198.1" width="19.0" height="3.9" rx="2" fill="#2b59c3"></rect><text x="582.0" y="122.0" font-size="12.5" fill="#5f6368">맞힌 정도</text><text x="593.0" y="240.0" font-size="12.5" fill="#5f6368" text-anchor="middle">몇 칸 전의 입력인가 →</text><text x="496.0" y="264.0" font-size="12.5" fill="#2b2f36">지금의 전류만으로 몇 칸 전의</text><text x="496.0" y="283.0" font-size="12.5" fill="#2b2f36">입력을 얼마나 맞히는지 잰다.</text><text x="16.0" y="318.0" font-size="12.5" fill="#5f6368">모양만 보인 개념도 · 실제 자료가 아니다</text></svg>
+<!-- /JX:meas3 -->
+<figcaption><b>그림 1. 따로 재는 세 가지.</b> 정류는 방향, 이완은 시간, 기억은 과거를 맞히는 능력이다. 셋 가운데 하나를 쟀다고 나머지를 안 것이 아니다.</figcaption>
+</figure>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>정류</th>
+<th>이완</th>
+<th>기억</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>묻는 것</td>
+<td>어느 방향으로 더 흐르나</td>
+<td>흔적이 얼마나 오래 남나</td>
+<td>지금 전류로 과거 입력을 맞힐 수 있나</td>
+</tr>
+<tr class="even">
+<td>재는 값</td>
+<td>정류비</td>
+<td>응답 시간 τ</td>
+<td>기억 용량(memory capacity), 순서 구별의 정확도</td>
+</tr>
+<tr class="odd">
+<td>이것만으로 모르는 것</td>
+<td>흔적이 남는지</td>
+<td>남은 흔적이 입력을 구별하는지</td>
+<td>무엇이 흔적을 남겼는지</td>
+</tr>
+</tbody>
+</table>
+<p>τ가 길다고 기억이 좋은 것도 아닙니다. 너무 느리면 새 입력과 옛 입력이 한데 뭉칩니다. 이 점은 <a href="../roadmap.html">연구 로드맵</a>에서 자세히 다룹니다.</p>
+</section>
+<section id="trap-resistance" class="level2">
+<h2 class="anchored" data-anchor-id="trap-resistance">함정 하나: 저항 하나가 둘을 함께 키운다</h2>
+<p>접합을 막 속의 저항과, 저항·축전기가 나란한 접합으로 단순하게 그려 봅니다. 그리고 역방향에서 접합의 저항만 키웁니다.</p>
+<figure class="rv-fig figure">
+<!-- JX:rjc -->
+<svg class="rv-svg" viewbox="0 0 720 396" role="img" aria-label="막 속 저항 1 MΩ과, 저항과 1 µF 축전기가 나란한 접합을 이은 회로. 역방향 접합 저항을 키우면 정류비가 1에서 92로 늘고, 0 V로 이어 둔 응답 시간은 1초에서 멈추며, 회로를 끊어 두면 100초까지 는다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">접합 저항 하나만 키워도 정류비와 응답 시간이 함께 변한다</text><text x="16.0" y="60.0" font-size="14" fill="#1d1d1f" font-weight="800">가정한 회로</text><line x1="24.0" y1="112.0" x2="48.0" y2="112.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><rect x="48.0" y="99.0" width="62.0" height="26.0" rx="3" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"></rect><text x="79.0" y="91.0" font-size="12.5" fill="#2b2f36" font-weight="700" text-anchor="middle">막 속 1 MΩ</text><line x1="110.0" y1="112.0" x2="132.0" y2="112.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="132.0" y1="84.0" x2="132.0" y2="144.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="212.0" y1="84.0" x2="212.0" y2="144.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="212.0" y1="112.0" x2="232.0" y2="112.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="132.0" y1="84.0" x2="144.0" y2="84.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><rect x="144.0" y="71.0" width="56.0" height="26.0" rx="3" fill="#e6f4f2" stroke="#0e8a83" stroke-width="1.8"></rect><line x1="200.0" y1="84.0" x2="212.0" y2="84.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="132.0" y1="144.0" x2="167.0" y2="144.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="167.0" y1="132.0" x2="167.0" y2="156.0" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round"></line><line x1="176.0" y1="132.0" x2="176.0" y2="156.0" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round"></line><line x1="176.0" y1="144.0" x2="212.0" y2="144.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><text x="172.0" y="89.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">접합</text><text x="172.0" y="174.0" font-size="12.5" fill="#2b2f36" font-weight="700" text-anchor="middle">1 µF</text><text x="16.0" y="206.0" font-size="12.5" fill="#2b2f36">접합의 저항은 정방향에서</text><text x="16.0" y="225.0" font-size="12.5" fill="#2b2f36">0.1 MΩ로 고정하고, 역방향의</text><text x="16.0" y="244.0" font-size="12.5" fill="#2b2f36">값만 0.1에서 100 MΩ까지</text><text x="16.0" y="263.0" font-size="12.5" fill="#2b2f36">키웠다.</text><text x="272.0" y="56.0" font-size="12.5" fill="#0e8a83" font-weight="700">정류비 (배)</text><line x1="316.0" y1="158.0" x2="660.0" y2="158.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="162.5" font-size="12.5" fill="#5f6368" text-anchor="end">1</text><line x1="316.0" y1="115.0" x2="660.0" y2="115.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="119.5" font-size="12.5" fill="#5f6368" text-anchor="end">10</text><line x1="316.0" y1="72.0" x2="660.0" y2="72.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="76.5" font-size="12.5" fill="#5f6368" text-anchor="end">100</text><polyline points="316.0,158.0 321.7,157.8 327.5,157.6 333.2,157.3 338.9,157.0 344.7,156.7 350.4,156.4 356.1,156.0 361.9,155.6 367.6,155.1 373.3,154.6 379.1,154.1 384.8,153.5 390.5,152.9 396.3,152.2 402.0,151.4 407.7,150.6 413.5,149.8 419.2,148.9 424.9,147.9 430.7,146.8 436.4,145.7 442.1,144.6 447.9,143.3 453.6,142.0 459.3,140.7 465.1,139.3 470.8,137.8 476.5,136.3 482.3,134.8 488.0,133.1 493.7,131.5 499.5,129.8 505.2,128.1 510.9,126.3 516.7,124.5 522.4,122.6 528.1,120.8 533.9,118.9 539.6,116.9 545.3,115.0 551.1,113.0 556.8,111.1 562.5,109.1 568.3,107.0 574.0,105.0 579.7,103.0 585.5,100.9 591.2,98.9 596.9,96.8 602.7,94.7 608.4,92.6 614.1,90.5 619.9,88.4 625.6,86.3 631.3,84.2 637.1,82.1 642.8,80.0 648.5,77.8 654.3,75.7 660.0,73.6" fill="none" stroke="#0e8a83" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="272.0" y="190.0" font-size="12.5" fill="#1d1d1f" font-weight="700">흔적이 줄어드는 시간 τ (s)</text><line x1="316.0" y1="316.0" x2="660.0" y2="316.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="320.5" font-size="12.5" fill="#5f6368" text-anchor="end">0.01</text><line x1="316.0" y1="288.5" x2="660.0" y2="288.5" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="293.0" font-size="12.5" fill="#5f6368" text-anchor="end">0.1</text><line x1="316.0" y1="261.0" x2="660.0" y2="261.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="265.5" font-size="12.5" fill="#5f6368" text-anchor="end">1</text><line x1="316.0" y1="233.5" x2="660.0" y2="233.5" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="238.0" font-size="12.5" fill="#5f6368" text-anchor="end">10</text><line x1="316.0" y1="206.0" x2="660.0" y2="206.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="308.0" y="210.5" font-size="12.5" fill="#5f6368" text-anchor="end">100</text><polyline points="316.0,288.5 321.7,287.1 327.5,285.8 333.2,284.4 338.9,283.0 344.7,281.6 350.4,280.2 356.1,278.9 361.9,277.5 367.6,276.1 373.3,274.8 379.1,273.4 384.8,272.0 390.5,270.6 396.3,269.2 402.0,267.9 407.7,266.5 413.5,265.1 419.2,263.8 424.9,262.4 430.7,261.0 436.4,259.6 442.1,258.2 447.9,256.9 453.6,255.5 459.3,254.1 465.1,252.8 470.8,251.4 476.5,250.0 482.3,248.6 488.0,247.2 493.7,245.9 499.5,244.5 505.2,243.1 510.9,241.8 516.7,240.4 522.4,239.0 528.1,237.6 533.9,236.2 539.6,234.9 545.3,233.5 551.1,232.1 556.8,230.8 562.5,229.4 568.3,228.0 574.0,226.6 579.7,225.2 585.5,223.9 591.2,222.5 596.9,221.1 602.7,219.8 608.4,218.4 614.1,217.0 619.9,215.6 625.6,214.2 631.3,212.9 637.1,211.5 642.8,210.1 648.5,208.8 654.3,207.4 660.0,206.0" fill="none" stroke="#2b59c3" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"></polyline><polyline points="316.0,289.6 321.7,288.4 327.5,287.2 333.2,286.0 338.9,284.8 344.7,283.6 350.4,282.4 356.1,281.3 361.9,280.2 367.6,279.1 373.3,278.0 379.1,277.0 384.8,276.0 390.5,275.0 396.3,274.1 402.0,273.2 407.7,272.3 413.5,271.5 419.2,270.7 424.9,270.0 430.7,269.3 436.4,268.6 442.1,268.0 447.9,267.4 453.6,266.8 459.3,266.3 465.1,265.9 470.8,265.4 476.5,265.0 482.3,264.6 488.0,264.3 493.7,264.0 499.5,263.7 505.2,263.4 510.9,263.2 516.7,263.0 522.4,262.8 528.1,262.6 533.9,262.4 539.6,262.3 545.3,262.1 551.1,262.0 556.8,261.9 562.5,261.8 568.3,261.7 574.0,261.7 579.7,261.6 585.5,261.5 591.2,261.5 596.9,261.4 602.7,261.4 608.4,261.3 614.1,261.3 619.9,261.3 625.6,261.2 631.3,261.2 637.1,261.2 642.8,261.2 648.5,261.1 654.3,261.1 660.0,261.1" fill="none" stroke="#a86a12" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="510.8" y="217.6" font-size="12.5" fill="#2b59c3" font-weight="700" text-anchor="end">회로를 끊어 두면</text><text x="568.7" y="282.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="middle">0 V로 이어 두면: 1초에서 멈춤</text><circle cx="316.0" cy="158.0" r="4" fill="#0e8a83"></circle><circle cx="316.0" cy="289.6" r="4" fill="#a86a12"></circle><circle cx="316.0" cy="288.5" r="3.6" fill="#2b59c3"></circle><line x1="316.0" y1="316.0" x2="316.0" y2="321.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="316.0" y="337.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1</text><circle cx="430.7" cy="146.8" r="4" fill="#0e8a83"></circle><circle cx="430.7" cy="269.3" r="4" fill="#a86a12"></circle><circle cx="430.7" cy="261.0" r="3.6" fill="#2b59c3"></circle><line x1="430.7" y1="316.0" x2="430.7" y2="321.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="430.7" y="337.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1</text><circle cx="545.3" cy="115.0" r="4" fill="#0e8a83"></circle><circle cx="545.3" cy="262.1" r="4" fill="#a86a12"></circle><circle cx="545.3" cy="233.5" r="3.6" fill="#2b59c3"></circle><line x1="545.3" y1="316.0" x2="545.3" y2="321.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="545.3" y="337.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10</text><circle cx="660.0" cy="73.6" r="4" fill="#0e8a83"></circle><circle cx="660.0" cy="261.1" r="4" fill="#a86a12"></circle><circle cx="660.0" cy="206.0" r="3.6" fill="#2b59c3"></circle><line x1="660.0" y1="316.0" x2="660.0" y2="321.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="660.0" y="337.0" font-size="12.5" fill="#5f6368" text-anchor="middle">100</text><text x="488.0" y="358.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">역방향에서 접합의 저항 (MΩ, 로그 눈금)</text><text x="16.0" y="384.0" font-size="12.5" fill="#5f6368">회로 계산 · 정류비 = 충전이 끝난 뒤 같은 크기의 ±전압에서 전류의 비 · 재료에서 잰 값이 아니다</text></svg>
+<!-- /JX:rjc -->
+<figcaption><b>그림 2. 저항 하나를 바꿨을 때.</b> 주황은 펄스 뒤에 두 전극을 0 V로 이어 둔 경우, 파랑은 회로를 끊어 둔 경우다. 전류를 재는 실험은 대개 주황에 해당한다.</figcaption>
+</figure>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>역방향 접합 저항</th>
+<th>정류비</th>
+<th>τ: 0 V로 이어 둠</th>
+<th>τ: 회로를 끊음</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1 MΩ</td>
+<td>1.0</td>
+<td>0.09초</td>
+<td>0.1초</td>
+</tr>
+<tr class="even">
+<td>1 MΩ</td>
+<td>1.8</td>
+<td>0.5초</td>
+<td>1초</td>
+</tr>
+<tr class="odd">
+<td>10 MΩ</td>
+<td>10</td>
+<td>0.91초</td>
+<td>10초</td>
+</tr>
+<tr class="even">
+<td>100 MΩ</td>
+<td>92</td>
+<td>0.99초</td>
+<td>100초</td>
+</tr>
+</tbody>
+</table>
+<p><strong>읽는 법은 둘입니다.</strong></p>
+<ul>
+<li>정류비와 τ가 함께 커졌지만 원인은 저항 하나입니다. <span class="key">둘이 함께 움직였다는 것만으로 "정류의 과정이 기억을 만든다"고 할 수 없습니다.</span></li>
+<li>함께 커지는 정도는 <strong>재는 방법</strong>에 달려 있습니다. 0 V로 이어 두면 쌓인 전하가 막 속의 저항으로도 빠지므로 τ가 1초에서 멈춥니다. 정류비가 10에서 92로 커지는 동안 τ는 거의 그대로입니다. 회로를 끊어 두면 접합으로만 빠지므로 τ가 계속 길어집니다.</li>
+</ul>
+<p>그래서 응답 시간을 적을 때는 펄스가 끝난 뒤 소자를 어떻게 두었는지도 함께 적습니다.</p>
+<p><strong>실제 접합에서도 전압이 시간을 바꿉니다.</strong> <a href="../papers.html#p-10-1126-sciadv-aea5656">Y. M. Kim 2025</a>가 보고한 접합의 저항과 용량을 곱하면 다음과 같습니다 <span class="tag tag-interp">계산</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>걸어 둔 전압</th>
+<th>저항 × 용량</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+2 V (정방향)</td>
+<td>30.9 kΩ × 3.3 µF ≈ 0.10초</td>
+</tr>
+<tr class="even">
+<td>0 V</td>
+<td>100.6 kΩ × 22.1 µF ≈ 2.2초</td>
+</tr>
+<tr class="odd">
+<td>−1 V (역방향)</td>
+<td>153.8 kΩ × 298 µF ≈ 46초</td>
+</tr>
+</tbody>
+</table>
+<p>같은 소자인데 막는 방향으로 걸어 둘수록 시간이 길어집니다. 논문은 기억을 재지 않았으므로 여기서 말할 수 있는 것은 접합의 시간까지입니다. 저항과 용량은 임피던스에 회로를 맞춰 얻은 값이고, 역방향의 봉우리는 매우 낮은 주파수에 있어 불확실성이 큽니다.</p>
+</section>
+<section id="trap-diode" class="level2">
+<h2 class="anchored" data-anchor-id="trap-diode">함정 둘: 다이오드와 축전기만으로도 된다</h2>
+<p>이온이 전혀 없는 회로를 생각해 봅니다. 다이오드는 정방향 펄스만 통과시키고, 축전기는 전하를 담고, 저항은 천천히 흘려보냅니다.</p>
+<figure class="rv-fig figure">
+<!-- JX:diode -->
+<svg class="rv-svg" viewbox="0 0 720 346" role="img" aria-label="다이오드, 축전기, 저항으로 된 회로에 같은 수의 펄스를 다른 시점에 넣은 결과. 마지막 펄스 직전의 전압이 A는 0.56, B는 0.23로 다르다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">다이오드와 축전기만으로도 정류하고, 앞선 입력도 남는다</text><text x="16.0" y="58.0" font-size="14" fill="#1d1d1f" font-weight="800">부품 셋</text><text x="24.0" y="86.0" font-size="12.5" fill="#5f6368">입력</text><line x1="24.0" y1="96.0" x2="62.0" y2="96.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><path d="M62,85 L62,107 L82,96 Z" fill="#e6f4f2" stroke="#0e8a83" stroke-width="1.8"></path><line x1="83.0" y1="85.0" x2="83.0" y2="107.0" stroke="#0e8a83" stroke-width="2.4" stroke-linecap="round"></line><line x1="83.0" y1="96.0" x2="184.0" y2="96.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><text x="73.0" y="76.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">다이오드</text><line x1="122.0" y1="96.0" x2="122.0" y2="120.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="109.0" y1="120.0" x2="135.0" y2="120.0" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round"></line><line x1="109.0" y1="128.0" x2="135.0" y2="128.0" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round"></line><line x1="122.0" y1="128.0" x2="122.0" y2="158.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="176.0" y1="96.0" x2="176.0" y2="110.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><rect x="167.0" y="110.0" width="18.0" height="32.0" rx="2" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"></rect><line x1="176.0" y1="142.0" x2="176.0" y2="158.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><line x1="100.0" y1="158.0" x2="200.0" y2="158.0" stroke="#1d1d1f" stroke-width="2" stroke-linecap="round"></line><text x="102.0" y="129.0" font-size="12.5" fill="#2b2f36" font-weight="700" text-anchor="end">축전기</text><text x="192.0" y="130.0" font-size="12.5" fill="#2b2f36" font-weight="700">저항</text><text x="16.0" y="190.0" font-size="12.5" fill="#2b2f36">정방향 펄스만 축전기에 쌓이고,</text><text x="16.0" y="209.0" font-size="12.5" fill="#2b2f36">저항으로 천천히 샌다(2초).</text><text x="16.0" y="228.0" font-size="12.5" fill="#2b2f36"></text><text x="16.0" y="247.0" font-size="12.5" fill="#2b2f36">A와 B는 마지막 펄스도,</text><text x="16.0" y="266.0" font-size="12.5" fill="#2b2f36">펄스의 수도 같다. 앞의 네 번이</text><text x="16.0" y="285.0" font-size="12.5" fill="#2b2f36">언제 왔는지만 다르다.</text><rect x="635.3" y="58" width="18.7" height="104" rx="5" fill="#eef3fd"></rect><text x="286.0" y="118.0" font-size="16" fill="#0e8a83" font-weight="800" text-anchor="end">A</text><line x1="300.0" y1="82.0" x2="700.0" y2="82.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><line x1="300.0" y1="158.0" x2="700.0" y2="158.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><rect x="487.2" y="66" width="8.5" height="16" fill="#0e8a83"></rect><rect x="521.3" y="66" width="8.5" height="16" fill="#0e8a83"></rect><rect x="555.3" y="66" width="8.5" height="16" fill="#0e8a83"></rect><rect x="589.4" y="66" width="8.5" height="16" fill="#0e8a83"></rect><rect x="640.4" y="66" width="8.5" height="16" fill="#0e8a83"></rect><polyline points="300.0,158.0 301.7,158.0 303.4,158.0 305.1,158.0 306.8,158.0 308.5,158.0 310.2,158.0 311.9,158.0 313.6,158.0 315.3,158.0 317.0,158.0 318.7,158.0 320.4,158.0 322.1,158.0 323.8,158.0 325.5,158.0 327.2,158.0 328.9,158.0 330.6,158.0 332.3,158.0 334.0,158.0 335.7,158.0 337.4,158.0 339.1,158.0 340.9,158.0 342.6,158.0 344.3,158.0 346.0,158.0 347.7,158.0 349.4,158.0 351.1,158.0 352.8,158.0 354.5,158.0 356.2,158.0 357.9,158.0 359.6,158.0 361.3,158.0 363.0,158.0 364.7,158.0 366.4,158.0 368.1,158.0 369.8,158.0 371.5,158.0 373.2,158.0 374.9,158.0 376.6,158.0 378.3,158.0 380.0,158.0 381.7,158.0 383.4,158.0 385.1,158.0 386.8,158.0 388.5,158.0 390.2,158.0 391.9,158.0 393.6,158.0 395.3,158.0 397.0,158.0 398.7,158.0 400.4,158.0 402.1,158.0 403.8,158.0 405.5,158.0 407.2,158.0 408.9,158.0 410.6,158.0 412.3,158.0 414.0,158.0 415.7,158.0 417.4,158.0 419.1,158.0 420.9,158.0 422.6,158.0 424.3,158.0 426.0,158.0 427.7,158.0 429.4,158.0 431.1,158.0 432.8,158.0 434.5,158.0 436.2,158.0 437.9,158.0 439.6,158.0 441.3,158.0 443.0,158.0 444.7,158.0 446.4,158.0 448.1,158.0 449.8,158.0 451.5,158.0 453.2,158.0 454.9,158.0 456.6,158.0 458.3,158.0 460.0,158.0 461.7,158.0 463.4,158.0 465.1,158.0 466.8,158.0 468.5,158.0 470.2,158.0 471.9,158.0 473.6,158.0 475.3,158.0 477.0,158.0 478.7,158.0 480.4,158.0 482.1,158.0 483.8,158.0 485.5,158.0 487.2,157.7 488.9,151.4 490.6,145.7 492.3,140.7 494.0,136.2 495.7,132.3 497.4,132.6 499.1,132.8 500.9,133.1 502.6,133.3 504.3,133.6 506.0,133.8 507.7,134.1 509.4,134.3 511.1,134.5 512.8,134.8 514.5,135.0 516.2,135.2 517.9,135.5 519.6,135.7 521.3,135.7 523.0,131.7 524.7,128.1 526.4,124.9 528.1,122.0 529.8,119.6 531.5,120.0 533.2,120.3 534.9,120.7 536.6,121.1 538.3,121.5 540.0,121.8 541.7,122.2 543.4,122.5 545.1,122.9 546.8,123.2 548.5,123.6 550.2,123.9 551.9,124.3 553.6,124.6 555.3,124.8 557.0,121.9 558.7,119.4 560.4,117.1 562.1,115.0 563.8,113.3 565.5,113.7 567.2,114.2 568.9,114.6 570.6,115.0 572.3,115.5 574.0,115.9 575.7,116.3 577.4,116.7 579.1,117.1 580.9,117.5 582.6,117.9 584.3,118.3 586.0,118.7 587.7,119.1 589.4,119.4 591.1,117.1 592.8,115.0 594.5,113.2 596.2,111.5 597.9,110.1 599.6,110.6 601.3,111.1 603.0,111.6 604.7,112.0 606.4,112.5 608.1,112.9 609.8,113.4 611.5,113.8 613.2,114.3 614.9,114.7 616.6,115.1 618.3,115.6 620.0,116.0 621.7,116.4 623.4,116.8 625.1,117.2 626.8,117.6 628.5,118.0 630.2,118.4 631.9,118.8 633.6,119.2 635.3,119.6 637.0,120.0 638.7,120.4 640.4,120.6 642.1,118.2 643.8,116.0 645.5,114.1 647.2,112.3 648.9,110.9 650.6,111.3 652.3,111.8 654.0,112.2 655.7,112.7 657.4,113.2 659.1,113.6 660.9,114.0 662.6,114.5 664.3,114.9 666.0,115.3 667.7,115.8 669.4,116.2 671.1,116.6 672.8,117.0 674.5,117.4 676.2,117.8 677.9,118.2 679.6,118.6 681.3,119.0 683.0,119.4 684.7,119.8 686.4,120.2 688.1,120.5 689.8,120.9 691.5,121.3" fill="none" stroke="#0e8a83" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="640.4" cy="120.7" r="4.5" fill="#1d1d1f"></circle><text x="649.3" y="177.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">마지막 펄스 직전 0.56</text><rect x="635.3" y="186" width="18.7" height="104" rx="5" fill="#eef3fd"></rect><text x="286.0" y="246.0" font-size="16" fill="#c2682b" font-weight="800" text-anchor="end">B</text><line x1="300.0" y1="210.0" x2="700.0" y2="210.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><line x1="300.0" y1="286.0" x2="700.0" y2="286.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><rect x="317.0" y="194" width="8.5" height="16" fill="#c2682b"></rect><rect x="359.6" y="194" width="8.5" height="16" fill="#c2682b"></rect><rect x="402.1" y="194" width="8.5" height="16" fill="#c2682b"></rect><rect x="444.7" y="194" width="8.5" height="16" fill="#c2682b"></rect><rect x="640.4" y="194" width="8.5" height="16" fill="#c2682b"></rect><polyline points="300.0,286.0 301.7,286.0 303.4,286.0 305.1,286.0 306.8,286.0 308.5,286.0 310.2,286.0 311.9,286.0 313.6,286.0 315.3,286.0 317.0,285.7 318.7,279.4 320.4,273.7 322.1,268.7 323.8,264.2 325.5,260.1 327.2,260.4 328.9,260.6 330.6,260.9 332.3,261.1 334.0,261.4 335.7,261.6 337.4,261.9 339.1,262.1 340.9,262.3 342.6,262.6 344.3,262.8 346.0,263.0 347.7,263.3 349.4,263.5 351.1,263.7 352.8,263.9 354.5,264.2 356.2,264.4 357.9,264.6 359.6,264.6 361.3,260.5 363.0,256.8 364.7,253.5 366.4,250.6 368.1,248.1 369.8,248.5 371.5,248.9 373.2,249.2 374.9,249.6 376.6,250.0 378.3,250.3 380.0,250.7 381.7,251.0 383.4,251.4 385.1,251.7 386.8,252.1 388.5,252.4 390.2,252.7 391.9,253.1 393.6,253.4 395.3,253.7 397.0,254.0 398.7,254.4 400.4,254.7 402.1,254.8 403.8,251.7 405.5,249.0 407.2,246.5 408.9,244.3 410.6,242.5 412.3,242.9 414.0,243.3 415.7,243.7 417.4,244.2 419.1,244.6 420.9,245.0 422.6,245.4 424.3,245.8 426.0,246.2 427.7,246.6 429.4,247.0 431.1,247.4 432.8,247.8 434.5,248.1 436.2,248.5 437.9,248.9 439.6,249.3 441.3,249.6 443.0,250.0 444.7,250.2 446.4,247.6 448.1,245.3 449.8,243.2 451.5,241.3 453.2,239.8 454.9,240.2 456.6,240.7 458.3,241.1 460.0,241.6 461.7,242.0 463.4,242.5 465.1,242.9 466.8,243.3 468.5,243.8 470.2,244.2 471.9,244.6 473.6,245.0 475.3,245.4 477.0,245.8 478.7,246.2 480.4,246.6 482.1,247.0 483.8,247.4 485.5,247.8 487.2,248.2 488.9,248.5 490.6,248.9 492.3,249.3 494.0,249.6 495.7,250.0 497.4,250.4 499.1,250.7 500.9,251.1 502.6,251.4 504.3,251.8 506.0,252.1 507.7,252.4 509.4,252.8 511.1,253.1 512.8,253.4 514.5,253.8 516.2,254.1 517.9,254.4 519.6,254.7 521.3,255.0 523.0,255.3 524.7,255.6 526.4,255.9 528.1,256.2 529.8,256.5 531.5,256.8 533.2,257.1 534.9,257.4 536.6,257.7 538.3,258.0 540.0,258.2 541.7,258.5 543.4,258.8 545.1,259.1 546.8,259.3 548.5,259.6 550.2,259.9 551.9,260.1 553.6,260.4 555.3,260.6 557.0,260.9 558.7,261.1 560.4,261.4 562.1,261.6 563.8,261.9 565.5,262.1 567.2,262.4 568.9,262.6 570.6,262.8 572.3,263.1 574.0,263.3 575.7,263.5 577.4,263.7 579.1,264.0 580.9,264.2 582.6,264.4 584.3,264.6 586.0,264.8 587.7,265.0 589.4,265.2 591.1,265.4 592.8,265.6 594.5,265.9 596.2,266.1 597.9,266.2 599.6,266.4 601.3,266.6 603.0,266.8 604.7,267.0 606.4,267.2 608.1,267.4 609.8,267.6 611.5,267.8 613.2,268.0 614.9,268.1 616.6,268.3 618.3,268.5 620.0,268.7 621.7,268.8 623.4,269.0 625.1,269.2 626.8,269.3 628.5,269.5 630.2,269.7 631.9,269.8 633.6,270.0 635.3,270.2 637.0,270.3 638.7,270.5 640.4,270.4 642.1,265.7 643.8,261.5 645.5,257.7 647.2,254.3 648.9,251.5 650.6,251.8 652.3,252.1 654.0,252.5 655.7,252.8 657.4,253.1 659.1,253.5 660.9,253.8 662.6,254.1 664.3,254.4 666.0,254.7 667.7,255.1 669.4,255.4 671.1,255.7 672.8,256.0 674.5,256.3 676.2,256.6 677.9,256.9 679.6,257.2 681.3,257.4 683.0,257.7 684.7,258.0 686.4,258.3 688.1,258.6 689.8,258.8 691.5,259.1" fill="none" stroke="#c2682b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="640.4" cy="270.6" r="4.5" fill="#1d1d1f"></circle><text x="649.3" y="305.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">마지막 펄스 직전 0.23</text><text x="644.7" y="52.0" font-size="12.5" fill="#2b59c3" font-weight="700" text-anchor="middle">지금</text><text x="300.0" y="306.0" font-size="12.5" fill="#5f6368">시간 (전체 4.7초) →</text><text x="16.0" y="334.0" font-size="12.5" fill="#5f6368">회로 계산 · 위의 짧은 막대 = 입력 펄스, 곡선 = 축전기의 전압(펄스 높이를 1로 둔 값) · 이온 소자는 들어 있지 않다</text></svg>
+<!-- /JX:diode -->
+<figcaption><b>그림 3. 이온 없이 남는 과거.</b> A와 B는 마지막 펄스와 펄스의 수가 같고, 앞의 네 번이 온 시점만 다르다. 마지막 펄스 직전에 남은 전압이 0.56과 0.23으로 달라 두 입력을 구별할 수 있다.</figcaption>
+</figure>
+<p>이 회로는 정류도 하고 앞선 입력도 남깁니다. 하지만 정류는 다이오드가, 흔적은 축전기가 맡았습니다. <span class="key">두 성질이 한 소자에 있다는 것과 한 과정에서 나온다는 것은 다른 말입니다.</span></p>
+<p>그래서 이온 접합의 쓸모를 말하려면 이 회로도 비교 대상에 넣어야 합니다. <a href="../roadmap.html">연구 로드맵</a>의 비교 기준에 있는 저항–축전기 회로에 <strong>다이오드를 하나 더한 회로</strong>입니다.</p>
+</section>
+<section id="evidence" class="level2">
+<h2 class="anchored" data-anchor-id="evidence">무엇이 보이면 답에 가까워지나</h2>
+<div class="rm-fit">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>보이는 것</th>
+<th>말할 수 있는 것</th>
+<th>아직 말할 수 없는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>정류비가 큰 소자에서 τ도 길다</td>
+<td>둘이 함께 변한다</td>
+<td>같은 과정에서 나온다</td>
+</tr>
+<tr class="even">
+<td>정류비는 그대로인데 τ만 바뀐다</td>
+<td>둘을 따로 조절할 수 있다</td>
+<td>기억이 좋아졌다</td>
+</tr>
+<tr class="odd">
+<td>접합이 없는 단일층에서도 τ가 같다</td>
+<td>그 시간은 접합의 것이 아닐 수 있다</td>
+<td>접합이 아무 일도 하지 않는다</td>
+</tr>
+<tr class="even">
+<td>다이오드–축전기 회로와 성적이 같다</td>
+<td>그 과제에는 이온 접합이 꼭 필요하지 않다</td>
+<td>다른 과제에서도 그렇다</td>
+</tr>
+<tr class="odd">
+<td>같은 τ인데 순서 구별은 더 잘한다</td>
+<td>시간 하나로 설명되지 않는 무언가가 있다</td>
+<td>그것이 무엇인지</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="now" class="level2">
+<h2 class="anchored" data-anchor-id="now">지금 아는 것</h2>
+<ul>
+<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1002-smll-201100827">Han 2011</a>은 전압을 올릴 때와 내릴 때 전류가 다른 까닭이 접합에 쌓인 이온이 늦게 빠지기 때문이라고 보였습니다. 정류하는 접합이 흔적을 남긴다는 가장 직접적인 예입니다.</li>
+<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">O. A. Lee 2025</a>는 접합이 빨리 채워지면 덜 막는다고 보고했습니다. 속도와 정류가 함께 움직인 예입니다.</li>
+<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1038-s41467-025-59944-3">Zhou 2025</a>의 젤은 완화 시간이 0.003초와 13초로 둘입니다. 빠른 응답과 느린 기억이 한 소자에 함께 있을 수 있습니다.</li>
+</ul>
+</section>
+<section id="check" class="level2">
+<h2 class="anchored" data-anchor-id="check">스스로 확인</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="백지 회상: 아무것도 보지 않고 답해 보세요 (펼치면 답)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>백지 회상: 아무것도 보지 않고 답해 보세요 (펼치면 답)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>정류비가 두 배인 소자에서 τ도 두 배였다. 같은 과정인가?</strong> 알 수 없다. 접합의 저항 하나가 둘을 함께 키웠을 수 있다.</li>
+<li><strong>τ를 적을 때 함께 적어야 하는 것은?</strong> 펄스가 끝난 뒤 0 V로 이어 두었는지, 회로를 끊어 두었는지.</li>
+<li><strong>다이오드–축전기 회로를 왜 비교 대상에 넣나?</strong> 이온 없이도 정류와 흔적을 함께 만들 수 있기 때문이다. 이 회로로 안 되는 것을 보여야 이온 접합의 몫을 말할 수 있다.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>접합 쪽 이야기는 <a href="../junctions/mechanisms.html">왜 정류하나</a>에, 기억을 계산에 쓰는 이야기는 <a href="../roadmap.html">연구 로드맵</a>에 이어집니다.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  (function () {
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var offset = meta ? meta.getAttribute("content") : "./";
+    window.STUDY_OFFSET = offset;
+    var s = document.createElement("script");
+    s.src = offset + "assets/study.js";
+    document.body.appendChild(s);
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../junctions/reading.html" class="pagination-link" aria-label="읽기 순서">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">읽기 순서</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><span class="ft-links"><a href="../index.html">Home</a> <a href="../junctions/index.html">Ionic Junctions</a> <a href="../research.html">Reservoir Computing</a> <a href="../roadmap.html">Roadmap</a> <a href="../plan.html">Curriculum</a> <a href="../projects/index.html">Projects</a> <a href="../notes.html">Notes</a> <a href="../papers.html">Papers</a> <a href="../ledger/terms.html">Glossary</a></span><span class="ft-copy">Copyright © 2026 All rights reserved · Hyeon Woo Yang · KAIST</span></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

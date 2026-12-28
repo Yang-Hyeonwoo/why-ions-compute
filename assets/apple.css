@@ -145,3 +145,35 @@ main .hh-title { letter-spacing: -0.035em; line-height: 1.12; }
   .sbtn, .paper, .pj-card, .today-card, a.rm-seg, .pj-start-btn, figure.fig img.zoomable, .navbar .nav-link { transition: none; }
   .sbtn.primary:hover, a.sbtn.hh-go:hover, .pj-start-btn:hover, .paper:hover, .pj-card:hover, .today-card:hover, figure.fig img.zoomable:hover { transform: none; }
 }
+
+/* ---------- 12. 홈: 두 축의 연구 (2026-12-28) ---------- */
+.home-axes { order: 2; margin-top: 4.5rem; }
+.hax-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.hax-card { position: relative; padding: var(--space-6); border: 1px solid var(--line); border-radius: var(--radius-xl); background: #fff; box-shadow: var(--shadow-sm); transition: transform var(--duration-base) var(--ease), box-shadow var(--duration-base) var(--ease); }
+.hax-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.hax-card.is-junction { --ax: #0b756d; }
+.hax-card.is-rc { --ax: #2b59c3; }
+.hax-card svg { display: block; width: 100%; max-width: 320px; height: auto; margin-bottom: var(--space-4); }
+.hax-card .pl { fill: #e3f3f0; } .hax-card .nl { fill: #e9edf7; } .hax-card .jl { fill: #b4d6d3; }
+.hax-card .cat { fill: #c2682b; } .hax-card .an { fill: #2b59c3; } .hax-card .pulse { fill: #9fb6ec; }
+.hax-card .trace { fill: none; stroke: #2b59c3; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+main .hax-card p { margin: 0; }
+main .hax-card .hax-en { font-size: 0.86rem; font-weight: 700; color: var(--ax); }
+main .hax-card h3 { font-family: var(--serif); font-size: 1.55rem; margin: 0.15rem 0 0.5rem; }
+main .hax-card h3 a { color: var(--ink); text-decoration: none; }
+main .hax-card h3 a:hover { color: var(--ax); }
+main .hax-card .hax-q { color: var(--text); line-height: 1.65; min-height: 3.3em; word-break: keep-all; }
+main .hax-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; padding-top: var(--space-4); }
+.hax-links a { display: inline-flex; align-items: center; min-height: 32px; font-size: 0.93rem; font-weight: 600; color: var(--ax); text-underline-offset: 0.3em; }
+a.hax-shared { display: flex; align-items: center; gap: 0.4rem 1.2rem; flex-wrap: wrap; margin-top: var(--space-6); padding: 1.1rem var(--space-6); border-radius: var(--radius-lg); background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+a.hax-shared:hover { background: #e9eefb; }
+.hax-sk { font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+.hax-sq { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; word-break: keep-all; }
+.hax-go { margin-left: auto; color: var(--accent-strong); font-weight: 700; }
+@media (max-width: 760px) {
+  .home-axes { margin-top: 3.2rem; }
+  .hax-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  main .hax-card .hax-q { min-height: 0; }
+  .hax-links a { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .hax-card { transition: none; } .hax-card:hover { transform: none; } }
