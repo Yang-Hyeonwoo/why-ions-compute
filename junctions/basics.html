@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../junctions/history.html" rel="next">
+<link href="../junctions/measure.html" rel="next">
 <link href="../junctions/index.html" rel="prev">
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -158,6 +158,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../junctions/basics.html">
  <span class="dropdown-text">접합의 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/measure.html">
+ <span class="dropdown-text">정류와 측정</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../junctions/history.html">
@@ -291,6 +295,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../junctions/measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">정류와 측정</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../junctions/history.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">연구의 흐름</span></a>
   </div>
@@ -331,8 +341,12 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#material" id="toc-material" class="nav-link active" data-scroll-target="#material">재료: 한쪽 전하만 고정된 고분자</a></li>
   <li><a href="#junction" id="toc-junction" class="nav-link" data-scroll-target="#junction">접합: 확산이 시작되고, 전기장이 멈춘다</a></li>
-  <li><a href="#rectify" id="toc-rectify" class="nav-link" data-scroll-target="#rectify">정류: 전압의 방향에 따라 달라진다</a></li>
-  <li><a href="#measure" id="toc-measure" class="nav-link" data-scroll-target="#measure">측정: 네 가지 곡선</a></li>
+  <li><a href="#nernst" id="toc-nernst" class="nav-link" data-scroll-target="#nernst">접합 전위의 크기: Nernst 식</a></li>
+  <li><a href="#flux" id="toc-flux" class="nav-link" data-scroll-target="#flux">같은 식을 흐름으로 다시 얻기: Nernst–Planck 식</a></li>
+  <li><a href="#donnan" id="toc-donnan" class="nav-link" data-scroll-target="#donnan">Donnan 전위와 무엇이 다른가</a></li>
+  <li><a href="#poisson" id="toc-poisson" class="nav-link" data-scroll-target="#poisson">전하가 전기장을, 전기장이 전위를 만든다: Poisson 식</a></li>
+  <li><a href="#width" id="toc-width" class="nav-link" data-scroll-target="#width">고갈층은 얼마나 두꺼운가</a></li>
+  <li><a href="#salt" id="toc-salt" class="nav-link" data-scroll-target="#salt">염이 접합 전위를 낮춘다</a></li>
   <li><a href="#make" id="toc-make" class="nav-link" data-scroll-target="#make">만드는 법: 맞대기만 해도 되나</a></li>
   <li><a href="#check" id="toc-check" class="nav-link" data-scroll-target="#check">스스로 확인</a></li>
   </ul>
@@ -344,7 +358,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">접합의 기초</h1>
-<p class="subtitle lead">이온은 왜 섞이다 멈추고, 무엇을 재면 접합이 보이나</p>
+<p class="subtitle lead">이온은 왜 섞이다 멈추고, 남은 전압은 어떻게 계산하나</p>
 </div>
 
 
@@ -362,122 +376,97 @@ window.Quarto = {
 
 
 <div class="unit-head">
-<p><strong>이 페이지의 질문</strong> 두 고분자를 맞대면 접합에서 무슨 일이 생기고, 그것을 어떻게 재나?</p>
-<p><strong>왜 배우나</strong> 이온 접합 논문은 거의 모두 <span class="key">같은 그림 하나와 네 가지 측정</span>으로 말합니다. 이 둘을 알면 어느 논문이든 따라갈 수 있습니다.</p>
-<p><strong>한 줄 그림</strong> 농도 차이 → 확산 → 짝 잃은 고정 전하 → 전기장 → 멈춤</p>
-<p><strong>꼭 가져갈 것</strong> <span class="key">평형 접합 전위는 이온이 얼마나 빠른지가 아니라 농도의 비가 정한다.</span></p>
+<p><strong>이 페이지의 질문</strong> 두 고분자를 맞대면 왜 이온이 섞이다 멈추고, 그때 남는 전압은 얼마인가?</p>
+<p><strong>왜 배우나</strong> 이온 접합 논문은 거의 모두 <span class="key">같은 그림 하나와 몇 개의 식</span>을 함께 씁니다. 식이 어디서 나왔는지 알아야 그 식을 쓸 수 없는 곳도 보입니다.</p>
+<p><strong>한 줄 그림</strong> 농도 차이 → 확산 → 짝 잃은 고정 전하 → 전기장 → 두 흐름이 비김</p>
+<p><strong>꼭 가져갈 것</strong> <span class="key">접합 전위는 p층 안쪽과 n층 안쪽의 전위차이고, 이온이 얼마나 빠른지가 아니라 농도의 비가 정한다.</span></p>
 </div>
 <section id="material" class="level2">
 <h2 class="anchored" data-anchor-id="material">재료: 한쪽 전하만 고정된 고분자</h2>
-<p>소금물에서는 양이온과 음이온이 모두 움직입니다. 여기서 쓰는 고분자는 다릅니다. 한쪽 전하는 사슬에 붙어 있고 반대쪽만 움직입니다. 앞의 것을 <strong>고정 전하(fixed charge)</strong>, 뒤의 것을 <strong>짝이온(counterion)</strong>이라 합니다.</p>
+<p>소금물에서는 양이온과 음이온이 모두 움직입니다. 여기서 쓰는 고분자는 다릅니다. 한쪽 전하는 사슬에 공유 결합으로 붙어 있고 반대쪽만 움직입니다. 앞의 것을 <strong>고정 전하(fixed charge)</strong>, 뒤의 것을 <strong>짝이온(counterion)</strong>이라 합니다.</p>
 <ul>
 <li><strong>p층(polyanion)</strong>: 음전하가 고정되어 있고 양이온이 움직입니다. 예를 들면 EMIM<sup>+</sup>입니다.</li>
 <li><strong>n층(polycation)</strong>: 양전하가 고정되어 있고 음이온이 움직입니다. 예를 들면 TFSI<sup>−</sup>입니다.</li>
 </ul>
 <p>이름은 반도체에서 빌려 왔습니다. p형에서 양의 정공이, n형에서 음의 전자가 움직이는 것에 빗댄 말입니다.</p>
-<p>물을 머금은 것은 <strong>하이드로젤</strong>, 용매 없이 고무처럼 말랑한 것은 <strong>ionoelastomer</strong>라 부릅니다. 하이드로젤에서는 이온이 물속을 지납니다. Ionoelastomer에서는 사슬이 꿈틀거리며 자리를 내줄 때 이온이 옮겨 갑니다. 그래서 사슬이 굳는 온도(유리 전이 온도, T<sub>g</sub>)가 실온보다 낮아야 합니다.</p>
-</section>
-<section id="junction" class="level2">
-<h2 class="anchored" data-anchor-id="junction">접합: 확산이 시작되고, 전기장이 멈춘다</h2>
-<p><strong>상황.</strong> p층과 n층을 맞댑니다. p층에는 양이온이, n층에는 음이온이 많으니 서로 반대쪽으로 퍼져 나갑니다. 그런데 고정 전하는 따라갈 수 없습니다.</p>
-<figure class="rv-fig figure">
-<!-- JX:form -->
-<svg class="rv-svg" viewbox="0 0 720 390" role="img" aria-label="p층과 n층이 떨어져 있을 때, 맞닿는 순간, 평형의 세 그림. 평형에서는 접합 옆의 움직이는 이온이 사라지고 사슬에 고정된 음전하와 양전하만 남아 마주 본다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">두 고분자를 맞대면: 확산이 시작되고, 전기장이 멈춘다</text><text x="16.0" y="58.0" font-size="14" fill="#1d1d1f" font-weight="800">① 떨어져 있을 때</text><rect x="16.0" y="86.0" width="101.0" height="150.0" rx="4" fill="#e9f5f3" stroke="#bcdcd7" stroke-width="1.2"></rect><rect x="131.0" y="86.0" width="101.0" height="150.0" rx="4" fill="#eef1f8" stroke="#c3cde4" stroke-width="1.2"></rect><text x="66.5" y="78.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">p층</text><text x="181.5" y="78.0" font-size="12.5" fill="#5d6f9c" font-weight="700" text-anchor="middle">n층</text><circle cx="42.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="38.6" y1="104.0" x2="45.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="144.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="140.6" y1="104.0" x2="147.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="144.0" y1="100.6" x2="144.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="28.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="24.6" y1="119.0" x2="31.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="28.0" y1="115.6" x2="28.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="158.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="154.6" y1="119.0" x2="161.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="73.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="69.6" y1="104.0" x2="76.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="175.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="171.6" y1="104.0" x2="178.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="175.0" y1="100.6" x2="175.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="59.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="55.6" y1="119.0" x2="62.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="59.0" y1="115.6" x2="59.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="189.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="185.6" y1="119.0" x2="192.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="104.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="100.6" y1="104.0" x2="107.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="206.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="202.6" y1="104.0" x2="209.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="206.0" y1="100.6" x2="206.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="90.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="86.6" y1="119.0" x2="93.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="90.0" y1="115.6" x2="90.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="220.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="216.6" y1="119.0" x2="223.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="42.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="38.6" y1="138.0" x2="45.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="144.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="140.6" y1="138.0" x2="147.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="144.0" y1="134.6" x2="144.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="28.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="24.6" y1="153.0" x2="31.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="28.0" y1="149.6" x2="28.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="158.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="154.6" y1="153.0" x2="161.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="73.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="69.6" y1="138.0" x2="76.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="175.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="171.6" y1="138.0" x2="178.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="175.0" y1="134.6" x2="175.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="59.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="55.6" y1="153.0" x2="62.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="59.0" y1="149.6" x2="59.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="189.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="185.6" y1="153.0" x2="192.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="104.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="100.6" y1="138.0" x2="107.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="206.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="202.6" y1="138.0" x2="209.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="206.0" y1="134.6" x2="206.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="90.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="86.6" y1="153.0" x2="93.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="90.0" y1="149.6" x2="90.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="220.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="216.6" y1="153.0" x2="223.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="42.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="38.6" y1="172.0" x2="45.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="144.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="140.6" y1="172.0" x2="147.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="144.0" y1="168.6" x2="144.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="28.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="24.6" y1="187.0" x2="31.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="28.0" y1="183.6" x2="28.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="158.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="154.6" y1="187.0" x2="161.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="73.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="69.6" y1="172.0" x2="76.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="175.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="171.6" y1="172.0" x2="178.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="175.0" y1="168.6" x2="175.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="59.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="55.6" y1="187.0" x2="62.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="59.0" y1="183.6" x2="59.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="189.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="185.6" y1="187.0" x2="192.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="104.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="100.6" y1="172.0" x2="107.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="206.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="202.6" y1="172.0" x2="209.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="206.0" y1="168.6" x2="206.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="90.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="86.6" y1="187.0" x2="93.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="90.0" y1="183.6" x2="90.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="220.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="216.6" y1="187.0" x2="223.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="42.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="38.6" y1="206.0" x2="45.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="144.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="140.6" y1="206.0" x2="147.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="144.0" y1="202.6" x2="144.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="28.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="24.6" y1="221.0" x2="31.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="28.0" y1="217.6" x2="28.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="158.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="154.6" y1="221.0" x2="161.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><circle cx="73.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="69.6" y1="206.0" x2="76.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="175.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="171.6" y1="206.0" x2="178.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="175.0" y1="202.6" x2="175.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="59.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="55.6" y1="221.0" x2="62.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="59.0" y1="217.6" x2="59.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="189.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="185.6" y1="221.0" x2="192.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><circle cx="104.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="100.6" y1="206.0" x2="107.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="206.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="202.6" y1="206.0" x2="209.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="206.0" y1="202.6" x2="206.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="90.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="86.6" y1="221.0" x2="93.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="90.0" y1="217.6" x2="90.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="220.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="216.6" y1="221.0" x2="223.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><text x="16.0" y="300.0" font-size="12.5" fill="#2b2f36">고정 전하마다 움직이는 짝이온이</text><text x="16.0" y="319.0" font-size="12.5" fill="#2b2f36">있어 각 층은 중성이다.</text><text x="252.0" y="58.0" font-size="14" fill="#1d1d1f" font-weight="800">② 맞닿는 순간</text><rect x="252.0" y="86.0" width="108.0" height="150.0" rx="4" fill="#e9f5f3" stroke="#bcdcd7" stroke-width="1.2"></rect><rect x="360.0" y="86.0" width="108.0" height="150.0" rx="4" fill="#eef1f8" stroke="#c3cde4" stroke-width="1.2"></rect><text x="306.0" y="78.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">p층</text><text x="414.0" y="78.0" font-size="12.5" fill="#5d6f9c" font-weight="700" text-anchor="middle">n층</text><circle cx="285.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="281.6" y1="104.0" x2="288.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="373.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="369.6" y1="104.0" x2="376.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="373.0" y1="100.6" x2="373.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="271.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="267.6" y1="119.0" x2="274.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="271.0" y1="115.6" x2="271.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="387.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="383.6" y1="119.0" x2="390.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="316.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="312.6" y1="104.0" x2="319.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="404.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="400.6" y1="104.0" x2="407.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="404.0" y1="100.6" x2="404.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="302.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="298.6" y1="119.0" x2="305.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="302.0" y1="115.6" x2="302.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="418.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="414.6" y1="119.0" x2="421.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="347.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="343.6" y1="104.0" x2="350.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="435.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="431.6" y1="104.0" x2="438.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="435.0" y1="100.6" x2="435.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="333.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="329.6" y1="119.0" x2="336.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="333.0" y1="115.6" x2="333.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="449.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="445.6" y1="119.0" x2="452.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="285.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="281.6" y1="138.0" x2="288.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="373.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="369.6" y1="138.0" x2="376.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="373.0" y1="134.6" x2="373.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="271.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="267.6" y1="153.0" x2="274.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="271.0" y1="149.6" x2="271.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="387.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="383.6" y1="153.0" x2="390.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="316.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="312.6" y1="138.0" x2="319.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="404.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="400.6" y1="138.0" x2="407.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="404.0" y1="134.6" x2="404.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="302.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="298.6" y1="153.0" x2="305.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="302.0" y1="149.6" x2="302.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="418.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="414.6" y1="153.0" x2="421.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="347.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="343.6" y1="138.0" x2="350.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="435.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="431.6" y1="138.0" x2="438.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="435.0" y1="134.6" x2="435.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="333.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="329.6" y1="153.0" x2="336.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="333.0" y1="149.6" x2="333.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="449.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="445.6" y1="153.0" x2="452.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="285.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="281.6" y1="172.0" x2="288.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="373.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="369.6" y1="172.0" x2="376.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="373.0" y1="168.6" x2="373.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="271.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="267.6" y1="187.0" x2="274.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="271.0" y1="183.6" x2="271.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="387.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="383.6" y1="187.0" x2="390.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="316.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="312.6" y1="172.0" x2="319.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="404.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="400.6" y1="172.0" x2="407.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="404.0" y1="168.6" x2="404.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="302.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="298.6" y1="187.0" x2="305.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="302.0" y1="183.6" x2="302.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="418.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="414.6" y1="187.0" x2="421.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="347.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="343.6" y1="172.0" x2="350.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="435.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="431.6" y1="172.0" x2="438.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="435.0" y1="168.6" x2="435.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="333.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="329.6" y1="187.0" x2="336.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="333.0" y1="183.6" x2="333.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="449.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="445.6" y1="187.0" x2="452.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="285.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="281.6" y1="206.0" x2="288.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="373.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="369.6" y1="206.0" x2="376.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="373.0" y1="202.6" x2="373.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="271.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="267.6" y1="221.0" x2="274.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="271.0" y1="217.6" x2="271.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="387.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="383.6" y1="221.0" x2="390.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><circle cx="316.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="312.6" y1="206.0" x2="319.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="404.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="400.6" y1="206.0" x2="407.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="404.0" y1="202.6" x2="404.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="302.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="298.6" y1="221.0" x2="305.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="302.0" y1="217.6" x2="302.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="418.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="414.6" y1="221.0" x2="421.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><circle cx="347.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="343.6" y1="206.0" x2="350.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="435.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="431.6" y1="206.0" x2="438.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="435.0" y1="202.6" x2="435.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="333.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="329.6" y1="221.0" x2="336.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="333.0" y1="217.6" x2="333.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="449.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="445.6" y1="221.0" x2="452.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="340.0" y1="250.0" x2="385.0" y2="250.0" stroke="#c2682b" stroke-width="2.2" stroke-linecap="round"></line><path d="M385.0,254.9 L394.0,250.0 L385.0,245.1 Z" fill="#c2682b"></path><line x1="380.0" y1="266.0" x2="335.0" y2="266.0" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"></line><path d="M335.0,261.1 L326.0,266.0 L335.0,270.9 Z" fill="#2b59c3"></path><text x="402.0" y="254.0" font-size="12.5" fill="#c2682b" font-weight="700">양이온</text><text x="318.0" y="270.0" font-size="12.5" fill="#2b59c3" font-weight="700" text-anchor="end">음이온</text><text x="252.0" y="300.0" font-size="12.5" fill="#2b2f36">짝이온이 서로 반대쪽으로 퍼진다.</text><text x="252.0" y="319.0" font-size="12.5" fill="#2b2f36">고정 전하는 따라가지 못한다.</text><text x="488.0" y="58.0" font-size="14" fill="#1d1d1f" font-weight="800">③ 평형</text><rect x="488.0" y="86.0" width="108.0" height="150.0" rx="4" fill="#e9f5f3" stroke="#bcdcd7" stroke-width="1.2"></rect><rect x="596.0" y="86.0" width="108.0" height="150.0" rx="4" fill="#eef1f8" stroke="#c3cde4" stroke-width="1.2"></rect><text x="542.0" y="78.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">p층</text><text x="650.0" y="78.0" font-size="12.5" fill="#5d6f9c" font-weight="700" text-anchor="middle">n층</text><circle cx="521.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="517.6" y1="104.0" x2="524.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="609.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="605.6" y1="104.0" x2="612.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="609.0" y1="100.6" x2="609.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="507.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="503.6" y1="119.0" x2="510.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="507.0" y1="115.6" x2="507.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="552.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="548.6" y1="104.0" x2="555.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="640.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="636.6" y1="104.0" x2="643.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="640.0" y1="100.6" x2="640.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="538.0" cy="119.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="534.6" y1="119.0" x2="541.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><line x1="538.0" y1="115.6" x2="538.0" y2="122.4" stroke="#fff" stroke-width="1.7"></line><circle cx="654.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="650.6" y1="119.0" x2="657.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="583.0" cy="104.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="579.6" y1="104.0" x2="586.4" y2="104.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="671.0" cy="104.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="667.6" y1="104.0" x2="674.4" y2="104.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="671.0" y1="100.6" x2="671.0" y2="107.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="685.0" cy="119.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="681.6" y1="119.0" x2="688.4" y2="119.0" stroke="#fff" stroke-width="1.7"></line><circle cx="521.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="517.6" y1="138.0" x2="524.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="609.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="605.6" y1="138.0" x2="612.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="609.0" y1="134.6" x2="609.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="507.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="503.6" y1="153.0" x2="510.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="507.0" y1="149.6" x2="507.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="552.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="548.6" y1="138.0" x2="555.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="640.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="636.6" y1="138.0" x2="643.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="640.0" y1="134.6" x2="640.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="538.0" cy="153.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="534.6" y1="153.0" x2="541.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><line x1="538.0" y1="149.6" x2="538.0" y2="156.4" stroke="#fff" stroke-width="1.7"></line><circle cx="654.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="650.6" y1="153.0" x2="657.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="583.0" cy="138.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="579.6" y1="138.0" x2="586.4" y2="138.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="671.0" cy="138.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="667.6" y1="138.0" x2="674.4" y2="138.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="671.0" y1="134.6" x2="671.0" y2="141.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="685.0" cy="153.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="681.6" y1="153.0" x2="688.4" y2="153.0" stroke="#fff" stroke-width="1.7"></line><circle cx="521.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="517.6" y1="172.0" x2="524.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="609.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="605.6" y1="172.0" x2="612.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="609.0" y1="168.6" x2="609.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="507.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="503.6" y1="187.0" x2="510.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="507.0" y1="183.6" x2="507.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="552.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="548.6" y1="172.0" x2="555.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="640.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="636.6" y1="172.0" x2="643.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="640.0" y1="168.6" x2="640.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="538.0" cy="187.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="534.6" y1="187.0" x2="541.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><line x1="538.0" y1="183.6" x2="538.0" y2="190.4" stroke="#fff" stroke-width="1.7"></line><circle cx="654.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="650.6" y1="187.0" x2="657.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="583.0" cy="172.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="579.6" y1="172.0" x2="586.4" y2="172.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="671.0" cy="172.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="667.6" y1="172.0" x2="674.4" y2="172.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="671.0" y1="168.6" x2="671.0" y2="175.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="685.0" cy="187.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="681.6" y1="187.0" x2="688.4" y2="187.0" stroke="#fff" stroke-width="1.7"></line><circle cx="521.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="517.6" y1="206.0" x2="524.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="609.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="605.6" y1="206.0" x2="612.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="609.0" y1="202.6" x2="609.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="507.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="503.6" y1="221.0" x2="510.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="507.0" y1="217.6" x2="507.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="552.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="548.6" y1="206.0" x2="555.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="640.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="636.6" y1="206.0" x2="643.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="640.0" y1="202.6" x2="640.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="538.0" cy="221.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="534.6" y1="221.0" x2="541.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><line x1="538.0" y1="217.6" x2="538.0" y2="224.4" stroke="#fff" stroke-width="1.7"></line><circle cx="654.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="650.6" y1="221.0" x2="657.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><circle cx="583.0" cy="206.0" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="579.6" y1="206.0" x2="586.4" y2="206.0" stroke="#0e8a83" stroke-width="1.7"></line><circle cx="671.0" cy="206.0" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="667.6" y1="206.0" x2="674.4" y2="206.0" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="671.0" y1="202.6" x2="671.0" y2="209.4" stroke="#5d6f9c" stroke-width="1.7"></line><circle cx="685.0" cy="221.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="681.6" y1="221.0" x2="688.4" y2="221.0" stroke="#fff" stroke-width="1.7"></line><rect x="570.0" y="89" width="52" height="144" rx="6" fill="none" stroke="#a86a12" stroke-width="2" stroke-dasharray="5 3"></rect><line x1="621.0" y1="250.0" x2="580.0" y2="250.0" stroke="#a86a12" stroke-width="2.2" stroke-linecap="round"></line><path d="M580.0,245.1 L571.0,250.0 L580.0,254.9 Z" fill="#a86a12"></path><text x="596.0" y="270.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="middle">전기장 · 이온 이중층(IDL)</text><text x="488.0" y="300.0" font-size="12.5" fill="#2b2f36">접합에 짝 잃은 고정 전하가 남고,</text><text x="488.0" y="319.0" font-size="12.5" fill="#2b2f36">그 전기장이 다음 이온을 막는다.</text><circle cx="24.0" cy="347.5" r="7.5" fill="#fff" stroke="#0e8a83" stroke-width="1.5"></circle><line x1="20.6" y1="347.5" x2="27.4" y2="347.5" stroke="#0e8a83" stroke-width="1.7"></line><text x="37.0" y="352.0" font-size="12.5" fill="#2b2f36">사슬에 고정된 음전하</text><circle cx="202.0" cy="347.5" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="198.6" y1="347.5" x2="205.4" y2="347.5" stroke="#fff" stroke-width="1.7"></line><line x1="202.0" y1="344.1" x2="202.0" y2="350.9" stroke="#fff" stroke-width="1.7"></line><text x="215.0" y="352.0" font-size="12.5" fill="#2b2f36">움직이는 양이온</text><circle cx="354.0" cy="347.5" r="7.5" fill="#fff" stroke="#5d6f9c" stroke-width="1.5"></circle><line x1="350.6" y1="347.5" x2="357.4" y2="347.5" stroke="#5d6f9c" stroke-width="1.7"></line><line x1="354.0" y1="344.1" x2="354.0" y2="350.9" stroke="#5d6f9c" stroke-width="1.7"></line><text x="367.0" y="352.0" font-size="12.5" fill="#2b2f36">사슬에 고정된 양전하</text><circle cx="532.0" cy="347.5" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="528.6" y1="347.5" x2="535.4" y2="347.5" stroke="#fff" stroke-width="1.7"></line><text x="545.0" y="352.0" font-size="12.5" fill="#2b2f36">움직이는 음이온</text><text x="16.0" y="378.0" font-size="12.5" fill="#5f6368">개념도 · 이온의 크기와 간격은 실제 비율이 아니다</text></svg>
-<!-- /JX:form -->
-<figcaption><b>그림 1. 접합이 생기는 과정.</b> 이온이 떠난 자리에 고정 전하가 드러난다. p층 쪽은 음, n층 쪽은 양이다. 이 두 전하 층이 만든 전기장이 다음 이온을 되돌려 보낸다.</figcaption>
-</figure>
-<p><span class="key">퍼지려는 힘과 되돌리는 힘이 비기면 더 이상 알짜 이동이 없습니다.</span> 이때 남은 전위차가 <strong>접합 전위(built-in potential)</strong>입니다. 하이드로젤과 막 연구에서는 <strong>Donnan 전위</strong>라고도 부릅니다. 같은 위치에서 이온, 전하, 전기장, 전위를 차례로 그리면 관계가 보입니다.</p>
-<figure class="rv-fig figure">
-<!-- JX:profile -->
-<svg class="rv-svg" viewbox="0 0 720 500" role="img" aria-label="접합을 가로지르는 움직이는 이온 농도, 알짜 전하, 전기장, 전위의 네 그래프. 접합 옆에서 이온이 줄고, 드러난 고정 전하가 전기장을 만들며, 전기장을 더하면 접합 전위가 된다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">접합을 가로지르며 네 가지를 차례로 읽는다</text><rect x="150.0" y="44.0" width="170.0" height="24.0" rx="0" fill="#e9f5f3"></rect><rect x="320.0" y="44.0" width="170.0" height="24.0" rx="0" fill="#eef1f8"></rect><text x="212.0" y="61.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">p층</text><text x="428.0" y="61.0" font-size="12.5" fill="#5d6f9c" font-weight="700" text-anchor="middle">n층</text><text x="320.0" y="61.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="middle">접합</text><rect x="274" y="70" width="92" height="396" fill="#fdf3da" opacity="0.75"></rect><text x="16.0" y="124.0" font-size="14" fill="#1d1d1f" font-weight="700">움직이는 이온</text><line x1="150.0" y1="156.0" x2="490.0" y2="156.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round"></line><text x="506.0" y="116.0" font-size="12.5" fill="#2b2f36">접합 옆에서만 거의 0으로</text><text x="506.0" y="135.0" font-size="12.5" fill="#2b2f36">줄어든다.</text><polyline points="150.0,104.0 266.0,104.0 280.0,152.0 320.0,154.0" fill="none" stroke="#c2682b" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="490.0,104.0 374.0,104.0 360.0,152.0 320.0,154.0" fill="none" stroke="#2b59c3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="194.0" y="98.0" font-size="12.5" fill="#c2682b" font-weight="700" text-anchor="middle">양이온</text><text x="446.0" y="98.0" font-size="12.5" fill="#2b59c3" font-weight="700" text-anchor="middle">음이온</text><text x="16.0" y="224.0" font-size="14" fill="#1d1d1f" font-weight="700">알짜 전하</text><line x1="150.0" y1="224.0" x2="490.0" y2="224.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round"></line><text x="506.0" y="216.0" font-size="12.5" fill="#2b2f36">p쪽에 −, n쪽에 +가</text><text x="506.0" y="235.0" font-size="12.5" fill="#2b2f36">드러난다.</text><rect x="274" y="224" width="46" height="26" fill="#0e8a83" opacity="0.8"></rect><rect x="320" y="198" width="46" height="26" fill="#5d6f9c" opacity="0.8"></rect><text x="297.0" y="242.0" font-size="14" fill="#fff" font-weight="800" text-anchor="middle">−</text><text x="343.0" y="216.0" font-size="14" fill="#fff" font-weight="800" text-anchor="middle">+</text><text x="16.0" y="324.0" font-size="14" fill="#1d1d1f" font-weight="700">전기장의 크기</text><line x1="150.0" y1="356.0" x2="490.0" y2="356.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round"></line><text x="506.0" y="316.0" font-size="12.5" fill="#2b2f36">드러난 전하를 끝에서부터</text><text x="506.0" y="335.0" font-size="12.5" fill="#2b2f36">더해 간 값. 접합에서 가장 세다.</text><polyline points="150.0,356.0 274.0,356.0 320.0,302.0 366.0,356.0 490.0,356.0" fill="none" stroke="#a86a12" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="16.0" y="424.0" font-size="14" fill="#1d1d1f" font-weight="700">전위</text><line x1="150.0" y1="456.0" x2="490.0" y2="456.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round"></line><text x="506.0" y="416.0" font-size="12.5" fill="#2b2f36">전기장을 더해 간 값. 양 끝의</text><text x="506.0" y="435.0" font-size="12.5" fill="#2b2f36">차이가 접합 전위다.</text><polyline points="150.0,452.0 274.0,452.0 278.6,451.8 283.2,451.0 287.8,449.8 292.4,448.2 297.0,446.0 301.6,443.4 306.2,440.2 310.8,436.6 315.4,432.6 320.0,428.0 324.6,423.4 329.2,419.4 333.8,415.8 338.4,412.6 343.0,410.0 347.6,407.8 352.2,406.2 356.8,405.0 361.4,404.2 366.0,404.0 490.0,404.0" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><line x1="476.0" y1="450.0" x2="476.0" y2="415.0" stroke="#a86a12" stroke-width="1.6" stroke-linecap="round"></line><path d="M479.9,415.0 L476.0,408.0 L472.1,415.0 Z" fill="#a86a12"></path><text x="468.0" y="434.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="end">접합 전위</text><text x="16.0" y="488.0" font-size="12.5" fill="#5f6368">개념도 · 두 층이 대칭이고 경계가 뚜렷하다고 본 모형</text></svg>
-<!-- /JX:profile -->
-<figcaption><b>그림 2. 접합을 가로지르는 네 가지 값.</b> 위에서 아래로 읽는다. 이온이 줄면 전하가 드러나고, 전하를 더해 가면 전기장, 전기장을 더해 가면 전위가 된다.</figcaption>
-</figure>
-<p><strong>접합 전위는 얼마인가.</strong> 한 이온의 농도가 두 층에서 c<sub>1</sub>과 c<sub>2</sub>라면, 확산을 정확히 막는 전압은 다음과 같습니다.</p>
-<p><span class="math display">\[\Delta V = \frac{kT}{q}\ln\frac{c_1}{c_2}\]</span></p>
-<p>실온에서 kT/q는 25.7 mV입니다. 농도의 비가 10배가 될 때마다 25.7 × 2.303 ≈ 59 mV가 더 필요합니다. 이 식에는 확산계수가 없습니다. <span class="key">이온이 느린 고분자로 바꾸어도 평형 전위는 같고, 도달하는 시간만 길어집니다.</span></p>
-<p><strong>염이 있으면 낮아집니다.</strong> 짝이온 말고 여분으로 들어 있는 양이온과 음이온을 <strong>염(excess salt)</strong>이라 합니다. 염이 많으면 두 층의 농도가 서로 비슷해지므로 접합 전위가 줄어듭니다. 고정 전하를 1, 염을 x로 놓으면 p층의 양이온은 1 + x, n층의 양이온은 x이고, 농도의 비는 (1 + x)/x입니다.</p>
-<figure class="rv-fig figure">
-<!-- JX:salt -->
-<svg class="rv-svg" viewbox="0 0 720 368" role="img" aria-label="염의 양이 0.01, 0.1, 1, 10 퍼센트일 때 계산한 접합 전위 237, 178, 119, 62 mV를 로그 가로축에 그린 곡선."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">염이 10배 늘 때마다 접합 전위는 약 59 mV씩 낮아진다</text><line x1="86.0" y1="286.0" x2="690.0" y2="286.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="78.0" y="290.5" font-size="12.5" fill="#5f6368" text-anchor="end">0</text><line x1="86.0" y1="206.0" x2="690.0" y2="206.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="78.0" y="210.5" font-size="12.5" fill="#5f6368" text-anchor="end">100</text><line x1="86.0" y1="126.0" x2="690.0" y2="126.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="78.0" y="130.5" font-size="12.5" fill="#5f6368" text-anchor="end">200</text><text x="16.0" y="54.0" font-size="12.5" fill="#5f6368" font-weight="700">접합 전위 (mV)</text><polyline points="96.0,96.6 105.5,99.8 114.9,102.9 124.4,106.1 133.9,109.3 143.3,112.4 152.8,115.6 162.2,118.7 171.7,121.9 181.2,125.0 190.6,128.2 200.1,131.3 209.6,134.5 219.0,137.6 228.5,140.8 237.9,144.0 247.4,147.1 256.9,150.3 266.3,153.4 275.8,156.6 285.3,159.7 294.7,162.9 304.2,166.0 313.6,169.2 323.1,172.3 332.6,175.4 342.0,178.6 351.5,181.7 361.0,184.9 370.4,188.0 379.9,191.1 389.3,194.2 398.8,197.4 408.3,200.5 417.7,203.6 427.2,206.7 436.7,209.7 446.1,212.8 455.6,215.9 465.0,218.9 474.5,221.9 484.0,225.0 493.4,227.9 502.9,230.9 512.4,233.8 521.8,236.7" fill="none" stroke="#0e8a83" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="96.0" cy="96.6" r="5" fill="#0e8a83"></circle><text x="108.0" y="88.6" font-size="14" fill="#1d1d1f" font-weight="700">237 mV</text><line x1="96.0" y1="286.0" x2="96.0" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="96.0" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.01 %</text><circle cx="237.9" cy="144.0" r="5" fill="#0e8a83"></circle><text x="249.9" y="136.0" font-size="14" fill="#1d1d1f" font-weight="700">178 mV</text><line x1="237.9" y1="286.0" x2="237.9" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="237.9" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 %</text><circle cx="379.9" cy="191.1" r="5" fill="#0e8a83"></circle><text x="391.9" y="183.1" font-size="14" fill="#1d1d1f" font-weight="700">119 mV</text><line x1="379.9" y1="286.0" x2="379.9" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="379.9" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 %</text><circle cx="521.8" cy="236.7" r="5" fill="#0e8a83"></circle><text x="533.8" y="228.7" font-size="14" fill="#1d1d1f" font-weight="700">62 mV</text><line x1="521.8" y1="286.0" x2="521.8" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="521.8" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 %</text><text x="388.0" y="330.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">막 안의 염: 고정 전하 100개에 여분의 이온쌍 몇 개인가 (로그 눈금)</text><text x="16.0" y="356.0" font-size="12.5" fill="#5f6368">계산값 · 이온이 서로 방해하지 않고 평형에 이르렀다고 본 이상 용액 근사 · 실온 kT/q = 25.7 mV</text></svg>
-<!-- /JX:salt -->
-<figcaption><b>그림 3. 염의 양과 접합 전위.</b> 염이 고정 전하의 1 %면 (1.01/0.01) = 101이고, 25.7 × ln 101 ≈ 119 mV다. 이온이 서로 방해하지 않는다고 본 계산이라, 용매 없는 고분자에서 얼마나 맞는지는 아직 확인되지 않았다.</figcaption>
-</figure>
-<div class="callout callout-style-default callout-note callout-titled" title="더 알아보기: 고갈층은 얼마나 두꺼운가">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">노트</span>더 알아보기: 고갈층은 얼마나 두꺼운가
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>전하가 고르게 퍼져 있다고 보면 고갈층의 폭은 W = 2√(εV/qN)입니다. N은 고정 전하의 농도, ε은 유전율입니다. N = 3 M, 상대유전율 10, V = 0.2 V를 넣으면 약 0.5 nm가 나옵니다 <span class="tag tag-interp">계산</span>.</p>
-<p>이온 하나보다 얇은 값입니다. "정말 0.5 nm"라는 뜻이 아니라, <span class="key">전하가 빽빽한 고분자에는 이 식을 그대로 쓰기 어렵다는 신호</span>로 읽습니다. 실제로 논문이 보고한 두께는 이보다 훨씬 큽니다. 그 차이는 <a href="../junctions/mechanisms.html#names">왜 정류하나</a>에서 비교합니다.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="rectify" class="level2">
-<h2 class="anchored" data-anchor-id="rectify">정류: 전압의 방향에 따라 달라진다</h2>
-<figure class="rv-fig figure">
-<!-- JX:bias -->
-<svg class="rv-svg" viewbox="0 0 720 374" role="img" aria-label="역방향에서는 짝이온이 전극 쪽으로 끌려가 접합이 비고 전위가 접합에서 크게 변한다. 정방향에서는 짝이온이 접합으로 몰려오고 전위가 전극 앞과 막 속으로 나뉜다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">전압의 방향에 따라 짝이온이 접합에서 멀어지거나 모인다</text><text x="16.0" y="58.0" font-size="14" fill="#1d1d1f" font-weight="800">역방향 (reverse bias): p층에 −</text><rect x="16.0" y="78.0" width="16.0" height="104.0" rx="3" fill="#59636f"></rect><rect x="330.0" y="78.0" width="16.0" height="104.0" rx="3" fill="#59636f"></rect><text x="24.0" y="135.0" font-size="16" fill="#fff" font-weight="800" text-anchor="middle">−</text><text x="338.0" y="135.0" font-size="16" fill="#fff" font-weight="800" text-anchor="middle">+</text><rect x="32.0" y="78.0" width="149.0" height="104.0" rx="0" fill="#e9f5f3"></rect><rect x="181.0" y="78.0" width="149.0" height="104.0" rx="0" fill="#eef1f8"></rect><line x1="181.0" y1="78.0" x2="181.0" y2="182.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><circle cx="133.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="129.6" y1="98.0" x2="136.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="133.0" y1="94.6" x2="133.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="229.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="225.6" y1="98.0" x2="232.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="107.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="103.6" y1="98.0" x2="110.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="107.0" y1="94.6" x2="107.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="255.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="251.6" y1="98.0" x2="258.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="81.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="77.6" y1="98.0" x2="84.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="81.0" y1="94.6" x2="81.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="281.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="277.6" y1="98.0" x2="284.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="55.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="51.6" y1="98.0" x2="58.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="55.0" y1="94.6" x2="55.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="307.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="303.6" y1="98.0" x2="310.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="133.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="129.6" y1="130.0" x2="136.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="133.0" y1="126.6" x2="133.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="229.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="225.6" y1="130.0" x2="232.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="107.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="103.6" y1="130.0" x2="110.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="107.0" y1="126.6" x2="107.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="255.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="251.6" y1="130.0" x2="258.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="81.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="77.6" y1="130.0" x2="84.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="81.0" y1="126.6" x2="81.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="281.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="277.6" y1="130.0" x2="284.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="55.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="51.6" y1="130.0" x2="58.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="55.0" y1="126.6" x2="55.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="307.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="303.6" y1="130.0" x2="310.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="133.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="129.6" y1="162.0" x2="136.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="133.0" y1="158.6" x2="133.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="229.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="225.6" y1="162.0" x2="232.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><circle cx="107.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="103.6" y1="162.0" x2="110.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="107.0" y1="158.6" x2="107.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="255.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="251.6" y1="162.0" x2="258.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><circle cx="81.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="77.6" y1="162.0" x2="84.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="81.0" y1="158.6" x2="81.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="281.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="277.6" y1="162.0" x2="284.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><circle cx="55.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="51.6" y1="162.0" x2="58.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="55.0" y1="158.6" x2="55.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="307.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="303.6" y1="162.0" x2="310.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="169.0" y1="198.0" x2="49.0" y2="198.0" stroke="#c2682b" stroke-width="2.2" stroke-linecap="round"></line><path d="M49.0,193.1 L40.0,198.0 L49.0,202.9 Z" fill="#c2682b"></path><line x1="193.0" y1="198.0" x2="313.0" y2="198.0" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"></line><path d="M313.0,202.9 L322.0,198.0 L313.0,193.1 Z" fill="#2b59c3"></path><line x1="32.0" y1="292.0" x2="330.0" y2="292.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round"></line><text x="32.0" y="230.0" font-size="12.5" fill="#5f6368" font-weight="700">전위</text><polyline points="32.0,288.0 151.0,286.0 169.0,276.0 193.0,252.0 211.0,244.0 330.0,242.0" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="32.0" y="314.0" font-size="12.5" fill="#2b2f36">전압이 대부분 접합에 걸린다.</text><text x="32.0" y="333.0" font-size="12.5" fill="#a86a12" font-weight="700">접합은 축전기처럼 잠깐 충전된 뒤 막는다.</text><text x="374.0" y="58.0" font-size="14" fill="#1d1d1f" font-weight="800">정방향 (forward bias): p층에 +</text><rect x="374.0" y="78.0" width="16.0" height="104.0" rx="3" fill="#59636f"></rect><rect x="688.0" y="78.0" width="16.0" height="104.0" rx="3" fill="#59636f"></rect><text x="382.0" y="135.0" font-size="16" fill="#fff" font-weight="800" text-anchor="middle">+</text><text x="696.0" y="135.0" font-size="16" fill="#fff" font-weight="800" text-anchor="middle">−</text><rect x="390.0" y="78.0" width="149.0" height="104.0" rx="0" fill="#e9f5f3"></rect><rect x="539.0" y="78.0" width="149.0" height="104.0" rx="0" fill="#eef1f8"></rect><line x1="539.0" y1="78.0" x2="539.0" y2="182.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><circle cx="526.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="522.6" y1="98.0" x2="529.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="526.0" y1="94.6" x2="526.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="552.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="548.6" y1="98.0" x2="555.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="502.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="498.6" y1="98.0" x2="505.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="502.0" y1="94.6" x2="502.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="576.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="572.6" y1="98.0" x2="579.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="478.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="474.6" y1="98.0" x2="481.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="478.0" y1="94.6" x2="478.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="600.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="596.6" y1="98.0" x2="603.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="454.0" cy="98.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="450.6" y1="98.0" x2="457.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><line x1="454.0" y1="94.6" x2="454.0" y2="101.4" stroke="#fff" stroke-width="1.7"></line><circle cx="624.0" cy="98.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="620.6" y1="98.0" x2="627.4" y2="98.0" stroke="#fff" stroke-width="1.7"></line><circle cx="526.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="522.6" y1="130.0" x2="529.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="526.0" y1="126.6" x2="526.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="552.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="548.6" y1="130.0" x2="555.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="502.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="498.6" y1="130.0" x2="505.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="502.0" y1="126.6" x2="502.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="576.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="572.6" y1="130.0" x2="579.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="478.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="474.6" y1="130.0" x2="481.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="478.0" y1="126.6" x2="478.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="600.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="596.6" y1="130.0" x2="603.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="454.0" cy="130.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="450.6" y1="130.0" x2="457.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><line x1="454.0" y1="126.6" x2="454.0" y2="133.4" stroke="#fff" stroke-width="1.7"></line><circle cx="624.0" cy="130.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="620.6" y1="130.0" x2="627.4" y2="130.0" stroke="#fff" stroke-width="1.7"></line><circle cx="526.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="522.6" y1="162.0" x2="529.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="526.0" y1="158.6" x2="526.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="552.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="548.6" y1="162.0" x2="555.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><circle cx="502.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="498.6" y1="162.0" x2="505.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="502.0" y1="158.6" x2="502.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="576.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="572.6" y1="162.0" x2="579.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><circle cx="478.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="474.6" y1="162.0" x2="481.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="478.0" y1="158.6" x2="478.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="600.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="596.6" y1="162.0" x2="603.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><circle cx="454.0" cy="162.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="450.6" y1="162.0" x2="457.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="454.0" y1="158.6" x2="454.0" y2="165.4" stroke="#fff" stroke-width="1.7"></line><circle cx="624.0" cy="162.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="620.6" y1="162.0" x2="627.4" y2="162.0" stroke="#fff" stroke-width="1.7"></line><line x1="398.0" y1="198.0" x2="518.0" y2="198.0" stroke="#c2682b" stroke-width="2.2" stroke-linecap="round"></line><path d="M518.0,202.9 L527.0,198.0 L518.0,193.1 Z" fill="#c2682b"></path><line x1="680.0" y1="198.0" x2="560.0" y2="198.0" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round"></line><path d="M560.0,193.1 L551.0,198.0 L560.0,202.9 Z" fill="#2b59c3"></path><line x1="390.0" y1="292.0" x2="688.0" y2="292.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round"></line><text x="390.0" y="230.0" font-size="12.5" fill="#5f6368" font-weight="700">전위</text><polyline points="390.0,244.0 402.0,258.0 529.0,262.0 549.0,268.0 676.0,274.0 688.0,288.0" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="390.0" y="314.0" font-size="12.5" fill="#2b2f36">전압이 전극 앞과 막 속으로 나뉜다.</text><text x="390.0" y="333.0" font-size="12.5" fill="#0e8a83" font-weight="700">접합은 저항처럼 이온을 통과시킨다.</text><circle cx="28.0" cy="356.0" r="7.5" fill="#c2682b" stroke="#c2682b" stroke-width="1.5"></circle><line x1="24.6" y1="356.0" x2="31.4" y2="356.0" stroke="#fff" stroke-width="1.7"></line><line x1="28.0" y1="352.6" x2="28.0" y2="359.4" stroke="#fff" stroke-width="1.7"></line><text x="41.0" y="361.0" font-size="12.5" fill="#2b2f36">움직이는 양이온</text><circle cx="180.0" cy="356.0" r="7.5" fill="#2b59c3" stroke="#2b59c3" stroke-width="1.5"></circle><line x1="176.6" y1="356.0" x2="183.4" y2="356.0" stroke="#fff" stroke-width="1.7"></line><text x="193.0" y="361.0" font-size="12.5" fill="#2b2f36">움직이는 음이온</text><text x="330.0" y="361.0" font-size="12.5" fill="#5f6368">개념도 · 고정 전하는 생략</text></svg>
-<!-- /JX:bias -->
-<figcaption><b>그림 4. 역방향과 정방향.</b> 위는 이온의 분포, 아래는 전위다. 역방향에서는 짝이온이 접합에서 멀어지고, 정방향에서는 접합으로 모인다.</figcaption>
-</figure>
-<p>같은 크기의 정방향 전류를 역방향 전류로 나눈 값이 <strong>정류비(rectification ratio)</strong>입니다. 정류비가 30이면 정방향 전류가 30배 크다는 뜻입니다.</p>
-<p>그림 4까지는 거의 모든 논문이 같습니다. <span class="key">역방향에서 이온을 막는 것이 정확히 무엇인지에서 설명이 갈립니다.</span> 그 비교가 <a href="../junctions/mechanisms.html">왜 정류하나</a>의 내용입니다.</p>
-</section>
-<section id="measure" class="level2">
-<h2 class="anchored" data-anchor-id="measure">측정: 네 가지 곡선</h2>
-<figure class="rv-fig figure">
-<!-- JX:four -->
-<svg class="rv-svg" viewbox="0 0 720 500" role="img" aria-label="I–V 곡선, Q–V 곡선, 임피던스, 개방 회로 전압의 네 칸. 각각 정류비, 문턱 전압, 저주파의 접합 봉우리, 세 계면의 전위차를 읽는 자리를 보인다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">네 가지 곡선: 무엇을 재고, 어디를 읽나</text><rect x="16.0" y="44.0" width="336.0" height="206.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="32.0" y="70.0" font-size="14" fill="#1d1d1f" font-weight="800">I–V 곡선</text><text x="32.0" y="90.0" font-size="12.5" fill="#5f6368">전압을 훑으며 전류를 잰다</text><line x1="76.0" y1="166.0" x2="302.0" y2="166.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="189.0" y1="104.0" x2="189.0" y2="180.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><polyline points="84.0,172.0 183.0,169.0 189.0,166.0 219.0,160.0 251.0,140.0 277.0,108.0" fill="none" stroke="#2b59c3" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="120.0" y="156.0" font-size="12.5" fill="#5f6368" text-anchor="middle">역방향: 막힘</text><text x="247.0" y="116.0" font-size="12.5" fill="#2b59c3" font-weight="700" text-anchor="end">정방향</text><text x="307.0" y="171.0" font-size="12.5" fill="#5f6368">전압</text><text x="32.0" y="212.0" font-size="12.5" fill="#2b2f36">오른쪽만 솟으면 정류다. 같은 크기의</text><text x="32.0" y="231.0" font-size="12.5" fill="#2b2f36">±전압에서 전류의 비가 정류비다.</text><rect x="368.0" y="44.0" width="336.0" height="206.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="384.0" y="70.0" font-size="14" fill="#1d1d1f" font-weight="800">Q–V 곡선</text><text x="384.0" y="90.0" font-size="12.5" fill="#5f6368">전압을 걸고 쌓인 전하를 잰다</text><line x1="428.0" y1="166.0" x2="654.0" y2="166.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="525.0" y1="104.0" x2="525.0" y2="180.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><polyline points="436.0,174.0 525.0,166.0 557.0,162.0 625.0,108.0" fill="none" stroke="#2b59c3" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="557.0" cy="162.0" r="4.5" fill="#a86a12"></circle><text x="563.0" y="182.0" font-size="12.5" fill="#a86a12" font-weight="700">문턱 전압</text><text x="659.0" y="171.0" font-size="12.5" fill="#5f6368">전압</text><text x="384.0" y="212.0" font-size="12.5" fill="#2b2f36">기울기가 용량이다. 꺾이는 전압을</text><text x="384.0" y="231.0" font-size="12.5" fill="#2b2f36">접합이 열리는 문턱으로 읽는다.</text><rect x="16.0" y="264.0" width="336.0" height="206.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="32.0" y="290.0" font-size="14" fill="#1d1d1f" font-weight="800">임피던스 (EIS)</text><text x="32.0" y="310.0" font-size="12.5" fill="#5f6368">주파수를 바꿔 가며 잰다</text><line x1="76.0" y1="388.0" x2="302.0" y2="388.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="76.0" y1="324.0" x2="76.0" y2="388.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><polyline points="76.0,381.0 81.7,378.3 87.3,374.5 93.0,369.5 98.6,363.2 104.2,356.1 109.9,348.7 115.5,341.9 121.2,336.6 126.8,333.5 132.5,333.2 138.2,335.8 143.8,340.7 149.4,347.3 155.1,354.6 160.8,361.9 166.4,368.3 172.1,373.6 177.7,377.7 183.3,380.5 189.0,382.4 194.7,383.6 200.3,384.2 205.9,384.5 211.6,384.6 217.2,384.5 222.9,384.3 228.6,383.7 234.2,382.9 239.8,381.7 245.5,380.0 251.2,377.7 256.8,375.0 262.4,372.0 268.1,368.8 273.8,365.7 279.4,363.2 285.1,361.6 290.7,361.0 296.4,361.6 302.0,363.2" fill="none" stroke="#2b59c3" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="76.0,384.1 81.7,383.5 87.3,382.6 93.0,381.4 98.6,380.0 104.2,378.3 109.9,376.6 115.5,375.1 121.2,373.8 126.8,373.1 132.5,373.1 138.2,373.6 143.8,374.8 149.4,376.3 155.1,378.0 160.8,379.7 166.4,381.2 172.1,382.4 177.7,383.3 183.3,384.0 189.0,384.4 194.7,384.7 200.3,384.8 205.9,384.8 211.6,384.8 217.2,384.6 222.9,384.3 228.6,383.7 234.2,382.9 239.8,381.7 245.5,380.0 251.2,377.7 256.8,375.0 262.4,372.0 268.1,368.8 273.8,365.7 279.4,363.2 285.1,361.6 290.7,361.0 296.4,361.6 302.0,363.2" fill="none" stroke="#c2682b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"></polyline><text x="162.0" y="334.0" font-size="12.5" fill="#2b59c3" font-weight="700">역방향</text><text x="180.0" y="366.0" font-size="12.5" fill="#c2682b" font-weight="700">정방향</text><text x="76.0" y="403.0" font-size="12.5" fill="#5f6368">낮은 주파수</text><text x="302.0" y="403.0" font-size="12.5" fill="#5f6368" text-anchor="end">높은 주파수</text><text x="70.0" y="358.0" font-size="12.5" fill="#5f6368" text-anchor="end">위상각</text><text x="32.0" y="432.0" font-size="12.5" fill="#2b2f36">저주파의 봉우리가 접합의 몫이다.</text><text x="32.0" y="451.0" font-size="12.5" fill="#2b2f36">고주파에서는 막 속의 저항만 보인다.</text><rect x="368.0" y="264.0" width="336.0" height="206.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="384.0" y="290.0" font-size="14" fill="#1d1d1f" font-weight="800">개방 회로 전압 (OCV)</text><text x="384.0" y="310.0" font-size="12.5" fill="#5f6368">전류 없이 전압만 읽는다</text><rect x="402.0" y="330.0" width="16.0" height="28.0" rx="0" fill="#59636f"></rect><rect x="418.0" y="330.0" width="112.0" height="28.0" rx="0" fill="#e9f5f3"></rect><rect x="530.0" y="330.0" width="112.0" height="28.0" rx="0" fill="#eef1f8"></rect><rect x="642.0" y="330.0" width="16.0" height="28.0" rx="0" fill="#59636f"></rect><text x="474.0" y="349.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">p층</text><text x="586.0" y="349.0" font-size="12.5" fill="#5d6f9c" font-weight="700" text-anchor="middle">n층</text><line x1="418.0" y1="380.0" x2="418.0" y2="369.0" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round"></line><path d="M421.9,369.0 L418.0,362.0 L414.1,369.0 Z" fill="#5f6368"></path><text x="418.0" y="396.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">전극 | p층</text><line x1="530.0" y1="380.0" x2="530.0" y2="369.0" stroke="#a86a12" stroke-width="1.8" stroke-linecap="round"></line><path d="M533.9,369.0 L530.0,362.0 L526.1,369.0 Z" fill="#a86a12"></path><text x="530.0" y="396.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="middle">접합</text><line x1="642.0" y1="380.0" x2="642.0" y2="369.0" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round"></line><path d="M645.9,369.0 L642.0,362.0 L638.1,369.0 Z" fill="#5f6368"></path><text x="642.0" y="396.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">n층 | 전극</text><text x="384.0" y="432.0" font-size="12.5" fill="#2b2f36">세 계면의 전위차가 더해져 읽힌다.</text><text x="384.0" y="451.0" font-size="12.5" fill="#2b2f36">가운데만 접합의 몫이다.</text><text x="16.0" y="488.0" font-size="12.5" fill="#5f6368">전형적인 모양만 보인 개념도 · 축의 값은 실제 자료가 아니다</text></svg>
-<!-- /JX:four -->
-<figcaption><b>그림 5. 네 가지 측정.</b> 앞의 셋은 접합이 이온을 얼마나 막는지를 본다. Q–V의 꺾임과 OCV는 접합 전위를 짐작하는 데 쓴다.</figcaption>
-</figure>
-<p><strong>임피던스는 왜 낮은 주파수를 보나.</strong> 작은 교류 전압을 걸고 주파수를 바꿔 가며 잽니다. 주파수가 높으면 이온이 접합에 쌓일 시간이 없어 막 속의 저항만 보입니다. 주파수가 낮으면 이온이 접합까지 가서 쌓이므로 접합이 드러납니다.</p>
-<p><strong>봉우리가 안 보여도 접합은 있을 수 있습니다.</strong> 접합의 저항 R과 용량 C가 함께 만드는 봉우리는 주파수 1/(2πRC) 근처에 나타납니다. 역방향으로 갈수록 R이 커져 봉우리가 낮은 주파수로 옮겨 갑니다. <a href="../papers.html#p-10-1126-sciadv-aea5656">Y. M. Kim 2025</a>가 보고한 값으로 계산하면 다음과 같습니다 <span class="tag tag-interp">계산</span>.</p>
+<p>물을 머금은 것은 <strong>하이드로젤</strong>, 용매 없이 고무처럼 말랑한 것은 <strong>ionoelastomer</strong>라 부릅니다. 하이드로젤에서는 이온이 물속을 지납니다. Ionoelastomer에서는 사슬이 꿈틀거리며 자리를 내줄 때 이온이 옮겨 갑니다. 그래서 사슬이 굳는 온도(유리 전이 온도, T<sub>g</sub>)가 실온보다 낮아야 합니다. <span class="key">어느 곳이든 유리처럼 굳으면 이온은 거기서 크게 느려집니다.</span></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>걸어 준 전압</th>
-<th>접합 저항</th>
-<th>접합 용량</th>
-<th>봉우리의 주파수</th>
+<th>이름</th>
+<th>층</th>
+<th>무엇인가</th>
+<th>나오는 논문</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>+2 V (정방향)</td>
-<td>30.9 kΩ</td>
-<td>3.3 µF</td>
-<td>1.6 Hz</td>
+<td>PSS, PAMPSA</td>
+<td>p</td>
+<td>설폰산 음이온이 고정된 고분자. 하이드로젤에서 많이 쓴다</td>
+<td><a href="../papers.html#p-10-1021-ja072449z">Velev 2007</a>, <a href="../papers.html#p-10-1002-anie-200900045">정택동 2009</a></td>
 </tr>
 <tr class="even">
-<td>0 V</td>
-<td>100.6 kΩ</td>
-<td>22.1 µF</td>
-<td>0.07 Hz</td>
+<td>PDAC (= PDADMAC)</td>
+<td>n</td>
+<td>4차 암모늄 양이온이 고정된 고분자</td>
+<td><a href="../papers.html#p-10-1021-ja072449z">Velev 2007</a>, <a href="../papers.html#p-10-1002-anie-200900045">정택동 2009</a>, <a href="../papers.html#p-10-1073-pnas-1903900116">선정윤 2019(PNAS)</a></td>
 </tr>
 <tr class="odd">
-<td>−1 V (역방향)</td>
-<td>153.8 kΩ</td>
-<td>298 µF</td>
-<td>0.0035 Hz</td>
+<td>ES</td>
+<td>p</td>
+<td>설폰산 음이온이 고정된 아크릴 고분자. 짝이온은 EMIM<sup>+</sup></td>
+<td><a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a></td>
+</tr>
+<tr class="even">
+<td>EA (고분자는 PEA)</td>
+<td>p</td>
+<td>TFSI<sup>−</sup>를 닮은 음이온이 고정된 아크릴 고분자. 짝이온은 EMIM<sup>+</sup></td>
+<td><a href="../papers.html#p-10-1002-adma-202304455">Pikul 2023</a>, <a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a></td>
+</tr>
+<tr class="odd">
+<td>AT (고분자는 PAT)</td>
+<td>n</td>
+<td>이미다졸륨 양이온이 고정된 아크릴 고분자. 짝이온은 TFSI<sup>−</sup></td>
+<td><a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a> 이후 많은 무용매 논문</td>
+</tr>
+<tr class="even">
+<td>PMPMS</td>
+<td>둘 다</td>
+<td>실록산 사슬. 많이 넣을수록 사슬이 빨리 움직인다</td>
+<td><a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a></td>
+</tr>
+<tr class="odd">
+<td>AP / CP</td>
+<td>p / n</td>
+<td>음이온성 / 양이온성 고분자. CP 뒤의 숫자는 이온성 단량체의 mol%</td>
+<td><a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a></td>
+</tr>
+<tr class="even">
+<td>[EMIM][TFSI]</td>
+<td>–</td>
+<td>두 이온이 모두 움직이는 이온성 액체(ionic liquid, IL)</td>
+<td>여러 논문</td>
 </tr>
 </tbody>
 </table>
-<p>0.1 Hz까지만 쟀다면 역방향의 봉우리는 화면 밖에 있고 꼬리만 보입니다. <span class="key">잰 주파수의 범위를 먼저 확인해야 "접합이 사라졌다"와 "범위 밖으로 나갔다"를 구별할 수 있습니다.</span></p>
-<p><strong>OCV는 접합 전위가 아닙니다.</strong> 전류 없이 두 전극 사이의 전압을 읽으면 세 계면의 전위차가 더해져 나옵니다. 전극 두 개가 같은 금속이어도 한쪽은 p층, 다른 쪽은 n층과 닿으므로 양 끝의 몫이 서로 지워지지 않습니다.</p>
+<figure class="rv-fig figure">
+<!-- JX:polymers -->
+<svg class="rv-svg" viewbox="0 0 720 1136" role="img" aria-label="단량체의 C=C가 열려 고분자가 되는 그림과, PSS, PAMPSA, PDAC, ES, EA, AT, PMPMS에 AT를 붙인 실록산, CP의 반복 단위, 이온성 액체 EMIM TFSI의 구조. 음전하가 사슬에 붙은 것은 p층, 양전하가 붙은 것은 n층이다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">색칠한 곳이 사슬에 묶인 전하다</text><rect x="16.0" y="42.0" width="688.0" height="112.0" rx="12" fill="#f5f5f7"></rect><line x1="55.2" y1="83.6" x2="81.2" y2="95.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="56.8" y1="80.4" x2="82.8" y2="92.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="82.0" y1="94.0" x2="82.0" y2="118.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="82.0" cy="124.0" r="7.6" fill="#fff"></circle><text x="82.0" y="128.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">R</text><circle cx="56.0" cy="82.0" r="4.2" fill="#1f9d55"></circle><circle cx="82.0" cy="94.0" r="4.2" fill="#1f9d55"></circle><text x="66.0" y="66.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">단량체</text><line x1="118.0" y1="92.0" x2="167.0" y2="92.0" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round"></line><path d="M167.0,97.0 L176.0,92.0 L167.0,87.0 Z" fill="#1d1d1f"></path><text x="147.0" y="82.0" font-size="12.5" fill="#2b2f36" font-weight="700" text-anchor="middle">중합</text><line x1="196.0" y1="94.0" x2="222.0" y2="82.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="222.0" y1="82.0" x2="244.0" y2="94.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="244.0" y1="94.0" x2="270.0" y2="82.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="244.0" y1="94.0" x2="244.0" y2="118.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="244.0" cy="124.0" r="7.6" fill="#fff"></circle><text x="244.0" y="128.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">R</text><circle cx="222.0" cy="82.0" r="4.2" fill="#1f9d55"></circle><circle cx="244.0" cy="94.0" r="4.2" fill="#1f9d55"></circle><path d="M214.0,63.0 H208.0 V113.0 H214.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M252.0,63.0 H258.0 V113.0 H252.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="262.0" y="117.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><text x="312.0" y="72.0" font-size="12.5" fill="#2b2f36">C=C 이중결합이 열리면서 옆 분자와 이어진다.</text><text x="312.0" y="92.0" font-size="12.5" fill="#2b2f36">이어진 줄이 주사슬(가로), 매달린 R이 곁사슬(아래)이다.</text><text x="312.0" y="112.0" font-size="12.5" fill="#2b2f36">대괄호 [ ] 안이 되풀이되는 단위이고 n은 되풀이한 수다.</text><circle cx="316.0" cy="134.0" r="4.2" fill="#1f9d55"></circle><text x="327.0" y="138.5" font-size="12.5" fill="#1f9d55" font-weight="700">중합 전에 C=C였던 탄소</text><rect x="16.0" y="166.0" width="222.0" height="236.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="30.0" y="191.0" font-size="14" fill="#1d1d1f" font-weight="800">PSS</text><text x="30.0" y="210.0" font-size="12.5" fill="#5f6368">폴리(스타이렌 설폰산)</text><rect x="190.0" y="176.0" width="38.0" height="21.0" rx="10" fill="#e4eefd"></rect><text x="209.0" y="191.0" font-size="12.5" fill="#2f6bd6" font-weight="700" text-anchor="middle">p층</text><circle cx="99.0" cy="354.0" r="10.5" fill="#c9dcfb"></circle><circle cx="145.0" cy="354.0" r="10.5" fill="#c9dcfb"></circle><circle cx="122.0" cy="377.0" r="10.5" fill="#c9dcfb"></circle><circle cx="122.0" cy="354.0" r="10.5" fill="#c9dcfb"></circle><line x1="74.0" y1="262.0" x2="100.0" y2="250.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="100.0" y1="250.0" x2="122.0" y2="262.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="262.0" x2="148.0" y2="250.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="262.0" x2="122.0" y2="286.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="121.1" y1="287.6" x2="140.1" y2="298.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.9" y1="284.4" x2="141.9" y2="295.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="141.0" y1="297.0" x2="141.0" y2="319.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="140.1" y1="317.4" x2="121.1" y2="328.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="141.9" y1="320.6" x2="122.9" y2="331.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="330.0" x2="103.0" y2="319.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="104.8" y1="319.0" x2="104.8" y2="297.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="101.2" y1="319.0" x2="101.2" y2="297.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="103.0" y1="297.0" x2="122.0" y2="286.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="330.0" x2="122.0" y2="354.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="352.2" x2="99.0" y2="352.2" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="355.8" x2="99.0" y2="355.8" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="355.8" x2="145.0" y2="355.8" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="352.2" x2="145.0" y2="352.2" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="122.0" y1="354.0" x2="122.0" y2="377.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="99.0" cy="354.0" r="7.6" fill="#c9dcfb"></circle><text x="99.0" y="358.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="145.0" cy="354.0" r="7.6" fill="#c9dcfb"></circle><text x="145.0" y="358.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="122.0" cy="377.0" r="7.6" fill="#c9dcfb"></circle><text x="122.0" y="381.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><text x="126.7" y="375.5" font-size="10.5" fill="#1d1d1f" font-weight="700">−</text><circle cx="122.0" cy="354.0" r="7.6" fill="#c9dcfb"></circle><text x="122.0" y="358.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="100.0" cy="250.0" r="4.2" fill="#1f9d55"></circle><circle cx="122.0" cy="262.0" r="4.2" fill="#1f9d55"></circle><path d="M92.0,231.0 H86.0 V281.0 H92.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M130.0,231.0 H136.0 V281.0 H130.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="140.0" y="285.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><rect x="249.0" y="166.0" width="222.0" height="236.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="263.0" y="191.0" font-size="14" fill="#1d1d1f" font-weight="800">PAMPSA · AP</text><text x="263.0" y="210.0" font-size="12.5" fill="#5f6368">짝이온이 EMIM⁺이면 AP100</text><rect x="423.0" y="176.0" width="38.0" height="21.0" rx="10" fill="#e4eefd"></rect><text x="442.0" y="191.0" font-size="12.5" fill="#2f6bd6" font-weight="700" text-anchor="middle">p층</text><circle cx="355.0" cy="357.0" r="10.5" fill="#c9dcfb"></circle><circle cx="401.0" cy="357.0" r="10.5" fill="#c9dcfb"></circle><circle cx="378.0" cy="380.0" r="10.5" fill="#c9dcfb"></circle><circle cx="378.0" cy="357.0" r="10.5" fill="#c9dcfb"></circle><line x1="297.0" y1="262.0" x2="323.0" y2="250.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="323.0" y1="250.0" x2="345.0" y2="262.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="345.0" y1="262.0" x2="371.0" y2="250.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="345.0" y1="262.0" x2="345.0" y2="285.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="344.1" y1="283.4" x2="324.1" y2="294.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="345.9" y1="286.6" x2="325.9" y2="297.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="345.0" y1="285.0" x2="364.0" y2="296.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="364.0" y1="296.0" x2="364.0" y2="319.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="364.0" y1="319.0" x2="342.0" y2="319.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="364.0" y1="319.0" x2="386.0" y2="319.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="364.0" y1="319.0" x2="364.0" y2="340.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="364.0" y1="340.0" x2="378.0" y2="357.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="378.0" y1="355.2" x2="355.0" y2="355.2" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="378.0" y1="358.8" x2="355.0" y2="358.8" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="378.0" y1="358.8" x2="401.0" y2="358.8" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="378.0" y1="355.2" x2="401.0" y2="355.2" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="378.0" y1="357.0" x2="378.0" y2="380.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="325.0" cy="296.0" r="7.6" fill="#fff"></circle><text x="325.0" y="300.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="364.0" cy="296.0" r="7.6" fill="#fff"></circle><text x="364.0" y="300.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><circle cx="377.0" cy="296.0" r="7.6" fill="#fff"></circle><text x="377.0" y="300.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">H</text><circle cx="355.0" cy="357.0" r="7.6" fill="#c9dcfb"></circle><text x="355.0" y="361.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="401.0" cy="357.0" r="7.6" fill="#c9dcfb"></circle><text x="401.0" y="361.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="378.0" cy="380.0" r="7.6" fill="#c9dcfb"></circle><text x="378.0" y="384.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><text x="382.7" y="378.5" font-size="10.5" fill="#1d1d1f" font-weight="700">−</text><circle cx="378.0" cy="357.0" r="7.6" fill="#c9dcfb"></circle><text x="378.0" y="361.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="323.0" cy="250.0" r="4.2" fill="#1f9d55"></circle><circle cx="345.0" cy="262.0" r="4.2" fill="#1f9d55"></circle><path d="M315.0,231.0 H309.0 V281.0 H315.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M353.0,231.0 H359.0 V281.0 H353.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="363.0" y="285.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><rect x="482.0" y="166.0" width="222.0" height="236.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="496.0" y="191.0" font-size="14" fill="#1d1d1f" font-weight="800">PDAC (PDADMAC)</text><text x="496.0" y="210.0" font-size="12.5" fill="#5f6368">고리가 주사슬 안에 있다</text><rect x="656.0" y="176.0" width="38.0" height="21.0" rx="10" fill="#fdeae2"></rect><text x="675.0" y="191.0" font-size="12.5" fill="#d9522f" font-weight="700" text-anchor="middle">n층</text><circle cx="589.0" cy="309.0" r="10.5" fill="#fbd5c6"></circle><line x1="528.0" y1="266.0" x2="554.0" y2="254.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="554.0" y1="254.0" x2="576.0" y2="266.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="576.0" y1="266.0" x2="602.0" y2="266.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="602.0" y1="266.0" x2="624.0" y2="254.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="624.0" y1="254.0" x2="650.0" y2="266.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="576.0" y1="266.0" x2="568.0" y2="292.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="568.0" y1="292.0" x2="589.0" y2="309.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="589.0" y1="309.0" x2="610.0" y2="292.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="610.0" y1="292.0" x2="602.0" y2="266.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="589.0" y1="309.0" x2="572.0" y2="326.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="589.0" y1="309.0" x2="606.0" y2="326.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="589.0" cy="309.0" r="7.6" fill="#fbd5c6"></circle><text x="589.0" y="313.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><text x="593.7" y="307.5" font-size="10.5" fill="#1d1d1f" font-weight="700">+</text><circle cx="554.0" cy="254.0" r="4.2" fill="#1f9d55"></circle><circle cx="576.0" cy="266.0" r="4.2" fill="#1f9d55"></circle><circle cx="602.0" cy="266.0" r="4.2" fill="#1f9d55"></circle><circle cx="624.0" cy="254.0" r="4.2" fill="#1f9d55"></circle><path d="M546.0,235.0 H540.0 V285.0 H546.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M632.0,235.0 H638.0 V285.0 H632.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="642.0" y="289.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><text x="496.0" y="354.0" font-size="12.5" fill="#2b2f36">C=C가 둘인 단량체가 고리를</text><text x="496.0" y="372.0" font-size="12.5" fill="#2b2f36">만들며 이어져 초록 점이 넷이다.</text><rect x="16.0" y="414.0" width="222.0" height="272.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="30.0" y="439.0" font-size="14" fill="#1d1d1f" font-weight="800">ES</text><text x="30.0" y="458.0" font-size="12.5" fill="#5f6368">설폰산 음이온 · 짝이온 EMIM⁺</text><rect x="190.0" y="424.0" width="38.0" height="21.0" rx="10" fill="#e4eefd"></rect><text x="209.0" y="439.0" font-size="12.5" fill="#2f6bd6" font-weight="700" text-anchor="middle">p층</text><circle cx="146.0" cy="618.0" r="10.5" fill="#c9dcfb"></circle><circle cx="192.0" cy="618.0" r="10.5" fill="#c9dcfb"></circle><circle cx="169.0" cy="641.0" r="10.5" fill="#c9dcfb"></circle><circle cx="169.0" cy="618.0" r="10.5" fill="#c9dcfb"></circle><line x1="64.0" y1="510.0" x2="90.0" y2="498.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="90.0" y1="498.0" x2="112.0" y2="510.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="112.0" y1="510.0" x2="138.0" y2="498.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="112.0" y1="510.0" x2="112.0" y2="533.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="111.1" y1="531.4" x2="91.1" y2="542.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="112.9" y1="534.6" x2="92.9" y2="545.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="112.0" y1="533.0" x2="131.0" y2="544.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="131.0" y1="544.0" x2="131.0" y2="567.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="131.0" y1="567.0" x2="150.0" y2="578.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="150.0" y1="578.0" x2="150.0" y2="601.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="150.0" y1="601.0" x2="169.0" y2="618.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="169.0" y1="616.2" x2="146.0" y2="616.2" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="169.0" y1="619.8" x2="146.0" y2="619.8" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="169.0" y1="619.8" x2="192.0" y2="619.8" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="169.0" y1="616.2" x2="192.0" y2="616.2" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="169.0" y1="618.0" x2="169.0" y2="641.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="92.0" cy="544.0" r="7.6" fill="#fff"></circle><text x="92.0" y="548.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="131.0" cy="544.0" r="7.6" fill="#fff"></circle><text x="131.0" y="548.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="146.0" cy="618.0" r="7.6" fill="#c9dcfb"></circle><text x="146.0" y="622.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="192.0" cy="618.0" r="7.6" fill="#c9dcfb"></circle><text x="192.0" y="622.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="169.0" cy="641.0" r="7.6" fill="#c9dcfb"></circle><text x="169.0" y="645.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><text x="173.7" y="639.5" font-size="10.5" fill="#1d1d1f" font-weight="700">−</text><circle cx="169.0" cy="618.0" r="7.6" fill="#c9dcfb"></circle><text x="169.0" y="622.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="90.0" cy="498.0" r="4.2" fill="#1f9d55"></circle><circle cx="112.0" cy="510.0" r="4.2" fill="#1f9d55"></circle><path d="M82.0,479.0 H76.0 V529.0 H82.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M120.0,479.0 H126.0 V529.0 H120.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="130.0" y="533.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><rect x="249.0" y="414.0" width="222.0" height="272.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="263.0" y="439.0" font-size="14" fill="#1d1d1f" font-weight="800">EA (고분자는 PEA)</text><text x="263.0" y="458.0" font-size="12.5" fill="#5f6368">TFSI⁻를 닮은 음이온</text><rect x="423.0" y="424.0" width="38.0" height="21.0" rx="10" fill="#e4eefd"></rect><text x="442.0" y="439.0" font-size="12.5" fill="#2f6bd6" font-weight="700" text-anchor="middle">p층</text><circle cx="384.0" cy="589.0" r="10.5" fill="#c9dcfb"></circle><circle cx="384.0" cy="635.0" r="10.5" fill="#c9dcfb"></circle><circle cx="430.0" cy="589.0" r="10.5" fill="#c9dcfb"></circle><circle cx="453.0" cy="612.0" r="10.5" fill="#c9dcfb"></circle><circle cx="384.0" cy="612.0" r="10.5" fill="#c9dcfb"></circle><circle cx="407.0" cy="612.0" r="10.5" fill="#c9dcfb"></circle><circle cx="430.0" cy="612.0" r="10.5" fill="#c9dcfb"></circle><line x1="277.0" y1="510.0" x2="303.0" y2="498.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="303.0" y1="498.0" x2="325.0" y2="510.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="325.0" y1="510.0" x2="351.0" y2="498.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="325.0" y1="510.0" x2="325.0" y2="533.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="324.1" y1="531.4" x2="304.1" y2="542.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="325.9" y1="534.6" x2="305.9" y2="545.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="325.0" y1="533.0" x2="344.0" y2="544.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="344.0" y1="544.0" x2="344.0" y2="567.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="344.0" y1="567.0" x2="363.0" y2="578.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="363.0" y1="578.0" x2="363.0" y2="601.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="363.0" y1="601.0" x2="384.0" y2="612.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="385.8" y1="612.0" x2="385.8" y2="589.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="382.2" y1="612.0" x2="382.2" y2="589.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="382.2" y1="612.0" x2="382.2" y2="635.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="385.8" y1="612.0" x2="385.8" y2="635.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="384.0" y1="612.0" x2="407.0" y2="612.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="407.0" y1="612.0" x2="430.0" y2="612.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="431.8" y1="612.0" x2="431.8" y2="589.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="428.2" y1="612.0" x2="428.2" y2="589.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="430.0" y1="613.8" x2="453.0" y2="613.8" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="430.0" y1="610.2" x2="453.0" y2="610.2" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="430.0" y1="612.0" x2="430.0" y2="639.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="305.0" cy="544.0" r="7.6" fill="#fff"></circle><text x="305.0" y="548.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="344.0" cy="544.0" r="7.6" fill="#fff"></circle><text x="344.0" y="548.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="384.0" cy="589.0" r="7.6" fill="#c9dcfb"></circle><text x="384.0" y="593.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="384.0" cy="635.0" r="7.6" fill="#c9dcfb"></circle><text x="384.0" y="639.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="430.0" cy="589.0" r="7.6" fill="#c9dcfb"></circle><text x="430.0" y="593.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="453.0" cy="612.0" r="7.6" fill="#c9dcfb"></circle><text x="453.0" y="616.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="430.0" cy="639.0" r="7.6" fill="#fff"></circle><text x="430.0" y="643.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">CF<tspan baseline-shift="sub" font-size="72%">3</tspan></text><circle cx="384.0" cy="612.0" r="7.6" fill="#c9dcfb"></circle><text x="384.0" y="616.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="407.0" cy="612.0" r="7.6" fill="#c9dcfb"></circle><text x="407.0" y="616.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><text x="411.7" y="610.5" font-size="10.5" fill="#1d1d1f" font-weight="700">−</text><circle cx="430.0" cy="612.0" r="7.6" fill="#c9dcfb"></circle><text x="430.0" y="616.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="303.0" cy="498.0" r="4.2" fill="#1f9d55"></circle><circle cx="325.0" cy="510.0" r="4.2" fill="#1f9d55"></circle><path d="M295.0,479.0 H289.0 V529.0 H295.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M333.0,479.0 H339.0 V529.0 H333.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="343.0" y="533.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><rect x="482.0" y="414.0" width="222.0" height="272.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="496.0" y="439.0" font-size="14" fill="#1d1d1f" font-weight="800">AT (고분자는 PAT)</text><text x="496.0" y="458.0" font-size="12.5" fill="#5f6368">이미다졸륨 · 짝이온 TFSI⁻</text><rect x="656.0" y="424.0" width="38.0" height="21.0" rx="10" fill="#fdeae2"></rect><text x="675.0" y="439.0" font-size="12.5" fill="#d9522f" font-weight="700" text-anchor="middle">n층</text><circle cx="602.0" cy="597.0" r="10.5" fill="#fbd5c6"></circle><circle cx="594.0" cy="629.0" r="10.5" fill="#fbd5c6"></circle><circle cx="577.0" cy="620.0" r="10.5" fill="#fbd5c6"></circle><circle cx="582.0" cy="602.0" r="10.5" fill="#fbd5c6"></circle><circle cx="610.0" cy="616.0" r="10.5" fill="#fbd5c6"></circle><line x1="496.0" y1="510.0" x2="522.0" y2="498.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="522.0" y1="498.0" x2="544.0" y2="510.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="544.0" y1="510.0" x2="570.0" y2="498.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="544.0" y1="510.0" x2="544.0" y2="533.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="543.1" y1="531.4" x2="523.1" y2="542.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="544.9" y1="534.6" x2="524.9" y2="545.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="544.0" y1="533.0" x2="563.0" y2="544.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="563.0" y1="544.0" x2="563.0" y2="567.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="563.0" y1="567.0" x2="582.0" y2="578.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="582.0" y1="578.0" x2="582.0" y2="602.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="582.0" y1="602.0" x2="602.0" y2="597.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="600.3" y1="597.7" x2="608.3" y2="616.7" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="603.7" y1="596.3" x2="611.7" y2="615.3" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="610.0" y1="616.0" x2="594.0" y2="629.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="594.8" y1="627.4" x2="577.8" y2="618.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="593.2" y1="630.6" x2="576.2" y2="621.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="577.0" y1="620.0" x2="582.0" y2="602.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="610.0" y1="616.0" x2="630.0" y2="628.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="630.0" y1="628.0" x2="649.0" y2="617.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="649.0" y1="617.0" x2="668.0" y2="628.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="668.0" y1="628.0" x2="687.0" y2="617.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="524.0" cy="544.0" r="7.6" fill="#fff"></circle><text x="524.0" y="548.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="563.0" cy="544.0" r="7.6" fill="#fff"></circle><text x="563.0" y="548.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="582.0" cy="602.0" r="7.6" fill="#fbd5c6"></circle><text x="582.0" y="606.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><circle cx="610.0" cy="616.0" r="7.6" fill="#fbd5c6"></circle><text x="610.0" y="620.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><text x="614.7" y="614.5" font-size="10.5" fill="#1d1d1f" font-weight="700">+</text><circle cx="522.0" cy="498.0" r="4.2" fill="#1f9d55"></circle><circle cx="544.0" cy="510.0" r="4.2" fill="#1f9d55"></circle><path d="M514.0,479.0 H508.0 V529.0 H514.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M552.0,479.0 H558.0 V529.0 H552.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="562.0" y="533.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><rect x="16.0" y="698.0" width="338.0" height="258.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="30.0" y="723.0" font-size="14" fill="#1d1d1f" font-weight="800">PMPMS에 AT를 붙인 실록산</text><text x="30.0" y="742.0" font-size="12.5" fill="#5f6368">주사슬이 Si–O. EA를 붙이면 p층이 된다</text><rect x="306.0" y="708.0" width="38.0" height="21.0" rx="10" fill="#fdeae2"></rect><text x="325.0" y="723.0" font-size="12.5" fill="#d9522f" font-weight="700" text-anchor="middle">n층</text><circle cx="294.0" cy="831.0" r="10.5" fill="#fbd5c6"></circle><circle cx="286.0" cy="863.0" r="10.5" fill="#fbd5c6"></circle><circle cx="269.0" cy="854.0" r="10.5" fill="#fbd5c6"></circle><circle cx="274.0" cy="836.0" r="10.5" fill="#fbd5c6"></circle><circle cx="302.0" cy="850.0" r="10.5" fill="#fbd5c6"></circle><line x1="56.0" y1="786.0" x2="86.0" y2="798.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="86.0" y1="798.0" x2="112.0" y2="786.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="112.0" y1="786.0" x2="140.0" y2="798.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="86.0" y1="798.0" x2="86.0" y2="772.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="86.0" y1="798.0" x2="86.0" y2="824.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="86.0" y1="824.0" x2="106.0" y2="835.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="106.0" y1="835.0" x2="106.0" y2="858.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="106.0" y1="858.0" x2="126.0" y2="869.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="126.0" y1="869.0" x2="148.0" y2="858.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="148.0" y1="858.0" x2="169.0" y2="869.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="169.0" y1="869.0" x2="190.0" y2="858.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="190.0" y1="858.0" x2="211.0" y2="869.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="209.2" y1="869.0" x2="209.2" y2="893.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="212.8" y1="869.0" x2="212.8" y2="893.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="211.0" y1="869.0" x2="232.0" y2="858.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="232.0" y1="858.0" x2="253.0" y2="869.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="253.0" y1="869.0" x2="253.0" y2="844.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="253.0" y1="844.0" x2="274.0" y2="836.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="274.0" y1="836.0" x2="294.0" y2="831.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="292.3" y1="831.7" x2="300.3" y2="850.7" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="295.7" y1="830.3" x2="303.7" y2="849.3" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="302.0" y1="850.0" x2="286.0" y2="863.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="286.8" y1="861.4" x2="269.8" y2="852.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="285.2" y1="864.6" x2="268.2" y2="855.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="269.0" y1="854.0" x2="274.0" y2="836.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="302.0" y1="850.0" x2="320.0" y2="863.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="320.0" y1="863.0" x2="320.0" y2="885.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="320.0" y1="885.0" x2="302.0" y2="896.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="302.0" y1="896.0" x2="302.0" y2="918.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="211.0" cy="893.0" r="7.6" fill="#fff"></circle><text x="211.0" y="897.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="232.0" cy="858.0" r="7.6" fill="#fff"></circle><text x="232.0" y="862.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="274.0" cy="836.0" r="7.6" fill="#fbd5c6"></circle><text x="274.0" y="840.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><circle cx="302.0" cy="850.0" r="7.6" fill="#fbd5c6"></circle><text x="302.0" y="854.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><text x="306.7" y="848.5" font-size="10.5" fill="#1d1d1f" font-weight="700">+</text><circle cx="148.0" cy="858.0" r="7.6" fill="#fff"></circle><text x="148.0" y="862.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="86.0" cy="798.0" r="7.6" fill="#fff"></circle><text x="86.0" y="802.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">Si</text><circle cx="112.0" cy="786.0" r="7.6" fill="#fff"></circle><text x="112.0" y="790.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><path d="M74.0,767.0 H68.0 V817.0 H74.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M122.0,767.0 H128.0 V817.0 H122.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="132.0" y="821.0" font-size="12.5" fill="#5f6368" font-weight="700">n</text><text x="30.0" y="920.0" font-size="12.5" fill="#2b2f36">AT의 C=C는 주사슬이 되지 않고 –SH에 붙는다</text><text x="30.0" y="938.0" font-size="12.5" fill="#2b2f36">(thiol-Michael 첨가). 그래서 초록 점이 없다.</text><rect x="366.0" y="698.0" width="338.0" height="258.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="380.0" y="723.0" font-size="14" fill="#1d1d1f" font-weight="800">CP</text><text x="380.0" y="742.0" font-size="12.5" fill="#5f6368">이온성 단량체와 뷰틸 아크릴레이트를 섞었다</text><rect x="656.0" y="708.0" width="38.0" height="21.0" rx="10" fill="#fdeae2"></rect><text x="675.0" y="723.0" font-size="12.5" fill="#d9522f" font-weight="700" text-anchor="middle">n층</text><circle cx="509.0" cy="896.0" r="10.5" fill="#fbd5c6"></circle><line x1="402.0" y1="794.0" x2="428.0" y2="782.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="428.0" y1="782.0" x2="450.0" y2="794.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="510.0" y1="782.0" x2="532.0" y2="794.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="532.0" y1="794.0" x2="558.0" y2="782.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="450.0" y1="794.0" x2="510.0" y2="782.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="450.0" y1="794.0" x2="450.0" y2="817.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="449.1" y1="815.4" x2="429.1" y2="826.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="450.9" y1="818.6" x2="430.9" y2="829.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="450.0" y1="817.0" x2="469.0" y2="828.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="469.0" y1="828.0" x2="469.0" y2="851.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="469.0" y1="851.0" x2="488.0" y2="862.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="488.0" y1="862.0" x2="488.0" y2="885.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="488.0" y1="885.0" x2="509.0" y2="896.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="509.0" y1="896.0" x2="531.0" y2="896.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="509.0" y1="896.0" x2="509.0" y2="874.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="509.0" y1="896.0" x2="509.0" y2="918.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="532.0" y1="794.0" x2="532.0" y2="817.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="531.1" y1="815.4" x2="511.1" y2="826.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="532.9" y1="818.6" x2="512.9" y2="829.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="532.0" y1="817.0" x2="551.0" y2="828.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="551.0" y1="828.0" x2="551.0" y2="851.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="551.0" y1="851.0" x2="570.0" y2="862.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="570.0" y1="862.0" x2="570.0" y2="885.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="570.0" y1="885.0" x2="589.0" y2="896.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="430.0" cy="828.0" r="7.6" fill="#fff"></circle><text x="430.0" y="832.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="469.0" cy="828.0" r="7.6" fill="#fff"></circle><text x="469.0" y="832.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><circle cx="482.0" cy="828.0" r="7.6" fill="#fff"></circle><text x="482.0" y="832.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">H</text><circle cx="509.0" cy="896.0" r="7.6" fill="#fbd5c6"></circle><text x="509.0" y="900.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><circle cx="518.0" cy="888.0" r="7.6" fill="#fff"></circle><text x="518.0" y="892.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">+</text><circle cx="512.0" cy="828.0" r="7.6" fill="#fff"></circle><text x="512.0" y="832.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="551.0" cy="828.0" r="7.6" fill="#fff"></circle><text x="551.0" y="832.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="428.0" cy="782.0" r="4.2" fill="#1f9d55"></circle><circle cx="450.0" cy="794.0" r="4.2" fill="#1f9d55"></circle><circle cx="510.0" cy="782.0" r="4.2" fill="#1f9d55"></circle><circle cx="532.0" cy="794.0" r="4.2" fill="#1f9d55"></circle><path d="M420.0,763.0 H414.0 V813.0 H420.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M458.0,763.0 H464.0 V813.0 H458.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="468.0" y="817.0" font-size="12.5" fill="#5f6368" font-weight="700">x</text><path d="M502.0,763.0 H496.0 V813.0 H502.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><path d="M540.0,763.0 H546.0 V813.0 H540.0" fill="none" stroke="#5f6368" stroke-width="1.6"></path><text x="550.0" y="817.0" font-size="12.5" fill="#5f6368" font-weight="700">y</text><text x="380.0" y="938.0" font-size="12.5" fill="#2b2f36">CP40의 40은 이온성 단량체 x의 몫(mol%)</text><rect x="16.0" y="968.0" width="688.0" height="132.0" rx="12" fill="#f5f5f7"></rect><text x="30.0" y="994.0" font-size="14" fill="#1d1d1f" font-weight="800">[EMIM][TFSI]</text><text x="30.0" y="1013.0" font-size="12.5" fill="#5f6368">이온성 액체(IL)</text><circle cx="216.0" cy="1015.0" r="10.5" fill="#fbd5c6"></circle><circle cx="208.0" cy="1047.0" r="10.5" fill="#fbd5c6"></circle><circle cx="191.0" cy="1038.0" r="10.5" fill="#fbd5c6"></circle><circle cx="196.0" cy="1020.0" r="10.5" fill="#fbd5c6"></circle><circle cx="224.0" cy="1034.0" r="10.5" fill="#fbd5c6"></circle><line x1="176.0" y1="1010.0" x2="196.0" y2="1020.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="176.0" y1="1010.0" x2="196.0" y2="1020.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="196.0" y1="1020.0" x2="216.0" y2="1015.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="214.3" y1="1015.7" x2="222.3" y2="1034.7" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="217.7" y1="1014.3" x2="225.7" y2="1033.3" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="224.0" y1="1034.0" x2="208.0" y2="1047.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="208.8" y1="1045.4" x2="191.8" y2="1036.4" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="207.2" y1="1048.6" x2="190.2" y2="1039.6" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="191.0" y1="1038.0" x2="196.0" y2="1020.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="224.0" y1="1034.0" x2="244.0" y2="1046.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="244.0" y1="1046.0" x2="263.0" y2="1035.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="196.0" cy="1020.0" r="7.6" fill="#fbd5c6"></circle><text x="196.0" y="1024.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><circle cx="224.0" cy="1034.0" r="7.6" fill="#fbd5c6"></circle><text x="224.0" y="1038.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><text x="228.7" y="1032.5" font-size="10.5" fill="#1d1d1f" font-weight="700">+</text><text x="300.0" y="1040.0" font-size="16" fill="#5f6368" font-weight="700" text-anchor="middle">+</text><text x="222.0" y="1080.0" font-size="12.5" fill="#d9522f" font-weight="700" text-anchor="middle">EMIM⁺</text><circle cx="388.0" cy="999.0" r="10.5" fill="#c9dcfb"></circle><circle cx="388.0" cy="1045.0" r="10.5" fill="#c9dcfb"></circle><circle cx="388.0" cy="1022.0" r="10.5" fill="#c9dcfb"></circle><circle cx="436.0" cy="999.0" r="10.5" fill="#c9dcfb"></circle><circle cx="436.0" cy="1045.0" r="10.5" fill="#c9dcfb"></circle><circle cx="436.0" cy="1022.0" r="10.5" fill="#c9dcfb"></circle><circle cx="412.0" cy="1022.0" r="10.5" fill="#c9dcfb"></circle><line x1="388.0" y1="1022.0" x2="412.0" y2="1022.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="412.0" y1="1022.0" x2="436.0" y2="1022.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="389.8" y1="1022.0" x2="389.8" y2="999.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="386.2" y1="1022.0" x2="386.2" y2="999.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="386.2" y1="1022.0" x2="386.2" y2="1045.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="389.8" y1="1022.0" x2="389.8" y2="1045.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="388.0" y1="1022.0" x2="360.0" y2="1022.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="437.8" y1="1022.0" x2="437.8" y2="999.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="434.2" y1="1022.0" x2="434.2" y2="999.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="434.2" y1="1022.0" x2="434.2" y2="1045.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="437.8" y1="1022.0" x2="437.8" y2="1045.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><line x1="436.0" y1="1022.0" x2="464.0" y2="1022.0" stroke="#1d1d1f" stroke-width="1.5" stroke-linecap="round"></line><circle cx="388.0" cy="999.0" r="7.6" fill="#c9dcfb"></circle><text x="388.0" y="1003.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="388.0" cy="1045.0" r="7.6" fill="#c9dcfb"></circle><text x="388.0" y="1049.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="358.0" cy="1022.0" r="7.6" fill="#fff"></circle><text x="358.0" y="1026.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">CF<tspan baseline-shift="sub" font-size="72%">3</tspan></text><circle cx="388.0" cy="1022.0" r="7.6" fill="#c9dcfb"></circle><text x="388.0" y="1026.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="436.0" cy="999.0" r="7.6" fill="#c9dcfb"></circle><text x="436.0" y="1003.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="436.0" cy="1045.0" r="7.6" fill="#c9dcfb"></circle><text x="436.0" y="1049.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">O</text><circle cx="466.0" cy="1022.0" r="7.6" fill="#fff"></circle><text x="466.0" y="1026.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">CF<tspan baseline-shift="sub" font-size="72%">3</tspan></text><circle cx="436.0" cy="1022.0" r="7.6" fill="#c9dcfb"></circle><text x="436.0" y="1026.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">S</text><circle cx="412.0" cy="1022.0" r="7.6" fill="#c9dcfb"></circle><text x="412.0" y="1026.6" font-size="12.5" fill="#1d1d1f" font-weight="600" text-anchor="middle">N</text><text x="416.7" y="1020.5" font-size="10.5" fill="#1d1d1f" font-weight="700">−</text><text x="412.0" y="1080.0" font-size="12.5" fill="#2f6bd6" font-weight="700" text-anchor="middle">TFSI⁻</text><text x="504.0" y="1008.0" font-size="12.5" fill="#2b2f36">고정된 전하가 없다.</text><text x="504.0" y="1028.0" font-size="12.5" fill="#2b2f36">두 이온이 모두 움직인다.</text><text x="504.0" y="1048.0" font-size="12.5" fill="#2b2f36">EMIM⁺은 p층의, TFSI⁻는</text><text x="504.0" y="1068.0" font-size="12.5" fill="#2b2f36">n층의 짝이온이기도 하다.</text><circle cx="26.0" cy="1120.0" r="7" fill="#c9dcfb"></circle><text x="40.0" y="1124.0" font-size="12.5" fill="#2b2f36">음전하가 있는 자리</text><circle cx="186.0" cy="1120.0" r="7" fill="#fbd5c6"></circle><text x="200.0" y="1124.0" font-size="12.5" fill="#2b2f36">양전하가 있는 자리</text><text x="346.0" y="1124.0" font-size="12.5" fill="#5f6368">짝이온과 가교제는 생략 · 실제로는 사슬끼리 그물로 이어진다</text></svg>
+<!-- /JX:polymers -->
+<figcaption><b>그림 1. 표에 나온 고분자의 구조.</b> 파랑이 사슬에 묶여 있으면 p층, 주황이 묶여 있으면 n층이다. 이온성 액체는 묶인 전하가 없다.</figcaption>
+</figure>
 </section>
-<section id="make" class="level2">
-<h2 class="anchored" data-anchor-id="make">만드는 법: 맞대기만 해도 되나</h2>
-<p>됩니다. 접합 전위가 생기는 데 필요한 것은 짝이온이 수 nm를 건너가는 일뿐입니다. <a href="../papers.html#p-10-1002-adma-202000600">H. J. Kim 2020 (Adv. Mater.)</a>은 두 고분자를 30번 붙였다 떼었는데, 붙일 때마다 같은 접착력이 나왔습니다. 닿는 순간마다 접합이 새로 생긴다는 뜻입니다 <span class="tag tag-fact">논문</span>.</p>
+<section id="junction" class="level2">
+<h2 class="anchored" data-anchor-id="junction">접합: 확산이 시작되고, 전기장이 멈춘다</h2>
+<p><strong>상황.</strong> p층과 n층을 맞댑니다. p층에는 양이온이, n층에는 음이온이 많으니 서로 반대쪽으로 퍼져 나갑니다. 그런데 고정 전하는 따라갈 수 없습니다.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/form.webp" width="1681" height="1295" loading="lazy" alt="떨어진 두 층, 맞닿아 확산하는 순간, 전기장이 이온을 되돌리는 순간, 두 흐름이 비긴 평형의 네 그림. 아래에는 p층 안쪽에서 n층 안쪽으로 가며 전위가 Vj만큼 오르는 곡선이 있다." class="figure-img">
+<figcaption><b>그림 2. 접합이 생기는 네 걸음.</b> 셋째 그림의 휘어진 화살표가 전기장에 밀려 되돌아가는 이온이다. 넷째 그림에서도 이온은 계속 오가지만 양쪽으로 가는 수가 같다.</figcaption>
+</figure>
+<p><strong>무엇이 확산을 멈추나.</strong> 이온이 떠난 자리에는 짝 잃은 고정 전하가 남습니다. p쪽은 음, n쪽은 양입니다. 이 두 전하 층 사이에 n층에서 p층을 향하는 전기장이 생깁니다. 이 전기장은 넘어가려는 양이온을 p층으로, 음이온을 n층으로 되밉니다. 많이 넘어갈수록 전기장이 세지므로, 결국 <span class="key">퍼져 나가는 수와 되돌아오는 수가 같아집니다.</span></p>
+<p><strong>남은 전위차는 어디와 어디 사이인가.</strong> ★ <span class="key">접합을 사이에 둔 p층 안쪽과 n층 안쪽의 차이입니다.</span> 이것을 <strong>접합 전위(junction potential, built-in potential)</strong>라 하고 V<sub>j</sub>로 적습니다. 전극과는 상관이 없습니다. 전극을 붙이기 전에도 있고, 전극을 붙이면 전극과 닿는 면에 또 다른 전위차가 따로 생깁니다.</p>
+<p><strong>보통의 확산과 무엇이 다른가.</strong> 진한 소금물과 묽은 소금물을 맞대도 잠깐 전압이 생깁니다. 빠른 이온이 앞서 나가 전하가 갈라지기 때문입니다. 하지만 두 이온이 모두 움직이므로 결국 농도가 같아지고 전압은 사라집니다. 여기서는 한쪽 전하가 사슬에 묶여 있습니다. p층은 언제까지나 양이온을 많이 붙들고 있어야 합니다. <span class="key">농도 차가 없어질 수 없으므로, 그것을 버티는 전압도 평형에서 남습니다.</span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -486,35 +475,509 @@ window.Quarto = {
 </colgroup>
 <thead>
 <tr class="header">
+<th></th>
+<th>보통의 염 용액 두 개</th>
+<th>고정 전하가 있는 두 고분자</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>움직이는 이온</td>
+<td>양이온과 음이온 모두</td>
+<td>층마다 한 종류와 소량의 염</td>
+</tr>
+<tr class="even">
+<td>전압의 크기</td>
+<td><span class="math inline">\(\Delta\phi=\dfrac{D_+-D_-}{D_++D_-}\,\dfrac{kT}{q}\ln\dfrac{c_1}{c_2}\)</span></td>
+<td><span class="math inline">\(\Delta\phi=\dfrac{kT}{q}\ln\dfrac{c_+^{\,p}}{c_+^{\,n}}\)</span></td>
+</tr>
+<tr class="odd">
+<td>두 이온의 빠르기가 같으면</td>
+<td>0</td>
+<td>그대로. 빠르기가 식에 없다</td>
+</tr>
+<tr class="even">
+<td>오래 두면</td>
+<td>농도가 같아져 0이 된다</td>
+<td>평형값으로 남는다</td>
+</tr>
+</tbody>
+</table>
+<p>D<sub>+</sub>와 D<sub>−</sub>는 양이온과 음이온의 확산 계수, c<sub>1</sub>과 c<sub>2</sub>는 진한 쪽과 묽은 쪽의 농도입니다. 오른쪽 식은 바로 아래에서 유도합니다.</p>
+</section>
+<section id="nernst" class="level2">
+<h2 class="anchored" data-anchor-id="nernst">접합 전위의 크기: Nernst 식</h2>
+<p><strong>왜 이 식이 필요한가.</strong> 이온이 멈췄다는 것은 농도 차이가 미는 힘과 전압이 되미는 힘이 같다는 뜻입니다. 그러면 농도를 알 때 전압을 계산할 수 있습니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[V_j \equiv \phi_n-\phi_p=\frac{kT}{q}\,\ln\frac{c_+^{\,p}}{c_+^{\,n}}\]</span></p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 50%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>기호</th>
+<th>뜻</th>
+<th>값이나 단위</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>φ<sub>p</sub>, φ<sub>n</sub></td>
+<td>p층, n층의 <strong>안쪽</strong>에서의 전위. 접합과 전극에서 떨어져 전위가 평평한 곳</td>
+<td>V</td>
+</tr>
+<tr class="even">
+<td>c<sub>+</sub><sup>p</sup>, c<sub>+</sub><sup>n</sup></td>
+<td>p층, n층 안쪽에 있는 <strong>움직이는 양이온</strong>의 농도</td>
+<td>mol/L</td>
+</tr>
+<tr class="odd">
+<td>k</td>
+<td>Boltzmann 상수. 온도를 입자 하나의 에너지로 바꾼다</td>
+<td>1.38 × 10<sup>−23</sup> J/K</td>
+</tr>
+<tr class="even">
+<td>T</td>
+<td>절대온도</td>
+<td>25 °C = 298 K</td>
+</tr>
+<tr class="odd">
+<td>q</td>
+<td>기본 전하. 양성자 하나의 전하량</td>
+<td>1.60 × 10<sup>−19</sup> C</td>
+</tr>
+<tr class="even">
+<td>kT/q</td>
+<td>열에너지를 전압으로 나타낸 값. 전기화학 책의 RT/F와 같다</td>
+<td>25.7 mV (25 °C)</td>
+</tr>
+</tbody>
+</table>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>이온 하나를 옮기는 데 드는 에너지를 씁니다.</strong> <span class="key">농도에서 오는 화학적인 몫과 전위에서 오는 전기적인 몫의 합</span>이고, 이것을 전기화학 퍼텐셜(electrochemical potential) μ̃라 합니다. z는 이온의 전하수로 EMIM<sup>+</sup>는 +1, TFSI<sup>−</sup>는 −1입니다. μ°는 기준 상태의 값입니다. <span class="math display">\[\tilde\mu=\underbrace{\mu^\circ+kT\ln c}_{\text{chemical}}+\underbrace{zq\phi}_{\text{electrical}}\]</span></li>
+<li><strong>평형의 조건을 씁니다.</strong> 이온을 p층에서 n층으로 δN개만큼 조금 옮겨 봅니다. 평형이면 어느 쪽으로 옮겨도 이득이 없으므로 자유 에너지의 변화 δG가 0입니다. <span class="math display">\[\delta G=(\tilde\mu^{\,n}-\tilde\mu^{\,p})\,\delta N=0\quad\Longrightarrow\quad\tilde\mu^{\,p}=\tilde\mu^{\,n}\]</span></li>
+<li><strong>양이온(z = +1)에 대해 두 층의 식을 나란히 씁니다.</strong> 두 층에서 μ°가 같다고 두면 양쪽에서 지워집니다. <span class="math display">\[kT\ln c_+^{\,p}+q\phi_p=kT\ln c_+^{\,n}+q\phi_n\]</span></li>
+<li><strong>전위를 한쪽으로 모읍니다.</strong> 로그의 차는 비의 로그이므로 위의 식이 나옵니다. <span class="math display">\[\phi_n-\phi_p=\frac{kT}{q}\left(\ln c_+^{\,p}-\ln c_+^{\,n}\right)=\frac{kT}{q}\ln\frac{c_+^{\,p}}{c_+^{\,n}}\]</span></li>
+<li><strong>음이온(z = −1)으로 검산합니다.</strong> 같은 순서로 풀면 아래 식이 되고, 평형에서는 두 값이 같아야 합니다. <span class="math display">\[V_j=\frac{kT}{q}\ln\frac{c_-^{\,n}}{c_-^{\,p}}\]</span></li>
+</ol>
+</div>
+<p><strong>왜 농도비 10배마다 59 mV인가.</strong> 농도비를 r에서 10r로 바꿔 늘어난 전압을 구하면 r이 지워집니다. 출발점이 어디든 늘어나는 양이 같습니다.</p>
+<p><span class="math display">\[\frac{kT}{q}\ln(10r)-\frac{kT}{q}\ln r=\frac{kT}{q}\ln 10=25.7\ \text{mV}\times2.303=59\ \text{mV}\]</span></p>
+<p>그래서 농도비가 100배면 118 mV, 1000배면 178 mV입니다.</p>
+<p><strong>조심할 것 셋.</strong></p>
+<ul>
+<li><strong>빠르기는 식에 없습니다.</strong> <span class="key">이온이 느린 고분자로 바꾸어도 평형 전위는 같고, 도달하는 시간만 길어집니다.</span></li>
+<li><strong>농도 대신 활동도(activity)를 써야 정확합니다.</strong> 이 차이는 <a href="#salt">염을 다룰 때</a> 설명합니다.</li>
+<li><strong>두 고분자의 화학적 환경이 다르면 μ°가 지워지지 않습니다.</strong> 이때 (μ°<sup>,p</sup> − μ°<sup>,n</sup>)/q가 더해집니다. 무용매 접합에서 이 항을 잰 논문은 읽은 범위에서 찾지 못했습니다 <span class="tag tag-unverified">미확인</span>.</li>
+</ul>
+</section>
+<section id="flux" class="level2">
+<h2 class="anchored" data-anchor-id="flux">같은 식을 흐름으로 다시 얻기: Nernst–Planck 식</h2>
+<p>앞에서는 "에너지가 같다"에서 출발했습니다. 이번에는 "알짜 흐름이 0이다"에서 출발합니다. 같은 평형을 다르게 말한 것이라 답도 같습니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[J=\underbrace{-D\,\frac{dc}{dx}}_{\text{diffusion}}\;\underbrace{-\,\frac{Dzq}{kT}\,c\,\frac{d\phi}{dx}}_{\text{electric field}}=0\]</span></p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 50%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>기호</th>
+<th>뜻</th>
+<th>단위</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>J</td>
+<td>단위 넓이를 단위 시간에 지나는 이온의 양(flux)</td>
+<td>mol/(m²·s)</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>확산 계수. 열운동으로 퍼지는 빠르기</td>
+<td>m²/s</td>
+</tr>
+<tr class="odd">
+<td>x</td>
+<td>접합을 가로지르는 방향의 위치</td>
+<td>m</td>
+</tr>
+<tr class="even">
+<td>−dφ/dx</td>
+<td>전기장 E. 전위가 낮아지는 쪽을 향한다</td>
+<td>V/m</td>
+</tr>
+<tr class="odd">
+<td>Dq/kT</td>
+<td>이동도(mobility) u. D/u = kT/q를 Einstein 관계라 한다</td>
+<td>m²/(V·s)</td>
+</tr>
+</tbody>
+</table>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>두 흐름의 합이 0이므로 D가 양쪽에서 지워집니다.</strong> 양이온(z = +1)이면 다음과 같습니다. 빠르기가 답에 남지 않는 까닭이 여기서 보입니다. <span class="math display">\[\frac{dc}{dx}=-\frac{q}{kT}\,c\,\frac{d\phi}{dx}\quad\Longrightarrow\quad d\phi=-\frac{kT}{q}\,\frac{dc}{c}\]</span></li>
+<li><strong>p층 안쪽에서 n층 안쪽까지 더합니다(적분).</strong> 1/c을 적분하면 ln c입니다. <span class="math display">\[\int_{\phi_p}^{\phi_n}d\phi=-\frac{kT}{q}\int_{c_+^{\,p}}^{c_+^{\,n}}\frac{dc}{c}\quad\Longrightarrow\quad\phi_n-\phi_p=\frac{kT}{q}\ln\frac{c_+^{\,p}}{c_+^{\,n}}\]</span></li>
+</ol>
+</div>
+<p><strong>전기화학 수업의 Nernst 식과 같은 식인가.</strong> 원리가 같습니다. 수업에서는 그 원리를 전극 금속과 용액 사이에 썼고, 여기서는 p층과 n층 사이에 씁니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>전극의 Nernst 식</th>
+<th>접합의 Nernst 식</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>식</td>
+<td><span class="math inline">\(E=E^\circ+\dfrac{RT}{nF}\ln a_{\mathrm{Ag^+}}\)</span></td>
+<td><span class="math inline">\(V_j=\dfrac{kT}{q}\ln\dfrac{c_+^{\,p}}{c_+^{\,n}}\)</span></td>
+</tr>
+<tr class="even">
+<td>평형인 두 곳</td>
+<td>금속과 용액</td>
+<td>p층 안쪽과 n층 안쪽</td>
+</tr>
+<tr class="odd">
+<td>건너는 것</td>
+<td>Ag<sup>+</sup>. 전극에서 전자를 받는다</td>
+<td>EMIM<sup>+</sup>, TFSI<sup>−</sup>. 이온 그대로</td>
+</tr>
+<tr class="even">
+<td>반응</td>
+<td>산화·환원</td>
+<td>없음. 그래서 표준 전위 E°도 없다</td>
+</tr>
+<tr class="odd">
+<td>상수</td>
+<td>R과 F: 1몰로 쓴 값</td>
+<td>k와 q: 입자 하나로 쓴 값. RT/F = kT/q</td>
+</tr>
+</tbody>
+</table>
+<p>E°가 없는 까닭은 두 층에서 <strong>같은 이온</strong>을 견주기 때문입니다. 은 이온의 농도만 다른 두 용액으로 만든 농도차 전지에서 E°가 0인 것과 같습니다.</p>
+</section>
+<section id="donnan" class="level2">
+<h2 class="anchored" data-anchor-id="donnan">Donnan 전위와 무엇이 다른가</h2>
+<p>하이드로젤과 막 논문은 접합 전위를 Donnan 전위라고도 부릅니다. 원리는 같고 <span class="key">계면의 상대가 누구인지</span>가 다릅니다.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/donnan.webp" width="1668" height="579" loading="lazy" alt="왼쪽은 p층과 n층이 맞닿아 전위가 한 번 오르는 그림, 오른쪽은 두 고분자 사이에 염 용액이 있어 전위가 두 번 오르는 그림." class="figure-img">
+<figcaption><b>그림 3. 같은 원리, 다른 자리.</b> 왼쪽은 p층과 n층이 직접 닿은 경우로 계단이 하나다. 오른쪽은 사이에 염 용액이 있는 경우로 계단이 둘이고, 각각이 Donnan 전위다.</figcaption>
+</figure>
+<ul>
+<li><strong>Donnan 전위</strong>: 고정 전하를 가진 고분자와 <strong>그것이 잠긴 염 용액</strong> 사이의 전위차</li>
+<li><strong>접합 전위</strong>: 고정 전하의 부호가 반대인 <strong>두 고분자</strong> 사이의 전위차</li>
+</ul>
+<p>그래서 접합 전위는 Donnan 전위 둘의 차로 쓸 수 있습니다. 두 고분자와 평형인 염 용액을 하나 떠올리면 됩니다. 실제로 용액이 없어도 계산은 성립합니다.</p>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>용액의 전위를 0, 농도를 c<sub>0</sub>라 둡니다.</strong> 평형인 고분자 안의 농도는 Nernst 식을 뒤집어 얻습니다. 양이온은 전위가 낮은 곳에, 음이온은 높은 곳에 모입니다. <span class="math display">\[c_+=c_0\,e^{-q\phi/kT},\qquad c_-=c_0\,e^{+q\phi/kT}\]</span></li>
+<li><strong>p층 안쪽은 전기적으로 중성입니다.</strong> 고정된 음전하의 농도를 N이라 하면 움직이는 양이온이 음이온보다 N만큼 많아야 합니다. sinh는 (e<sup>u</sup> − e<sup>−u</sup>)/2입니다. <span class="math display">\[c_+-c_-=N\quad\Longrightarrow\quad-2c_0\sinh\frac{q\phi_p}{kT}=N\]</span></li>
+<li><strong>φ에 대해 풉니다.</strong> n층은 고정 전하의 부호가 반대이므로 부호만 바뀝니다. <span class="math display">\[\phi_p=-\frac{kT}{q}\sinh^{-1}\!\frac{N}{2c_0},\qquad\phi_n=+\frac{kT}{q}\sinh^{-1}\!\frac{N}{2c_0},\qquad V_j=\phi_n-\phi_p\]</span></li>
+</ol>
+</div>
+<p>염 용액에 담근 하이드로젤에 가는 전극을 찔러 넣으면 이 Donnan 전위가 직접 읽힙니다(<a href="../papers.html#p-10-1021-acs-macromol-5c00161">Kurokawa 2025</a>).</p>
+</section>
+<section id="poisson" class="level2">
+<h2 class="anchored" data-anchor-id="poisson">전하가 전기장을, 전기장이 전위를 만든다: Poisson 식</h2>
+<p><strong>왜 필요한가.</strong> Nernst 식은 두 층 안쪽의 차이만 말합니다. 접합 <strong>안에서</strong> 전위가 어떻게 변하고 전기장이 어디서 가장 센지 알려면 전하의 분포에서 출발해야 합니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[\frac{dE}{dx}=\frac{\rho(x)}{\varepsilon},\qquad E(x)=\frac1\varepsilon\int_{-\infty}^{x}\rho(x')\,dx',\qquad\phi(x)=-\int_{-\infty}^{x}E(x')\,dx'\]</span></p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 50%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>기호</th>
+<th>뜻</th>
+<th>값이나 단위</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ρ</td>
+<td>알짜 전하 밀도. p층에서는 q(c<sub>+</sub> − c<sub>−</sub> − N), n층에서는 q(c<sub>+</sub> − c<sub>−</sub> + N)</td>
+<td>C/m³</td>
+</tr>
+<tr class="even">
+<td>N</td>
+<td>고정 전하의 농도</td>
+<td>1 M = 6.02 × 10<sup>26</sup> 개/m³</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>전기장. 왼쪽 끝에서는 0이다</td>
+<td>V/m</td>
+</tr>
+<tr class="even">
+<td>ε</td>
+<td>유전율 ε<sub>r</sub>ε<sub>0</sub>. 클수록 같은 전하가 만드는 전기장이 약하다. ε<sub>r</sub>은 상대 유전율</td>
+<td>ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> F/m</td>
+</tr>
+</tbody>
+</table>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>두께 dx인 얇은 판을 봅니다.</strong> Gauss 법칙에 따라, 판의 오른쪽과 왼쪽을 지나는 전기장의 차는 판 안에 든 전하가 정합니다. dx로 나누면 첫째 식이고, 왼쪽 끝부터 더하면 둘째 식입니다. <span class="math display">\[E(x+dx)-E(x)=\frac{\rho(x)\,dx}{\varepsilon}\]</span></li>
+<li><strong>전기장은 접합면에서 가장 셉니다.</strong> 기울기 dE/dx의 부호는 ρ의 부호입니다. ρ는 p쪽에서 모두 음, n쪽에서 모두 양이므로 부호가 접합면에서만 바뀝니다. 왼쪽부터 음전하를 더해 가면 접합면에서 음전하를 <strong>전부</strong> 센 상태가 되고, 그 뒤로는 양전하가 상쇄해 줍니다. <span class="math display">\[|E|_{\max}=|E(0)|=\frac1\varepsilon\int_{-\infty}^{0}|\rho|\,dx\]</span></li>
+<li><strong>접합 전위는 |E| 그래프의 넓이입니다.</strong> 전기장이 n쪽에서 p쪽을 향하므로 E &lt; 0이고, 전위는 n쪽으로 갈수록 오릅니다. <span class="math display">\[V_j=\phi(+\infty)-\phi(-\infty)=\int_{-\infty}^{\infty}|E|\,dx\]</span></li>
+</ol>
+</div>
+<p>염이 고정 전하의 1 %일 때 Poisson 식과 이온의 평형 분포를 함께 풀면 다음과 같습니다.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/profile.webp" width="1770" height="1374" loading="lazy" alt="접합을 가로지르는 이온 농도의 보통 눈금과 로그 눈금, 알짜 전하, 전기장의 크기, 전위를 위에서 아래로 나란히 그린 계산 결과. 전위차는 119 mV다." class="figure-img">
+<figcaption><b>그림 4. 계산한 접합의 내부.</b> 위에서 아래로 읽는다. 이온이 줄면 전하가 드러나고, 전하를 더해 가면 전기장, 전기장을 더해 가면 전위가 된다. 검은 점선은 뒤에서 두께를 계산할 때 쓰는 단순한 모형이다. 가로축의 단위인 Debye 길이 λ = √(εkT/q²N)는 0.1 M 하이드로젤에서 약 1.4 nm, 풀려난 이온이 0.35 M인 AT에서 약 0.4 nm다.</figcaption>
+</figure>
+<p><strong>로그 눈금에서 봐야 하는 것.</strong> 이온은 접합에서 0이 되지 않습니다. 접합면에서는 두 이온 모두 고정 전하의 약 0.1배이고, 상대 층 안쪽까지 건너간 이온도 0.01배만큼 있습니다. 이 <strong>건너간 이온</strong>이 있어야 Nernst 식의 농도비 1.01 : 0.01이 정해지고, 25.7 × ln 101 = 119 mV가 나옵니다.</p>
+</section>
+<section id="width" class="level2">
+<h2 class="anchored" data-anchor-id="width">고갈층은 얼마나 두꺼운가</h2>
+<p><strong>왜 묻나.</strong> 논문마다 접합의 두께를 50 nm, 395 nm, 0.9 µm로 다르게 적습니다. 이론이 말하는 두께를 알아야 이 값들이 같은 층인지 판단할 수 있습니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[W=2\sqrt{\frac{\varepsilon_r\varepsilon_0V}{qN}}\]</span></p>
+</div>
+<p>W는 이온이 빠진 층의 전체 두께입니다. V는 그 층의 양 끝에 걸린 전위차로, 전압을 걸지 않으면 V<sub>j</sub>, 역방향으로 V<sub>R</sub>을 걸면 V<sub>j</sub> + V<sub>R</sub>입니다. <span class="key">전하가 빽빽할수록 얇고, 유전율이 클수록 두껍고, 전압이 네 배여야 두께가 두 배가 됩니다.</span></p>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>단순하게 가정합니다(고갈 근사).</strong> 양쪽으로 d씩, 두께 2d 안에서는 움직이는 이온이 전혀 없고 밖에서는 완전히 중성이라고 둡니다. 그림 4의 검은 점선입니다. <span class="math display">\[\rho=\begin{cases}-qN&amp;(-d&lt;x&lt;0)\\+qN&amp;(0&lt;x&lt;d)\end{cases}\]</span></li>
+<li><strong>Poisson 식을 적분합니다.</strong> 전기장은 양 끝에서 0이고 접합면에서 가장 큰 삼각형이 됩니다. <span class="math display">\[|E(x)|=\frac{qN}{\varepsilon}(d-|x|),\qquad|E|_{\max}=\frac{qNd}{\varepsilon}\]</span></li>
+<li><strong>전위차는 이 삼각형의 넓이입니다.</strong> 밑변이 2d, 높이가 qNd/ε입니다. <span class="math display">\[V=\frac12\,(2d)\,\frac{qNd}{\varepsilon}=\frac{qNd^2}{\varepsilon}\]</span></li>
+<li><strong>d에 대해 풀고 두 배 합니다.</strong> <span class="math display">\[d=\sqrt{\frac{\varepsilon V}{qN}},\qquad W=2d=2\sqrt{\frac{\varepsilon V}{qN}}\]</span></li>
+</ol>
+</div>
+<p><strong>어떤 값을 넣나.</strong> 값마다 근거가 다르므로 함께 적습니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>값</th>
+<th>넣은 값</th>
+<th>근거</th>
+<th>얼마나 확실한가</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ε<sub>r</sub></td>
+<td>AT 25.9, EA 32.6</td>
+<td>같은 고분자의 임피던스 측정 <a href="../papers.html#p-10-1038-s41563-026-02604-8">이태우·선정윤 2026</a> <span class="tag tag-fact">논문</span></td>
+<td>큰 전기장 안에서도 같은지는 모른다</td>
+</tr>
+<tr class="even">
+<td>N, 고정 전하 전부</td>
+<td>약 3 M</td>
+<td>단위체의 몰질량(AT 503, EA 435 g/mol)과 밀도로 계산 <span class="tag tag-interp">계산</span></td>
+<td>밀도 1.4 g/cm³는 가정이다</td>
+</tr>
+<tr class="odd">
+<td>N, 짝이온이 풀려난 것만</td>
+<td>AT 0.35 M, EA 0.13 M</td>
+<td>같은 논문의 임피던스 해석 <a href="../papers.html#p-10-1038-s41563-026-02604-8">이태우·선정윤 2026</a> <span class="tag tag-fact">논문</span></td>
+<td>해석 모형에 기대는 값이다</td>
+</tr>
+<tr class="even">
+<td>V</td>
+<td>0.12 / 0.2 / 0.5 V</td>
+<td>염 1 %의 계산 / Q–V의 꺾임 <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a> / 접착력 맞춤 <a href="../papers.html#p-10-1002-adma-202000600">Hayward 2020(Adv. Mater.)</a></td>
+<td>방법마다 다르다</td>
+</tr>
+</tbody>
+</table>
+<p>V = 0.2 V를 넣은 결과입니다 <span class="tag tag-interp">계산</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>N = 3 M (전부)</th>
+<th>N = 0.35 M (풀려난 것만)</th>
+<th>0.1 M 하이드로젤 (ε<sub>r</sub> = 78)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>식이 주는 W</td>
+<td>0.84 nm</td>
+<td>2.3 nm</td>
+<td>7.6 nm</td>
+</tr>
+<tr class="even">
+<td>고정 전하 사이의 평균 거리</td>
+<td>0.82 nm</td>
+<td>1.7 nm</td>
+<td>2.6 nm</td>
+</tr>
+</tbody>
+</table>
+<figure class="rv-fig jx-img jx-narrow figure">
+<img src="../assets/junctions/width.webp" width="925" height="509" loading="lazy" alt="고정 전하 농도가 커질수록 두께가 줄어드는 로그 그래프. 무용매 고분자 3 M의 점은 고정 전하 사이 거리의 선 위에 거의 놓인다." class="figure-img">
+<figcaption><b>그림 5. 고정 전하의 농도와 고갈층의 두께.</b> V = 0.2 V. 보라는 무용매 고분자(ε<sub>r</sub> = 29), 파랑은 물(ε<sub>r</sub> = 78). 회색 영역에서는 층이 고정 전하 사이의 거리보다 얇아 식의 가정이 깨진다.</figcaption>
+</figure>
+<p><strong>무용매 고분자에 그대로 쓰기 어려운 까닭 넷.</strong></p>
+<ul>
+<li><strong>전하가 띄엄띄엄 있습니다.</strong> 식은 전하가 고르게 퍼졌다고 봅니다. 3 M이면 두께 0.84 nm 안에 고정 전하가 한 겹 남짓 들어갈 뿐입니다.</li>
+<li><strong>전기장이 너무 셉니다.</strong> 0.2 V가 1 nm에 걸리면 10<sup>8</sup> V/m를 넘습니다. 극성기가 이미 한 방향으로 늘어서 ε이 상수가 아니게 됩니다.</li>
+<li><strong>이온이 점이 아닙니다.</strong> TFSI<sup>−</sup> 하나의 크기가 W와 비슷합니다.</li>
+<li><strong>N이 하나로 정해지지 않습니다.</strong> 짝이온의 90 % 안팎이 고정 전하에 붙어 있습니다.</li>
+</ul>
+<p>그래서 이 식의 값은 <span class="key">"수 nm 안팎"이라는 자릿수로만 읽습니다.</span> 논문이 적은 50 nm, 395 nm, 0.9 µm는 어느 N을 넣어도 나오지 않습니다. 다른 층을 잰 값일 수 있다는 뜻입니다 <span class="tag tag-interp">해석</span>. 이 비교는 <a href="../junctions/mechanisms.html#names">왜 정류하나</a>에서 이어집니다.</p>
+</section>
+<section id="salt" class="level2">
+<h2 class="anchored" data-anchor-id="salt">염이 접합 전위를 낮춘다</h2>
+<p><strong>염(excess salt)</strong>은 고정 전하의 짝이 아니라, 양이온과 음이온이 한 쌍으로 들어와 <strong>둘 다 움직이는</strong> 이온입니다. 무용매 접합에서는 주로 [EMIM][TFSI]입니다.</p>
+<p>p층(EA)에 [EMIM][TFSI]를 조금 섞었다고 합시다. EMIM<sup>+</sup>는 원래 짝이온과 구별되지 않습니다. 새로 생기는 것은 <strong>p층 안에서 움직이는 음이온</strong>입니다. n층에 섞으면 움직이는 양이온이 새로 생깁니다. 두 층의 구성이 비슷해지므로 농도비가 줄고 접합 전위가 낮아집니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[V_j=\frac{kT}{q}\ln\frac{1+x}{x},\qquad x\equiv\frac{c_s}{N}\]</span></p>
+</div>
+<p>c<sub>s</sub>는 한 층 안에 든 염의 농도, N은 고정 전하의 농도입니다. x는 둘의 비이고 단위가 없습니다. <span class="key">고정 전하 100개에 염이 한 쌍이면 x = 0.01입니다.</span></p>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>p층 안쪽은 중성입니다.</strong> 음이온은 염에서 온 것뿐이고, 양이온은 고정 전하의 짝 N에 염의 c<sub>s</sub>가 더해집니다. <span class="math display">\[c_-^{\,p}=c_s,\qquad c_+^{\,p}=N+c_s=N(1+x)\]</span></li>
+<li><strong>n층에서는 고정 전하의 짝이 음이온입니다.</strong> 양이온은 염에서 온 것뿐입니다. <span class="math display">\[c_+^{\,n}=c_s=Nx,\qquad c_-^{\,n}=N+c_s=N(1+x)\]</span></li>
+<li><strong>Nernst 식에 양이온의 농도를 넣습니다.</strong> N이 지워지고 x만 남습니다. <span class="math display">\[V_j=\frac{kT}{q}\ln\frac{c_+^{\,p}}{c_+^{\,n}}=\frac{kT}{q}\ln\frac{N(1+x)}{Nx}=\frac{kT}{q}\ln\frac{1+x}{x}\]</span></li>
+<li><strong>검산합니다.</strong> 음이온으로 풀어도 같습니다. 두 층에서 c<sub>+</sub>c<sub>−</sub>가 같다는 말과도 같은데, 이것을 Donnan 평형 조건이라 합니다. <span class="math display">\[c_+^{\,p}c_-^{\,p}=c_+^{\,n}c_-^{\,n}=N^2x(1+x)\]</span></li>
+</ol>
+</div>
+<figure class="rv-fig figure">
+<!-- JX:salt -->
+<svg class="rv-svg" viewbox="0 0 720 368" role="img" aria-label="염의 양이 0.01, 0.1, 1, 10 퍼센트일 때 계산한 접합 전위 237, 178, 119, 62 mV를 로그 가로축에 그린 곡선."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">염이 10배 늘 때마다 접합 전위는 약 59 mV씩 낮아진다</text><line x1="86.0" y1="286.0" x2="690.0" y2="286.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="78.0" y="290.5" font-size="12.5" fill="#5f6368" text-anchor="end">0</text><line x1="86.0" y1="206.0" x2="690.0" y2="206.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="78.0" y="210.5" font-size="12.5" fill="#5f6368" text-anchor="end">100</text><line x1="86.0" y1="126.0" x2="690.0" y2="126.0" stroke="#d9dde3" stroke-width="1.1" stroke-linecap="round"></line><text x="78.0" y="130.5" font-size="12.5" fill="#5f6368" text-anchor="end">200</text><text x="16.0" y="54.0" font-size="12.5" fill="#5f6368" font-weight="700">접합 전위 (mV)</text><polyline points="96.0,96.6 105.5,99.8 114.9,102.9 124.4,106.1 133.9,109.3 143.3,112.4 152.8,115.6 162.2,118.7 171.7,121.9 181.2,125.0 190.6,128.2 200.1,131.3 209.6,134.5 219.0,137.6 228.5,140.8 237.9,144.0 247.4,147.1 256.9,150.3 266.3,153.4 275.8,156.6 285.3,159.7 294.7,162.9 304.2,166.0 313.6,169.2 323.1,172.3 332.6,175.4 342.0,178.6 351.5,181.7 361.0,184.9 370.4,188.0 379.9,191.1 389.3,194.2 398.8,197.4 408.3,200.5 417.7,203.6 427.2,206.7 436.7,209.7 446.1,212.8 455.6,215.9 465.0,218.9 474.5,221.9 484.0,225.0 493.4,227.9 502.9,230.9 512.4,233.8 521.8,236.7" fill="none" stroke="#0e8a83" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="96.0" cy="96.6" r="5" fill="#0e8a83"></circle><text x="108.0" y="88.6" font-size="14" fill="#1d1d1f" font-weight="700">237 mV</text><line x1="96.0" y1="286.0" x2="96.0" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="96.0" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.01 %</text><circle cx="237.9" cy="144.0" r="5" fill="#0e8a83"></circle><text x="249.9" y="136.0" font-size="14" fill="#1d1d1f" font-weight="700">178 mV</text><line x1="237.9" y1="286.0" x2="237.9" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="237.9" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 %</text><circle cx="379.9" cy="191.1" r="5" fill="#0e8a83"></circle><text x="391.9" y="183.1" font-size="14" fill="#1d1d1f" font-weight="700">119 mV</text><line x1="379.9" y1="286.0" x2="379.9" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="379.9" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 %</text><circle cx="521.8" cy="236.7" r="5" fill="#0e8a83"></circle><text x="533.8" y="228.7" font-size="14" fill="#1d1d1f" font-weight="700">62 mV</text><line x1="521.8" y1="286.0" x2="521.8" y2="291.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round"></line><text x="521.8" y="308.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 %</text><text x="388.0" y="330.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">막 안의 염: 고정 전하 100개에 여분의 이온쌍 몇 개인가 (로그 눈금)</text><text x="16.0" y="356.0" font-size="12.5" fill="#5f6368">계산값 · 이온이 서로 방해하지 않고 평형에 이르렀다고 본 이상 용액 근사 · 실온 kT/q = 25.7 mV</text></svg>
+<!-- /JX:salt -->
+<figcaption><b>그림 6. 염의 양과 접합 전위.</b> 염이 1 %면 25.7 × ln 101 ≈ 119 mV다. x가 작으면 V<sub>j</sub> ≈ −(kT/q) ln x이므로 염이 10배 늘 때마다 59 mV씩 낮아진다.</figcaption>
+</figure>
+<p><strong>"이상 용액 근사"란 무엇인가.</strong> Nernst 식의 화학적인 몫에는 원래 농도 c가 아니라 활동도 a = γc를 씁니다. γ(활동도 계수)는 이웃과 끌고 미는 힘 때문에 이온이 실제 농도만큼 행동하지 않는 정도입니다. 이온이 드문드문하면 γ = 1이고, 그렇게 둔 것이 이상 용액 근사입니다. γ를 남기면 항이 하나 더 붙습니다.</p>
+<p><span class="math display">\[V_j=\frac{kT}{q}\ln\frac{c_+^{\,p}}{c_+^{\,n}}+\frac{kT}{q}\ln\frac{\gamma_+^{\,p}}{\gamma_+^{\,n}}\]</span></p>
+<p>무용매 고분자는 이온이 3 M쯤 들어 있고 대부분 고정 전하에 붙어 있어 γ가 1에서 멀 수 있습니다. 두 층의 γ가 10배 다르면 59 mV가 더해지거나 빠집니다. 그래서 절댓값은 어긋날 수 있지만, γ의 비가 일정한 동안에는 x에 따른 <strong>기울기</strong>는 그대로입니다 <span class="tag tag-interp">해석</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="더 알아보기: 반응하지 않고 남은 단량체도 염인가">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>더 알아보기: 반응하지 않고 남은 단량체도 염인가
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>이온성 단량체라면 전기적으로는 염과 같습니다.</strong> 사슬에 묶이지 않았으므로 양이온과 음이온이 모두 움직입니다. 화학적으로는 "미반응 단량체"라고 불러야 정확합니다. 가교제(PEGDA)나 개시제처럼 전하가 없는 찌꺼기는 염이 아닙니다. 사슬을 무르게 할 수는 있어도 x에는 들어가지 않습니다.</p>
+<p><a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>는 용매로 씻어 ES에서 약 2 wt%, AT에서 약 10 wt%가 빠져나왔다고 적었습니다 <span class="tag tag-fact">논문</span>. 씻지 않아 x가 0.1쯤이면 접합 전위는 약 62 mV이고, 1 %까지 줄이면 119 mV로 거의 두 배가 됩니다 <span class="tag tag-interp">계산</span>.</p>
+</div>
+</div>
+</div>
+<p>하이드로젤에서 염을 빼면 정류가 좋아지고(<a href="../papers.html#p-10-1021-ja072449z">Velev 2007</a>), 염이 고정 전하의 절반을 넘으면 정류가 사라진다(<a href="../papers.html#p-10-1038-ncomms5162">Yamamoto–Doi 2014</a>)는 결과도 같은 이유로 읽을 수 있습니다.</p>
+</section>
+<section id="make" class="level2">
+<h2 class="anchored" data-anchor-id="make">만드는 법: 맞대기만 해도 되나</h2>
+<p><span class="key">됩니다. 따로 만든 두 층을 맞대기만 해도 접합이 생깁니다.</span> 제자리에서 빛으로 굳히는 방법은 좁은 유로 안에 만들거나 틈 없는 경계가 필요할 때 고르는 것입니다.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/contact.webp" width="1681" height="493" loading="lazy" alt="표면이 닿고, 이온이 옆자리로 옮기고, 경계를 넘어 짝 잃은 고정 전하가 남는 세 그림." class="figure-img">
+<figcaption><b>그림 7. 따로 만든 두 필름 사이를 이온이 건너는 과정.</b> 이온은 고정 전하 곁에 있다가 사슬이 꿈틀거릴 때 바로 옆의 고정 전하로 옮겨 간다. 두 필름이 분자 거리까지 닿으면 상대 필름의 고정 전하도 "옆자리"가 된다.</figcaption>
+</figure>
+<p><strong>액체도 화학 결합도 필요 없는 까닭.</strong> Ionoelastomer 안에서도 이온은 액체 속을 흐르듯 움직이지 않습니다. 옆의 고정 전하로 한 걸음씩 옮겨 갈 뿐입니다. 경계를 넘는 걸음도 필름 안의 걸음과 다르지 않습니다. 필요한 것은 실제로 닿는 것과 사슬이 움직이는 것입니다 <span class="tag tag-interp">해석</span>.</p>
+<p><strong>걸리는 시간.</strong> AT의 확산 계수 1.5 × 10<sup>−13</sup> m²/s를 쓰면 10 nm를 가는 데 약 0.7 ms입니다 <span class="tag tag-interp">계산</span>. 수 nm만 건너가면 되므로 닿자마자 생긴다고 보아도 됩니다.</p>
+<p><strong>증거.</strong> <a href="../papers.html#p-10-1002-adma-202000600">Hayward 2020(Adv. Mater.)</a>는 ES와 AT 필름을 30번 붙였다 떼며 떼는 힘을 쟀습니다. 역방향에서는 106 ± 5 mN, 정방향에서는 41 ± 4 mN으로, 30번 뒤에도 두 상태의 차이가 그대로였습니다 <span class="tag tag-fact">논문</span>. 한 번 떼면 끊어질 화학 결합이 접합의 조건이었다면 두 번째부터 값이 달라졌을 것입니다.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/methods.webp" width="1681" height="925" loading="lazy" alt="따로 만들어 맞대기, 유로에서 차례로 광가교하기, 굳힌 층 위에 부어 경화하기를 세 걸음씩 그린 그림." class="figure-img">
+<figcaption><b>그림 8. 접합을 만드는 세 방법.</b> 보라색은 두 고분자가 섞인 구간이고 두께는 과장했다. 가운데 방법에서도 두 용액이 나란히 있는 순간은 없다. p 용액을 굳히고 남은 것을 빨아낸 뒤 n 용액을 넣는다.</figcaption>
+</figure>
+<table class="caption-top table">
+<thead>
+<tr class="header">
 <th>방법</th>
-<th>언제 고르나</th>
+<th>쓴 논문</th>
+<th>왜 고르나</th>
 <th>조심할 것</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>따로 만들어 맞댄다</td>
-<td>각 층을 씻고 말린 뒤 붙이고 싶을 때. 같은 막으로 p/p, n/n 비교도 만든다</td>
+<td><a href="../papers.html#p-10-1021-ja072449z">Velev 2007</a>, <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>, <a href="../papers.html#p-10-1063-5-0104765">박철민 2022</a>, <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a>, <a href="../papers.html#p-10-1002-adfm-202503859">Xinyu Liu 2025</a>, <a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a></td>
+<td>맞대기 전에 층마다 씻고 말릴 수 있다. 같은 필름으로 p/p, n/n 비교도 만든다</td>
 <td>실제로 닿은 넓이</td>
 </tr>
 <tr class="even">
 <td>제자리에서 차례로 굳힌다</td>
-<td>좁은 유로 안처럼 맞댈 수 없을 때</td>
-<td>남은 단량체를 씻어 내기 어렵다</td>
+<td><a href="../papers.html#p-10-1002-anie-200900045">정택동 2009</a>, <a href="../papers.html#p-10-1002-adfm-201806909">선정윤 2019(Adv. Funct. Mater.)</a>, <a href="../papers.html#p-10-1073-pnas-1903900116">선정윤 2019(PNAS)</a>, <a href="../papers.html#p-10-1002-adfm-76901">선정윤 2026</a></td>
+<td>폭이 수백 µm 이하인 유로 속에서는 맞댈 수가 없다</td>
+<td>반응하지 않은 단량체가 경계에 남는다</td>
 </tr>
 <tr class="odd">
 <td>위에 붓거나 인쇄해 굳힌다</td>
-<td>얇은 층, 연속 공정, 무늬가 필요할 때</td>
-<td>두 번째 단량체가 첫 층으로 스며든다</td>
+<td><a href="../papers.html#p-10-1038-s41467-023-37884-0">Gang Wang 2023</a>, <a href="../papers.html#p-10-1021-acsnano-6c07651">Pooi See Lee 2026</a>, <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a></td>
+<td>연속 공정, 얇은 층, 무늬</td>
+<td>첫 층을 충분히 굳힌 뒤 올려야 한다</td>
+</tr>
+<tr class="even">
+<td>한 번에 기울기를 만든다</td>
+<td><a href="../papers.html#p-10-1002-adma-202500949">Chang 2025</a></td>
+<td>맞댄 경계의 저항을 줄인다</td>
+<td>뚜렷한 경계가 없어 두께를 정하기 어렵다</td>
 </tr>
 </tbody>
 </table>
-<p>맞대도 경계가 완전히 갈라진 것은 아닙니다. <a href="../papers.html#p-10-1021-acs-nanolett-6c02638">Y. Kim 2026</a>은 단순히 맞댄 두 층 사이에서 0.9 ± 0.2 µm의 복합체 층을 보았습니다 <span class="tag tag-fact">논문</span>.</p>
+<p><strong>둘째와 셋째 방법에서는 스며듭니다.</strong> 굳은 그물도 단량체나 용매를 머금으면 부풉니다. 두 번째 단량체가 굳기 전까지 첫 층으로 퍼지고, 그대로 굳으면 두 그물이 얽힌 구간이 남습니다. <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>는 먼저 놓은 층을 굳히지 않으면 단량체가 섞여 정류가 나빠진다고 적었습니다 <span class="tag tag-fact">논문</span>.</p>
+<p><strong>맞대도 사슬은 섞입니다.</strong> <a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a>은 단순히 맞댄 두 층 사이에서 0.9 ± 0.2 µm의 복합체 층을 보았습니다. 같은 층끼리 맞댄 경계에는 없었습니다 <span class="tag tag-fact">논문</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="더 알아보기: 제자리에서 굳힌 접합도 씻을 수 있나">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>더 알아보기: 제자리에서 굳힌 접합도 씻을 수 있나
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>씻을 수 있고, 이미 그렇게 합니다.</strong> <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a>는 맞댄 뒤에 접합을 한 번 더 씻고 말려 풀려난 이온을 뺐습니다. <a href="../papers.html#p-10-1002-adfm-76901">선정윤 2026</a>은 완성한 유로 소자를 염 용액에 24시간 넘게 담가 단량체를 뺐습니다 <span class="tag tag-fact">논문</span>.</p>
+<p>걸리는 시간은 t ≈ L²/D로 짐작합니다. 부푼 필름에서 D = 10<sup>−10</sup> m²/s로 두면 125 µm는 몇 분입니다. 끝만 열린 5 mm 유로라면 D = 5 × 10<sup>−10</sup> m²/s로 두어도 약 14시간입니다 <span class="tag tag-interp">계산</span>.</p>
+<p>다만 확인할 것이 있습니다.</p>
+<ul>
+<li>두 층이 부푸는 정도가 다르면 경계가 벌어지거나 떨어집니다.</li>
+<li>이온성 액체를 일부러 넣은 시료라면 그것도 함께 빠집니다.</li>
+<li>말린 뒤 용매가 남으면 T<sub>g</sub>가 낮아집니다.</li>
+</ul>
+<p>그래서 씻기 전후의 경계와 염을 함께 확인합니다. 씻은 용매의 NMR이나 필름의 무게 변화로 남은 양을 잴 수 있습니다.</p>
+</div>
+</div>
+</div>
+<p>여기까지가 전압을 걸지 않은 접합입니다. 전압을 걸면 무슨 일이 생기고 무엇으로 재는지는 <a href="../junctions/measure.html">정류와 측정</a>에서 다룹니다.</p>
 </section>
 <section id="check" class="level2">
 <h2 class="anchored" data-anchor-id="check">스스로 확인</h2>
 <div class="callout callout-style-default callout-note callout-titled" title="백지 회상: 아무것도 보지 않고 답해 보세요 (펼치면 답)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -523,14 +986,15 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><strong>이온이 다 섞이지 않고 멈추는 이유는?</strong> 고정 전하가 남아 만든 전기장이 이온을 되돌려 보내기 때문.</li>
-<li><strong>이온이 두 배 느린 고분자로 바꾸면 평형 접합 전위도 바뀌나?</strong> 이상적인 경우 바뀌지 않는다. 도달하는 시간만 길어진다.</li>
-<li><strong>저주파의 위상각이 70°에서 0°로 내려갔다. 무슨 뜻인가?</strong> 접합이 축전기처럼 막던 상태에서 저항처럼 통과시키는 상태로 바뀌었다.</li>
-<li><strong>OCV가 0.4 V다. 접합 전위도 0.4 V인가?</strong> 그렇게 말할 수 없다. 전극 두 곳의 몫이 섞여 있다.</li>
-<li><strong>역방향에서 임피던스 봉우리가 사라졌다. 접합이 없어졌나?</strong> 봉우리가 잰 주파수보다 낮은 쪽으로 옮겨 갔을 수 있다.</li>
+<li><strong>접합 전위는 어디와 어디의 전위차인가?</strong> 접합을 사이에 둔 p층 안쪽과 n층 안쪽. 전극과는 상관없다.</li>
+<li><strong>농도비가 10배가 될 때마다 왜 59 mV인가?</strong> (kT/q) ln 10 = 25.7 mV × 2.303이기 때문. 출발한 농도비는 지워진다.</li>
+<li><strong>이온이 두 배 느린 고분자로 바꾸면 평형 접합 전위도 바뀌나?</strong> 이상적인 경우 바뀌지 않는다. 흐름의 식에서 D가 지워진다.</li>
+<li><strong>전기장이 왜 접합면에서 가장 센가?</strong> 왼쪽부터 더해 온 음전하를 접합면에서 전부 셌고, 그 뒤로는 양전하가 상쇄하기 때문.</li>
+<li><strong>따로 만든 두 필름을 눌러 붙였다. 접합이 있나?</strong> 닿은 곳에는 있다. 실제로 닿은 넓이가 얼마인지가 문제다.</li>
 </ol>
 </div>
 </div>
@@ -962,8 +1426,8 @@ window.Quarto = {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../junctions/history.html" class="pagination-link" aria-label="연구의 흐름">
-        <span class="nav-page-text">연구의 흐름</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../junctions/measure.html" class="pagination-link" aria-label="정류와 측정">
+        <span class="nav-page-text">정류와 측정</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

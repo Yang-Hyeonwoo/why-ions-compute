@@ -177,3 +177,16 @@ a.hax-shared:hover { background: #e9eefb; }
   .hax-links a { min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .hax-card { transition: none; } .hax-card:hover { transform: none; } }
+
+/* 2026-12-28: 이온 접합 — 식 상자, 유도, 인쇄본에서 옮긴 그림 */
+.jx-eq { margin: 1.1rem 0 1.2rem; padding: 0.55rem 1rem; background: #f4f7fd; border-radius: 12px; overflow-x: auto; }
+.jx-eq p { margin: 0; }
+.jx-derive { margin: 1.1rem 0 1.5rem; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 3px solid #cfdcf5; }
+.jx-derive > p:first-child { margin-bottom: 0.4rem; color: #2b59c3; }
+.jx-derive ol { padding-left: 1.4rem; margin-bottom: 0; }
+.jx-derive li { margin-bottom: 0.7rem; }
+.jx-derive li > p { margin-bottom: 0.3rem; }
+.rv-fig.jx-img > img { border-radius: 0; background: #fff; }
+.rv-fig.jx-narrow > img { max-width: 560px; margin-inline: auto; }
+.rv-fig.jx-narrow figcaption { max-width: 560px; margin-inline: auto; }
+@media (max-width: 767px) { .research-page .rv-fig.jx-narrow { overflow-x: visible; } .research-page .rv-fig.jx-narrow > img { min-width: 0; } .research-page .rv-fig.jx-narrow figcaption::before { content: none; } }

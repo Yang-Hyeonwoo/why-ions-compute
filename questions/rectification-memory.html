@@ -130,6 +130,10 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">접합의 기초</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../junctions/measure.html">
+ <span class="dropdown-text">정류와 측정</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../junctions/history.html">
  <span class="dropdown-text">연구의 흐름</span></a>
   </li>  
@@ -257,6 +261,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="../junctions/basics.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">접합의 기초</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">정류와 측정</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -440,7 +450,7 @@ ul.task-list li input[type="checkbox"] {
 <li>함께 커지는 정도는 <strong>재는 방법</strong>에 달려 있습니다. 0 V로 이어 두면 쌓인 전하가 막 속의 저항으로도 빠지므로 τ가 1초에서 멈춥니다. 정류비가 10에서 92로 커지는 동안 τ는 거의 그대로입니다. 회로를 끊어 두면 접합으로만 빠지므로 τ가 계속 길어집니다.</li>
 </ul>
 <p>그래서 응답 시간을 적을 때는 펄스가 끝난 뒤 소자를 어떻게 두었는지도 함께 적습니다.</p>
-<p><strong>실제 접합에서도 전압이 시간을 바꿉니다.</strong> <a href="../papers.html#p-10-1126-sciadv-aea5656">Y. M. Kim 2025</a>가 보고한 접합의 저항과 용량을 곱하면 다음과 같습니다 <span class="tag tag-interp">계산</span>.</p>
+<p><strong>실제 접합에서도 전압이 시간을 바꿉니다.</strong> <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a>의 보충자료에 있는 접합의 저항과 용량을 곱하면 다음과 같습니다 <span class="tag tag-interp">계산</span>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -526,9 +536,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="now" class="level2">
 <h2 class="anchored" data-anchor-id="now">지금 아는 것</h2>
 <ul>
-<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1002-smll-201100827">Han 2011</a>은 전압을 올릴 때와 내릴 때 전류가 다른 까닭이 접합에 쌓인 이온이 늦게 빠지기 때문이라고 보였습니다. 정류하는 접합이 흔적을 남긴다는 가장 직접적인 예입니다.</li>
-<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">O. A. Lee 2025</a>는 접합이 빨리 채워지면 덜 막는다고 보고했습니다. 속도와 정류가 함께 움직인 예입니다.</li>
-<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1038-s41467-025-59944-3">Zhou 2025</a>의 젤은 완화 시간이 0.003초와 13초로 둘입니다. 빠른 응답과 느린 기억이 한 소자에 함께 있을 수 있습니다.</li>
+<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1002-smll-201100827">정택동 2011</a>은 전압을 올릴 때와 내릴 때 전류가 다른 까닭이 접합에 쌓인 이온이 늦게 빠지기 때문이라고 보였습니다. 정류하는 접합이 흔적을 남긴다는 가장 직접적인 예입니다.</li>
+<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1002-adfm-76901">선정윤 2026</a>은 이 질문에 가장 가까이 간 예입니다. 히알루론산(p)과 키토산(n) 젤을 이은 접합에 ±1 V 펄스를 네 번 넣었습니다. 16가지 순서가 마지막 전류로 구별되었습니다. <strong>같은 젤끼리 붙인 소자에서는 되풀이해도 전류가 변하지 않았습니다.</strong> 흔적이 접합에서 나왔다는 비교입니다.</li>
+<li><span class="tag tag-fact">논문</span> 같은 논문은 이 전류를 신경망에 넣어 손글씨 숫자를 98.94 % 맞혔습니다. 소자를 쓰지 않은 신경망은 약 97.9 %였습니다(그래프에서 읽은 값). 뒤에 은닉층이 셋인 신경망이 있으므로 <span class="key">인식률 가운데 소자의 몫이 얼마인지는 따로 따져야 합니다</span> <span class="tag tag-interp">해석</span>. 정류비를 바꿔 가며 기억을 비교한 것은 아니므로 이 페이지의 질문은 아직 열려 있습니다.</li>
+<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a>는 접합이 빨리 채워지면 덜 막는다고 보고했습니다. 속도와 정류가 함께 움직인 예입니다.</li>
+<li><span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1038-s41467-025-59944-3">Peiyi Wu 2025</a>의 젤은 완화 시간이 0.003초와 13초로 둘입니다. 빠른 응답과 느린 기억이 한 소자에 함께 있을 수 있습니다.</li>
 </ul>
 </section>
 <section id="check" class="level2">

@@ -90,6 +90,35 @@ ul.task-list li input[type="checkbox"] {
   };
 </script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/study.css">
 <link rel="stylesheet" href="../assets/projects.css">
@@ -129,6 +158,10 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="../junctions/basics.html">
  <span class="dropdown-text">접합의 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/measure.html">
+ <span class="dropdown-text">정류와 측정</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../junctions/history.html">
@@ -262,6 +295,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../junctions/measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">정류와 측정</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../junctions/history.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">연구의 흐름</span></a>
   </div>
@@ -345,7 +384,7 @@ ul.task-list li input[type="checkbox"] {
 <p>역방향의 큰 저항이 어디에서 오는지에 대한 설명은 크게 셋입니다.</p>
 <figure class="rv-fig figure">
 <!-- JX:three -->
-<svg class="rv-svg" viewbox="0 0 720 390" role="img" aria-label="전극, p층, 접합, n층, 전극이 이어진 소자 그림. 접합의 전기장, 접합에 생긴 고분자 복합체 층, 전극 앞의 전압 강하라는 세 설명의 자리를 표시했다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">역방향의 큰 저항은 어디에서 오나: 세 설명이 가리키는 자리</text><rect x="90.0" y="96.0" width="22.0" height="92.0" rx="3" fill="#59636f"></rect><rect x="608.0" y="96.0" width="22.0" height="92.0" rx="3" fill="#59636f"></rect><rect x="112.0" y="96.0" width="248.0" height="92.0" rx="0" fill="#e9f5f3"></rect><rect x="360.0" y="96.0" width="248.0" height="92.0" rx="0" fill="#eef1f8"></rect><rect x="344" y="96" width="32" height="92" fill="#7a3f97" opacity="0.30"></rect><text x="101.0" y="88.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">전극</text><text x="619.0" y="88.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">전극</text><text x="230.0" y="148.0" font-size="14" fill="#0e8a83" font-weight="700" text-anchor="middle">p층</text><text x="490.0" y="148.0" font-size="14" fill="#5d6f9c" font-weight="700" text-anchor="middle">n층</text><line x1="406.0" y1="120.0" x2="323.0" y2="120.0" stroke="#0e8a83" stroke-width="2.4" stroke-linecap="round"></line><path d="M323.0,115.0 L314.0,120.0 L323.0,125.0 Z" fill="#0e8a83"></path><text x="360.0" y="68.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">① 전기장이 이온을 되돌린다</text><line x1="360.0" y1="74.0" x2="360.0" y2="110.0" stroke="#0e8a83" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="360.0" y1="188.0" x2="360.0" y2="206.0" stroke="#7a3f97" stroke-width="1.4" stroke-linecap="round"></line><text x="360.0" y="222.0" font-size="12.5" fill="#7a3f97" font-weight="700" text-anchor="middle">② 두 고분자가 엉겨 굳은 층</text><rect x="112" y="96" width="16" height="92" fill="#a86a12" opacity="0.35"></rect><rect x="592" y="96" width="16" height="92" fill="#a86a12" opacity="0.35"></rect><line x1="120.0" y1="188.0" x2="120.0" y2="206.0" stroke="#a86a12" stroke-width="1.4" stroke-linecap="round"></line><text x="92.0" y="222.0" font-size="12.5" fill="#a86a12" font-weight="700">③ 전극 앞에 걸리는 전압</text><line x1="600.0" y1="188.0" x2="600.0" y2="206.0" stroke="#a86a12" stroke-width="1.4" stroke-linecap="round"></line><text x="630.0" y="222.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="end">③ 반대쪽 전극도</text><rect x="16.0" y="250.0" width="222.0" height="104.0" rx="10" fill="#e6f4f2" stroke="#0e8a83" stroke-width="1.2"></rect><text x="29.0" y="274.0" font-size="14" fill="#0e8a83" font-weight="800">① 접합 전위</text><text x="29.0" y="298.0" font-size="12.5" fill="#1d1d1f">평형의 전위차가 장벽이 된다.</text><text x="29.0" y="322.0" font-size="12.5" fill="#5f6368">이것을 바꾸면 달라진다</text><text x="29.0" y="341.0" font-size="12.5" fill="#2b2f36" font-weight="700">염의 양 · 고정 전하 농도</text><rect x="249.0" y="250.0" width="222.0" height="104.0" rx="10" fill="#f6eefa" stroke="#7a3f97" stroke-width="1.2"></rect><text x="262.0" y="274.0" font-size="14" fill="#7a3f97" font-weight="800">② 계면 복합체</text><text x="262.0" y="298.0" font-size="12.5" fill="#1d1d1f">유리처럼 굳은 층이 이온을 막는다.</text><text x="262.0" y="322.0" font-size="12.5" fill="#5f6368">이것을 바꾸면 달라진다</text><text x="262.0" y="341.0" font-size="12.5" fill="#2b2f36" font-weight="700">온도 · 사슬 · 염 · 층의 두께</text><rect x="482.0" y="250.0" width="222.0" height="104.0" rx="10" fill="#fdf3da" stroke="#a86a12" stroke-width="1.2"></rect><text x="495.0" y="274.0" font-size="14" fill="#a86a12" font-weight="800">③ 전극</text><text x="495.0" y="298.0" font-size="12.5" fill="#1d1d1f">전압이 어디에 걸리는지가 정한다.</text><text x="495.0" y="322.0" font-size="12.5" fill="#5f6368">이것을 바꾸면 달라진다</text><text x="495.0" y="341.0" font-size="12.5" fill="#2b2f36" font-weight="700">전극 재료 · 넓이 · 반응</text><text x="16.0" y="378.0" font-size="12.5" fill="#5f6368">개념도 · 층의 두께는 실제 비율이 아니다 · 셋은 한 소자 안에 함께 있을 수 있다</text></svg>
+<svg class="rv-svg" viewbox="0 0 720 390" role="img" aria-label="전극, p층, 접합, n층, 전극이 이어진 소자 그림. 접합의 전기장, 접합에 생긴 고분자 복합체 층, 전극 앞의 전압 강하라는 세 설명의 자리를 표시했다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">역방향의 큰 저항은 어디에서 오나: 세 설명이 가리키는 자리</text><rect x="90.0" y="96.0" width="22.0" height="92.0" rx="3" fill="#59636f"></rect><rect x="608.0" y="96.0" width="22.0" height="92.0" rx="3" fill="#59636f"></rect><rect x="112.0" y="96.0" width="248.0" height="92.0" rx="0" fill="#e4eefd"></rect><rect x="360.0" y="96.0" width="248.0" height="92.0" rx="0" fill="#fdeae2"></rect><rect x="344" y="96" width="32" height="92" fill="#7a3f97" opacity="0.30"></rect><text x="101.0" y="88.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">전극</text><text x="619.0" y="88.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">전극</text><text x="230.0" y="148.0" font-size="14" fill="#2f6bd6" font-weight="700" text-anchor="middle">p층</text><text x="490.0" y="148.0" font-size="14" fill="#d9522f" font-weight="700" text-anchor="middle">n층</text><line x1="406.0" y1="120.0" x2="323.0" y2="120.0" stroke="#0e8a83" stroke-width="2.4" stroke-linecap="round"></line><path d="M323.0,115.0 L314.0,120.0 L323.0,125.0 Z" fill="#0e8a83"></path><text x="360.0" y="68.0" font-size="12.5" fill="#0e8a83" font-weight="700" text-anchor="middle">① 전기장이 이온을 되돌린다</text><line x1="360.0" y1="74.0" x2="360.0" y2="110.0" stroke="#0e8a83" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="360.0" y1="188.0" x2="360.0" y2="206.0" stroke="#7a3f97" stroke-width="1.4" stroke-linecap="round"></line><text x="360.0" y="222.0" font-size="12.5" fill="#7a3f97" font-weight="700" text-anchor="middle">② 두 고분자가 엉겨 굳은 층</text><rect x="112" y="96" width="16" height="92" fill="#a86a12" opacity="0.35"></rect><rect x="592" y="96" width="16" height="92" fill="#a86a12" opacity="0.35"></rect><line x1="120.0" y1="188.0" x2="120.0" y2="206.0" stroke="#a86a12" stroke-width="1.4" stroke-linecap="round"></line><text x="92.0" y="222.0" font-size="12.5" fill="#a86a12" font-weight="700">③ 전극 앞에 걸리는 전압</text><line x1="600.0" y1="188.0" x2="600.0" y2="206.0" stroke="#a86a12" stroke-width="1.4" stroke-linecap="round"></line><text x="630.0" y="222.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="end">③ 반대쪽 전극도</text><rect x="16.0" y="250.0" width="222.0" height="104.0" rx="10" fill="#e6f4f2" stroke="#0e8a83" stroke-width="1.2"></rect><text x="29.0" y="274.0" font-size="14" fill="#0e8a83" font-weight="800">① 접합 전위</text><text x="29.0" y="298.0" font-size="12.5" fill="#1d1d1f">평형의 전위차가 장벽이 된다.</text><text x="29.0" y="322.0" font-size="12.5" fill="#5f6368">이것을 바꾸면 달라진다</text><text x="29.0" y="341.0" font-size="12.5" fill="#2b2f36" font-weight="700">염의 양 · 고정 전하 농도</text><rect x="249.0" y="250.0" width="222.0" height="104.0" rx="10" fill="#f6eefa" stroke="#7a3f97" stroke-width="1.2"></rect><text x="262.0" y="274.0" font-size="14" fill="#7a3f97" font-weight="800">② 계면 복합체</text><text x="262.0" y="298.0" font-size="12.5" fill="#1d1d1f">유리처럼 굳은 층이 이온을 막는다.</text><text x="262.0" y="322.0" font-size="12.5" fill="#5f6368">이것을 바꾸면 달라진다</text><text x="262.0" y="341.0" font-size="12.5" fill="#2b2f36" font-weight="700">온도 · 사슬 · 염 · 층의 두께</text><rect x="482.0" y="250.0" width="222.0" height="104.0" rx="10" fill="#fdf3da" stroke="#a86a12" stroke-width="1.2"></rect><text x="495.0" y="274.0" font-size="14" fill="#a86a12" font-weight="800">③ 전극</text><text x="495.0" y="298.0" font-size="12.5" fill="#1d1d1f">전압이 어디에 걸리는지가 정한다.</text><text x="495.0" y="322.0" font-size="12.5" fill="#5f6368">이것을 바꾸면 달라진다</text><text x="495.0" y="341.0" font-size="12.5" fill="#2b2f36" font-weight="700">전극 재료 · 넓이 · 반응</text><text x="16.0" y="378.0" font-size="12.5" fill="#5f6368">개념도 · 층의 두께는 실제 비율이 아니다 · 셋은 한 소자 안에 함께 있을 수 있다</text></svg>
 <!-- /JX:three -->
 <figcaption><b>그림 1. 세 설명이 가리키는 자리.</b> 셋은 서로를 밀어내지 않는다. 조건에 따라 주도하는 것이 바뀔 수도 있다. 셋으로 나눈 것은 이 페이지의 정리 방식이다.</figcaption>
 </figure>
@@ -395,35 +434,67 @@ ul.task-list li input[type="checkbox"] {
 <section id="builtin" class="level2">
 <h2 class="anchored" data-anchor-id="builtin">첫째 설명: 접합 전위</h2>
 <p><strong>생각.</strong> 농도 차이가 만든 평형 전위가 이온을 되돌려 보냅니다. 정방향 전압이 이 값을 넘으면 접합이 열립니다.</p>
-<p><strong>근거.</strong> <a href="../papers.html#p-10-1126-science-aay8467">H. J. Kim 2020 (Science)</a>의 Q–V 곡선은 약 0.2 V에서 꺾입니다. <a href="../papers.html#p-10-1002-adma-202000600">H. J. Kim 2020 (Adv. Mater.)</a>에서 두 고분자를 떼는 힘은 (V − V<sub>B</sub>)²에 맞고, 힘이 가장 작아지는 V<sub>B</sub>는 0.5 ± 0.1 V입니다. 축전기의 두 판이 당기는 힘과 같은 꼴입니다 <span class="tag tag-fact">논문</span>.</p>
+<p><strong>근거.</strong> <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>의 Q–V 곡선은 약 0.2 V에서 꺾입니다. <a href="../papers.html#p-10-1002-adma-202000600">Hayward 2020(Adv. Mater.)</a>에서 두 고분자를 떼는 힘은 (V<sub>B</sub> − V)²에 맞고, 맞춘 V<sub>B</sub>는 0.5 ± 0.1 V입니다. 축전기의 두 판이 당기는 힘과 같은 꼴입니다 <span class="tag tag-fact">논문</span>.</p>
+<p><strong>왜 힘이 전압의 제곱을 따르나.</strong> 이온이 빠진 층을 두께 δ인 축전기로 보면 넓이당 힘 P는 아래와 같습니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[P=\frac{\varepsilon}{2}\,\frac{(V_B-V)^2}{\delta^2}\]</span></p>
+</div>
+<p>P의 단위는 N/m², ε은 유전율, V는 밖에서 걸어 준 전압(정방향이 +)입니다. V<sub>B</sub>는 접합 전위로, 이 논문들은 built-in potential이라 부릅니다.</p>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>층에 걸린 전압을 씁니다.</strong> 처음부터 있던 V<sub>B</sub>에서 걸어 준 V를 뺀 값입니다. 역방향(V &lt; 0)이면 커집니다. 전기장 E와 넓이당 전하 σ는 다음과 같습니다. <span class="math display">\[E=\frac{V_B-V}{\delta},\qquad\sigma=\varepsilon E\]</span></li>
+<li><strong>한쪽 전하 층은 상대 층이 만든 전기장만 느낍니다.</strong> 두 층이 E를 절반씩 만들므로 그 크기는 E/2입니다. <span class="math display">\[P=\sigma\cdot\frac E2=\frac12\varepsilon E^2=\frac\varepsilon2\,\frac{(V_B-V)^2}{\delta^2}\]</span></li>
+</ol>
+</div>
+<p>그래서 전압을 바꾸며 떼는 힘을 재고 이 곡선에 맞추면 V<sub>B</sub>를 읽을 수 있습니다.</p>
 <p><strong>잘 설명하는 것.</strong> 염을 넣으면 정류가 나빠지는 것입니다. 두 층의 농도가 비슷해져 접합 전위가 줄어듭니다.</p>
 <p><strong>설명하기 어려운 것.</strong> 온도에 민감한 결과입니다. 접합 전위는 절대온도에 비례하므로 25 °C에서 70 °C로 가도 15 % 남짓 변합니다 <span class="tag tag-interp">계산</span>.</p>
 </section>
 <section id="pec" class="level2">
 <h2 class="anchored" data-anchor-id="pec">둘째 설명: 계면 복합체의 유리 전이</h2>
-<p><strong>생각.</strong> 반대 전하의 사슬이 만나면 짝이온이 빠지고 사슬끼리 직접 짝을 이룹니다. 이 짝이 매듭처럼 사슬을 붙들어 층이 굳습니다. PEA와 PAT는 각각 말랑하지만, 둘이 엉긴 복합체의 T<sub>g</sub>는 57 °C입니다. 실온에서 유리입니다 <span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1038-s41467-026-79559-6">C. Kim 2026</a>.</p>
+<p><strong>생각.</strong> 반대 전하의 사슬이 만나면 짝이온이 빠지고 사슬끼리 직접 짝을 이룹니다. 이 짝이 매듭처럼 사슬을 붙들어 층이 굳습니다. PEA와 PAT는 각각 말랑하지만, 둘이 엉긴 복합체의 T<sub>g</sub>는 57 °C입니다. 실온에서 유리입니다 <span class="tag tag-fact">논문</span> <a href="../papers.html#p-10-1038-s41467-026-79559-6">김형준 2026(Nat. Commun.)</a>.</p>
 <p>이온이 들어오면 매듭 사이에 끼어 사슬을 풀어 줍니다. <span class="key">정방향 전압은 이온을 계면으로 모아 층을 무르게 하고, 역방향 전압은 이온을 빼내 굳힌다</span>는 설명입니다.</p>
 <p><strong>근거.</strong></p>
 <ul>
-<li><a href="../papers.html#p-10-1021-acsmacrolett-5c00207">O. A. Lee 2025</a>: 사슬만 빠르게 바꾸자 접합의 용량은 거의 같은데 계면의 전도도가 크게 달라졌습니다. 전압에 따른 변화는 약 1만 배입니다.</li>
-<li><a href="../papers.html#p-10-1021-acs-nanolett-6c02638">Y. Kim 2026</a>: 맞댄 접합에서 0.9 ± 0.2 µm의 층을 형광으로 보았습니다. 같은 고분자끼리 맞댄 곳에는 없었습니다.</li>
-<li><a href="../papers.html#p-10-1038-s41467-026-79559-6">C. Kim 2026</a>: 73 µm의 복합체 막을 끼운 소자가 정류했고, 온도를 올리자 정류비가 9.5에서 55 °C의 16으로 커졌습니다. 다른 복합체(PSS/PDADMA)는 약 3에서 110 °C의 118이 되었습니다.</li>
+<li><a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a>: 사슬을 빠르게 하자(가교 밀도도 함께 달라졌습니다) 접합의 용량은 거의 같은데 계면의 전도도가 크게 달라졌습니다. 전압에 따른 변화는 약 1만 배입니다.</li>
+<li><a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a>: 맞댄 접합에서 0.9 ± 0.2 µm의 층을 형광으로 보았습니다. 같은 고분자끼리 맞댄 곳에는 없었습니다.</li>
+<li><a href="../papers.html#p-10-1038-s41467-026-79559-6">김형준 2026(Nat. Commun.)</a>: 73 µm의 복합체 막을 끼운 소자가 정류했고, 온도를 올리자 정류비가 30 °C의 9.5에서 55 °C의 16으로 커졌습니다. 다른 복합체(PSS/PDADMA)는 약 3에서 110 °C의 118이 되었습니다.</li>
 </ul>
-<p><strong>왜 온도에 민감한가.</strong> 굳는 온도 바로 위에서는 온도를 조금만 올려도 사슬이 움직일 틈이 빠르게 늘어납니다. 경험식(WLF)으로는 10 °C 높으면 사슬의 시간이 약 700배 짧아집니다 <span class="tag tag-interp">계산</span>. 이온의 시간이 똑같이 짧아진다는 뜻은 아닙니다.</p>
-<p><strong>아직 좁은 것.</strong> 맞댄 계면에서 층을 직접 본 재료는 PEA/PAT 한 쌍입니다. <a href="../papers.html#p-10-1021-acs-nanolett-6c02638">Y. Kim 2026</a>은 임피던스를 맞추는 것만으로는 nm의 고갈층과 µm의 복합체를 구별할 수 없다고 적었습니다.</p>
+<p><strong>왜 온도에 민감한가.</strong> 굳는 온도 바로 위에서는 온도를 조금만 올려도 사슬이 움직일 틈이 빠르게 늘어납니다. 이것을 적은 식이 <strong>WLF 식</strong>입니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[\log_{10}\frac{\tau(T)}{\tau(T_g)}=-\frac{17.4\,(T-T_g)}{51.6+(T-T_g)}\]</span></p>
+</div>
+<p>τ는 사슬 조각 하나가 자리를 바꾸는 데 걸리는 시간, T는 온도, T<sub>g</sub>는 유리 전이 온도입니다. 17.4와 51.6 K는 여러 고분자에 대체로 맞는 경험값입니다.</p>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>빈틈이 적을수록 움직이는 시간이 지수로 길어진다고 둡니다(Doolittle 식).</strong> f<sub>v</sub>는 사슬이 움직일 수 있는 빈틈의 비율, A와 B는 상수입니다. <span class="math display">\[\tau=A\,e^{B/f_v}\]</span></li>
+<li><strong>빈틈은 T<sub>g</sub> 위에서 온도에 비례해 늘어난다고 둡니다.</strong> f<sub>g</sub>는 T<sub>g</sub>에서의 빈틈, α는 늘어나는 정도입니다. <span class="math display">\[f_v=f_g+\alpha(T-T_g)\]</span></li>
+<li><strong>두 식을 합쳐 T<sub>g</sub>에서의 값과 비를 잡습니다.</strong> <span class="math display">\[\ln\frac{\tau(T)}{\tau(T_g)}=\frac{B}{f_g+\alpha(T-T_g)}-\frac{B}{f_g}=-\frac{(B/f_g)(T-T_g)}{f_g/\alpha+(T-T_g)}\]</span></li>
+<li><strong>밑을 10으로 바꿉니다.</strong> B/(2.303 f<sub>g</sub>)가 17.4, f<sub>g</sub>/α가 51.6 K에 해당합니다.</li>
+</ol>
+</div>
+<p>T<sub>g</sub>보다 10 °C 높으면 사슬의 시간이 약 700배, 20 °C 높으면 약 7만 배 짧아집니다 <span class="tag tag-interp">계산</span>. 접합 전위는 온도가 20 °C 올라도 7 %쯤 변할 뿐입니다. 다만 <span class="key">사슬의 시간이지 이온의 시간이 아닙니다.</span> 이온은 사슬보다 덜 느려질 수 있어 이 배수를 이온의 저항에 그대로 옮기면 안 됩니다.</p>
+<p><strong>이온이 얼마나 들어오면 풀리나.</strong> <a href="../papers.html#p-10-1038-s41467-026-79559-6">김형준 2026(Nat. Commun.)</a>은 PEA/PAT 복합체에 [EMIM][TFSI]를 넣으며 T<sub>g</sub>를 쟀고, 아래 직선에 맞췄습니다. C는 넣은 양(mol%), T<sub>g</sub>의 단위는 K입니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[\frac{1000}{T_g}=2.903+0.0256\,C\]</span></p>
+</div>
+<p>C = 0이면 71 °C, 1 mol%면 68 °C, 12.5 mol%면 37 °C입니다 <span class="tag tag-interp">계산</span>. 재료가 바뀌면 두 숫자를 다시 재야 합니다.</p>
+<p><strong>아직 좁은 것.</strong> 맞댄 계면에서 층을 직접 본 재료는 PEA/PAT 한 쌍입니다. 세 편 모두 전극의 몫을 뺀 접합 전위는 보고하지 않았습니다. 온도, 이온성 액체, 정방향 전압은 복합체를 무르게 하지만 접합 전위와 이온의 수도 함께 바꿉니다. <a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a>은 임피던스를 맞추는 것만으로는 nm의 고갈층과 µm의 복합체를 구별할 수 없다고 적었습니다.</p>
 </section>
 <section id="electrode" class="level2">
 <h2 class="anchored" data-anchor-id="electrode">셋째 설명: 전극</h2>
 <p><strong>생각.</strong> 걸어 준 전압은 접합과 전극 앞에 나뉘어 걸립니다. 어디에 걸리는지가 전류의 크기와 방향성을 정합니다.</p>
 <p><strong>근거.</strong></p>
 <ul>
-<li><a href="../papers.html#p-10-1038-ncomms5162">Yamamoto·Doi 2014</a>: 하이드로젤에서 정류를 전압의 나뉨으로 설명한 이론입니다.</li>
-<li><a href="../papers.html#p-10-1021-acsnano-6c06135">Kane 2026</a>: 같은 접합에 인쇄 전극을 붙이자 정류비가 최대 46.5에서 2–3으로 떨어졌습니다. 큰 전극을 채우는 전류가 함께 흐르기 때문입니다.</li>
-<li><a href="../papers.html#p-10-1021-acsnano-5c17160">Oh 2026</a>: 접합 없이 양쪽 전극의 두께만 다르게 해도 정류했고, 정류비는 전압을 훑는 속도에 따라 2.1에서 14.3으로 달라졌습니다.</li>
-<li><a href="../papers.html#p-10-1021-acs-macromol-3c01092">Shin 2023</a>: 전극 앞의 이중층 용량이 전압의 부호에 따라 달랐습니다(3.58과 2.57 µF/cm²).</li>
+<li><a href="../papers.html#p-10-1038-ncomms5162">Yamamoto–Doi 2014</a>: 하이드로젤에서 정류를 전압의 나뉨으로 설명한 이론입니다.</li>
+<li><a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>: 같은 접합에 인쇄 전극을 붙이자 대표 소자의 정류비가 11.0–46.5에서 2.2–2.4로 떨어졌습니다. 큰 전극을 채우는 전류가 함께 흐르기 때문입니다.</li>
+<li><a href="../papers.html#p-10-1021-acsnano-5c17160">Truby 2026(MXene 전극)</a>: 접합 없이 양쪽 전극의 두께만 다르게 해도 정류했고, 정류비는 전압을 훑는 속도에 따라 2.1에서 14.3으로 달라졌습니다.</li>
+<li><a href="../papers.html#p-10-1021-acs-macromol-3c01092">김형준 2023</a>: 전극 앞의 이중층 용량이 전압의 부호에 따라 달랐습니다. 움직이는 이온이 모일 때는 3.58, 사슬에 묶인 이온이 모일 때는 2.57 µF/cm²였습니다.</li>
 </ul>
 <p>★ <strong>교훈.</strong> <span class="key">정류가 보인다고 해서 모두 접합 때문이라고 할 수는 없습니다.</span> 전극을 바꾸는 비교 실험이 필요합니다.</p>
-<p><strong>조심할 것.</strong> 이론은 물이 분해되는 하이드로젤의 정상 상태를 다룹니다. <a href="../papers.html#p-10-1021-acsnano-5c17160">Oh 2026</a>의 전압(±5 V)은 무용매 접합 연구에서 쓰는 범위보다 훨씬 큽니다.</p>
+<p><strong>조심할 것.</strong> 이론은 물이 분해되는 하이드로젤의 정상 상태를 다룹니다. <a href="../papers.html#p-10-1021-acsnano-5c17160">Truby 2026(MXene 전극)</a>의 전압(±5 V)은 무용매 접합 연구에서 쓰는 범위보다 훨씬 큽니다.</p>
 </section>
 <section id="names" class="level2">
 <h2 class="anchored" data-anchor-id="names">같은 IDL, 다른 뜻</h2>
@@ -431,54 +502,67 @@ ul.task-list li input[type="checkbox"] {
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>논문</th>
-<th>부르는 이름</th>
-<th>가리키는 것</th>
+<th>가리키는 층</th>
+<th>무엇이 있나</th>
+<th>보고된 두께</th>
+<th>대표 논문</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="../papers.html#p-10-1126-science-aay8467">H. J. Kim 2020 (Science)</a></td>
-<td>ionic double layer</td>
-<td>움직이는 이온이 줄고 드러난 고정 전하가 마주 보는 층</td>
+<td><strong>고정 전하의 이중층</strong></td>
+<td>짝 잃은 고정 전하와 전위차</td>
+<td>수 nm(계산), 약 50 nm(접착력에서 추정)</td>
+<td><a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>, <a href="../papers.html#p-10-1002-adma-202000600">Hayward 2020(Adv. Mater.)</a></td>
 </tr>
 <tr class="even">
-<td><a href="../papers.html#p-10-1038-s41467-022-34429-9">Jiang 2022</a></td>
-<td>ionic double layer</td>
-<td>고정 전하 없는 두 젤 사이에 움직이는 이온이 <strong>쌓인</strong> 층</td>
+<td><strong>이온이 빠진 넓은 층</strong></td>
+<td>움직이는 이온이 적은 영역</td>
+<td>적힌 값 없음. 비슷한 그림에서 성분이 바뀌는 폭이 약 395 nm <a href="../papers.html#p-10-1021-acsnano-6c07651">Pooi See Lee 2026</a></td>
+<td><a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a></td>
 </tr>
 <tr class="odd">
-<td><a href="../papers.html#p-10-1126-sciadv-aea5656">Y. M. Kim 2025</a></td>
-<td>ion <strong>depletion</strong> layer</td>
-<td>움직이는 이온이 부족한 접합부</td>
+<td><strong>고분자 복합체 층</strong></td>
+<td>반대 전하의 사슬이 짝지은 굳은 층</td>
+<td>0.9 ± 0.2 µm(잰 값)</td>
+<td><a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a>, <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a>(제안, 두께 없음)</td>
 </tr>
 <tr class="even">
-<td><a href="../papers.html#p-10-1038-s41467-024-55030-2">Gao 2025</a></td>
-<td>ionic double layer</td>
-<td>전극과 젤의 경계까지 포함해 쓴다</td>
-</tr>
-<tr class="odd">
-<td><a href="../papers.html#p-10-1021-acsnano-6c07651">Balqis 2026</a></td>
-<td>두 이름을 함께</td>
-<td>고정 전하가 남은 것과 이온이 부족한 것을 같은 영역의 두 설명으로 본다</td>
+<td><strong>이온이 모인 층</strong></td>
+<td>반대 부호의 움직이는 이온</td>
+<td>적힌 값을 찾지 못함</td>
+<td><a href="../papers.html#p-10-1038-s41467-022-34429-9">Pooi See Lee 2022</a>. 고정 전하가 없는 두 젤</td>
 </tr>
 </tbody>
 </table>
 <p>두께도 함께 보면 어느 뜻인지 짐작할 수 있습니다.</p>
 <figure class="rv-fig figure">
 <!-- JX:length -->
-<svg class="rv-svg" viewbox="0 0 720 370" role="img" aria-label="로그 길이 축 위에 고갈층의 폭 0.5–1.1 nm, 접착력에서 구한 50 nm, 성분이 바뀌는 폭 395 nm, 복합체 층 0.9 µm, 농도가 풀리는 거리의 가정 0.3–10 µm, 끼운 복합체 막 73 µm를 나란히 둔 그림."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">“두께”라고 부르는 것들의 길이: 0.5 nm에서 73 µm까지</text><text x="248.0" y="64.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">고갈층의 폭 W</text><text x="248.0" y="81.0" font-size="12.5" fill="#5f6368" text-anchor="end">모형 계산, 0.2–1 V</text><line x1="262.0" y1="67.0" x2="676.0" y2="67.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><rect x="309.9" y="58" width="24.1" height="18" rx="5" fill="#0e8a83"></rect><text x="343.0" y="72.0" font-size="12.5" fill="#1d1d1f" font-weight="700">0.5–1.1 nm</text><text x="248.0" y="106.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">접착력에서 거꾸로 구한 두께</text><text x="248.0" y="123.0" font-size="12.5" fill="#5f6368" text-anchor="end">H. J. Kim 2020</text><line x1="262.0" y1="109.0" x2="676.0" y2="109.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><circle cx="448.2" cy="109.0" r="6" fill="#2b59c3"></circle><text x="463.2" y="114.0" font-size="12.5" fill="#1d1d1f" font-weight="700">약 50 nm</text><text x="248.0" y="148.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">성분이 바뀌는 폭</text><text x="248.0" y="165.0" font-size="12.5" fill="#5f6368" text-anchor="end">Balqis 2026, TOF-SIMS</text><line x1="262.0" y1="151.0" x2="676.0" y2="151.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><circle cx="510.2" cy="151.0" r="6" fill="#2b59c3"></circle><text x="525.2" y="156.0" font-size="12.5" fill="#1d1d1f" font-weight="700">약 395 nm</text><text x="248.0" y="190.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">고분자 복합체 층</text><text x="248.0" y="207.0" font-size="12.5" fill="#5f6368" text-anchor="end">Y. Kim 2026, 형광</text><line x1="262.0" y1="193.0" x2="676.0" y2="193.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><rect x="527.3" y="184" width="13.5" height="18" rx="5" fill="#7a3f97"></rect><text x="549.9" y="198.0" font-size="12.5" fill="#1d1d1f" font-weight="700">0.9 ± 0.2 µm</text><text x="248.0" y="232.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">전압을 끊은 뒤 풀리는 거리 ℓ</text><text x="248.0" y="249.0" font-size="12.5" fill="#5f6368" text-anchor="end">로드맵의 설계 가정</text><line x1="262.0" y1="235.0" x2="676.0" y2="235.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><rect x="501.9" y="226" width="105.1" height="18" rx="5" fill="#fdf3da" stroke="#a86a12" stroke-width="1.6" stroke-dasharray="5 3"></rect><text x="492.9" y="240.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">0.3–10 µm</text><text x="248.0" y="274.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">일부러 끼운 복합체 막</text><text x="248.0" y="291.0" font-size="12.5" fill="#5f6368" text-anchor="end">C. Kim 2026</text><line x1="262.0" y1="277.0" x2="676.0" y2="277.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><circle cx="666.6" cy="277.0" r="6" fill="#7a3f97"></circle><text x="651.6" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">73 µm</text><line x1="262.0" y1="310.0" x2="676.0" y2="310.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="262.0" y1="310.0" x2="262.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="262.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 nm</text><line x1="331.0" y1="310.0" x2="331.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="331.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 nm</text><line x1="400.0" y1="310.0" x2="400.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="400.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 nm</text><line x1="469.0" y1="310.0" x2="469.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="469.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 µm</text><line x1="538.0" y1="310.0" x2="538.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="538.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 µm</text><line x1="607.0" y1="310.0" x2="607.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="607.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 µm</text><line x1="676.0" y1="310.0" x2="676.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="676.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">100 µm</text><text x="228.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="end">로그 눈금: 한 칸 = 10배</text><text x="16.0" y="358.0" font-size="12.5" fill="#5f6368">W: 고정 전하 3 M, 상대유전율 10으로 둔 계산 · 점선: 아직 재지 않은 가정 · 나머지: 논문 보고값</text></svg>
+<svg class="rv-svg" viewbox="0 0 720 370" role="img" aria-label="로그 길이 축 위에 고갈층의 폭 0.8–2.3 nm, 접착력에서 구한 50 nm, 성분이 바뀌는 폭 395 nm, 복합체 층 0.9 µm, 농도가 풀리는 거리의 가정 0.3–10 µm, 끼운 복합체 막 73 µm를 나란히 둔 그림."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">“두께”라고 부르는 것들의 길이: 1 nm에서 73 µm까지</text><text x="248.0" y="64.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">고갈층의 폭 W</text><text x="248.0" y="81.0" font-size="12.5" fill="#5f6368" text-anchor="end">모형 계산, 0.2 V</text><line x1="262.0" y1="67.0" x2="676.0" y2="67.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><rect x="325.8" y="58" width="30.2" height="18" rx="5" fill="#0e8a83"></rect><text x="365.0" y="72.0" font-size="12.5" fill="#1d1d1f" font-weight="700">0.8–2.3 nm</text><text x="248.0" y="106.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">접착력에서 거꾸로 구한 두께</text><text x="248.0" y="123.0" font-size="12.5" fill="#5f6368" text-anchor="end">Hayward 2020(Adv. Mater.)</text><line x1="262.0" y1="109.0" x2="676.0" y2="109.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><circle cx="448.2" cy="109.0" r="6" fill="#2b59c3"></circle><text x="463.2" y="114.0" font-size="12.5" fill="#1d1d1f" font-weight="700">약 50 nm</text><text x="248.0" y="148.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">성분이 바뀌는 폭</text><text x="248.0" y="165.0" font-size="12.5" fill="#5f6368" text-anchor="end">Pooi See Lee 2026, TOF-SIMS</text><line x1="262.0" y1="151.0" x2="676.0" y2="151.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><circle cx="510.2" cy="151.0" r="6" fill="#2b59c3"></circle><text x="525.2" y="156.0" font-size="12.5" fill="#1d1d1f" font-weight="700">약 395 nm</text><text x="248.0" y="190.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">고분자 복합체 층</text><text x="248.0" y="207.0" font-size="12.5" fill="#5f6368" text-anchor="end">김형준 2026(Nano Lett.), 형광</text><line x1="262.0" y1="193.0" x2="676.0" y2="193.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><rect x="527.3" y="184" width="13.5" height="18" rx="5" fill="#7a3f97"></rect><text x="549.9" y="198.0" font-size="12.5" fill="#1d1d1f" font-weight="700">0.9 ± 0.2 µm</text><text x="248.0" y="232.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">전압을 끊은 뒤 풀리는 거리 ℓ</text><text x="248.0" y="249.0" font-size="12.5" fill="#5f6368" text-anchor="end">로드맵의 설계 가정</text><line x1="262.0" y1="235.0" x2="676.0" y2="235.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><rect x="501.9" y="226" width="105.1" height="18" rx="5" fill="#fdf3da" stroke="#a86a12" stroke-width="1.6" stroke-dasharray="5 3"></rect><text x="492.9" y="240.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">0.3–10 µm</text><text x="248.0" y="274.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">일부러 끼운 복합체 막</text><text x="248.0" y="291.0" font-size="12.5" fill="#5f6368" text-anchor="end">김형준 2026(Nat. Commun.)</text><line x1="262.0" y1="277.0" x2="676.0" y2="277.0" stroke="#eceff3" stroke-width="1.2" stroke-linecap="round"></line><circle cx="666.6" cy="277.0" r="6" fill="#7a3f97"></circle><text x="651.6" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="700" text-anchor="end">73 µm</text><line x1="262.0" y1="310.0" x2="676.0" y2="310.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="262.0" y1="310.0" x2="262.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="262.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 nm</text><line x1="331.0" y1="310.0" x2="331.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="331.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 nm</text><line x1="400.0" y1="310.0" x2="400.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="400.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 nm</text><line x1="469.0" y1="310.0" x2="469.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="469.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 µm</text><line x1="538.0" y1="310.0" x2="538.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="538.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 µm</text><line x1="607.0" y1="310.0" x2="607.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="607.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 µm</text><line x1="676.0" y1="310.0" x2="676.0" y2="315.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="676.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="middle">100 µm</text><text x="228.0" y="331.0" font-size="12.5" fill="#5f6368" text-anchor="end">로그 눈금: 한 칸 = 10배</text><text x="16.0" y="358.0" font-size="12.5" fill="#5f6368">W: 고정 전하 3 M(전부)–0.35 M(풀려난 것만)을 넣은 계산 · 점선: 재지 않은 가정 · 나머지: 논문 보고값</text></svg>
 <!-- /JX:length -->
 <figcaption><b>그림 2. 두께라고 부르는 것들.</b> 가로축은 로그 눈금이라 한 칸이 10배다. 재는 법이 다르므로 어느 하나가 맞고 나머지가 틀렸다는 뜻이 아니다.</figcaption>
 </figure>
 <p><span class="key">이 길이들은 같은 것을 다르게 잰 값이 아닐 수 있습니다.</span></p>
 <ul>
-<li><strong>약 50 nm</strong>는 떼는 힘을 축전기 식에 맞춰 거꾸로 구한 값입니다.</li>
-<li><strong>약 395 nm</strong>는 성분이 바뀌는 폭입니다. 실리콘 위에 만든 얇은 막에서 쟀고, 저자들은 IDL의 폭을 정확히 정할 수 없었다고 적었습니다.</li>
+<li><strong>0.8–2.3 nm</strong>는 <a href="../junctions/basics.html#width">접합의 기초</a>에서 유도한 식의 값입니다. 고정 전하를 전부 셀지, 짝이온이 풀려난 것만 셀지에 따라 달라집니다.</li>
+<li><strong>약 50 nm</strong>는 떼는 힘을 축전기 식에 맞추고, 임피던스로 잰 용량(약 1 µF/cm²)을 함께 써서 짐작한 값입니다.</li>
+<li><strong>약 395 nm</strong>는 성분이 바뀌는 폭입니다. 소자가 아니라 스핀 코팅한 얇은 막에서 쟀고, 저자들은 IDL의 폭을 정확히 정할 수 없었다고 적었습니다.</li>
 <li><strong>0.9 µm</strong>는 형광 이온이 들어가지 못한 폭입니다.</li>
 <li><strong>0.3–10 µm</strong>는 <a href="../roadmap.html#rm-lengths">연구 로드맵</a>에서 응답 시간을 설계하려고 놓은 가정입니다. 전압을 끊은 뒤 농도 차이가 풀리는 거리이고, 아직 재지 않았습니다.</li>
 </ul>
-<p>용량으로도 두께를 짐작합니다. 축전기의 용량은 면적당 ε/d입니다. 상대유전율을 10으로 두면 0.7 µF/cm²는 약 13 nm에 해당합니다 <span class="tag tag-interp">계산</span>. 보고된 용량과 보고된 두께가 서로 맞지 않는다는 것도 같은 이름으로 다른 층을 재고 있을 가능성을 보여 줍니다 <span class="tag tag-interp">해석</span>.</p>
+<p><strong>용량으로도 두께를 짐작합니다.</strong> 마주 본 두 전하 층의 간격을 d라 하면 넓이당 용량은 다음과 같습니다.</p>
+<div class="jx-eq">
+<p><span class="math display">\[\frac CA=\frac{\varepsilon_r\varepsilon_0}{d}\]</span></p>
+</div>
+<div class="jx-derive">
+<p><strong>유도</strong></p>
+<ol type="1">
+<li><strong>넓이당 전하 σ가 만드는 전기장과, 두께 d를 지나는 전압을 씁니다.</strong> <span class="math display">\[E=\frac{\sigma}{\varepsilon_r\varepsilon_0},\qquad V=Ed=\frac{\sigma d}{\varepsilon_r\varepsilon_0}\]</span></li>
+<li><strong>용량은 전하를 전압으로 나눈 값입니다.</strong> σ가 지워지고 간격만 남습니다. <span class="math display">\[\frac CA=\frac\sigma V=\frac{\varepsilon_r\varepsilon_0}{d}\]</span></li>
+</ol>
+</div>
+<p>AT의 측정값 ε<sub>r</sub> ≈ 26(<a href="../papers.html#p-10-1038-s41563-026-02604-8">이태우·선정윤 2026</a>)을 넣으면 0.7 µF/cm²는 약 33 nm입니다. 거꾸로 395 nm는 0.058, 0.9 µm는 0.026 µF/cm²에 해당합니다 <span class="tag tag-interp">계산</span>. <span class="key">보고된 용량과 보고된 두께가 서로 맞지 않습니다.</span> 같은 이름으로 다른 층을 재고 있을 가능성을 보여 줍니다 <span class="tag tag-interp">해석</span>.</p>
+<p><a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a>은 이 불일치에 한 가지 답을 내놓았습니다. 용량을 정하는 것은 0.9 µm 복합체의 두께가 아니라 <strong>복합체 양쪽 경계의 얇은 이중층</strong>이라는 것입니다. 복합체만 따로 만들어 두께를 48에서 484 µm로 바꿔도 용량이 2–3 µF/cm²로 거의 같았습니다 <span class="tag tag-fact">논문</span>.</p>
 </section>
 <section id="conflict" class="level2">
 <h2 class="anchored" data-anchor-id="conflict">서로 어긋나는 보고</h2>
@@ -496,44 +580,50 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>온도를 올리면</td>
-<td>정류비 증가: <a href="../papers.html#p-10-1038-s41467-026-79559-6">C. Kim 2026</a>(T<sub>g</sub> 근처까지), <a href="../papers.html#p-10-1021-acsnano-5c13433">Yeonji Kim 2025</a></td>
-<td>역방향의 막힘이 약해짐: <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">O. A. Lee 2025</a></td>
+<td>정류비 증가: <a href="../papers.html#p-10-1038-s41467-026-79559-6">김형준 2026(Nat. Commun.)</a>(T<sub>g</sub> 근처까지), <a href="../papers.html#p-10-1021-acsnano-5c13433">박철민 2025</a>, <a href="../papers.html#p-10-1021-acsnano-6c07651">Pooi See Lee 2026</a></td>
+<td>역방향의 막힘이 약해짐: <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a></td>
 <td>막 속과 계면 가운데 어느 쪽이 더 빨라지느냐의 차이</td>
 </tr>
 <tr class="even">
 <td>사슬을 부드럽게 하면</td>
-<td>정류비 증가: <a href="../papers.html#p-10-1126-sciadv-aea5656">Y. M. Kim 2025</a>(두 층의 전도도를 맞춘 경우)</td>
-<td>막힘이 약해짐: <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">O. A. Lee 2025</a></td>
+<td>정류비 증가: <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a>(두 층의 전도도를 맞춘 경우)</td>
+<td>막힘이 약해짐: <a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a></td>
 <td>앞은 막 속의 이동, 뒤는 계면의 사슬 운동을 본다</td>
 </tr>
 <tr class="odd">
 <td>전극의 용량을 키우면</td>
-<td>정류비 증가: <a href="../papers.html#p-10-1126-science-aay8467">H. J. Kim 2020 (Science)</a>(50 → 550), <a href="../papers.html#p-10-1038-s41467-026-79559-6">C. Kim 2026</a></td>
-<td>정류비 감소: <a href="../papers.html#p-10-1021-acsnano-6c06135">Kane 2026</a>(2–3)</td>
+<td>정류비 증가: <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>(50 → 550), <a href="../papers.html#p-10-1038-s41467-026-79559-6">김형준 2026(Nat. Commun.)</a></td>
+<td>정류비 감소: <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>(인쇄 전극, 2.2–2.4)</td>
 <td>전하의 비와 전류의 비, 잰 시간이 다르다</td>
 </tr>
 <tr class="even">
 <td>누르면</td>
-<td>접합 전위가 커진다: <a href="../papers.html#p-10-1002-adma-202103056">Y. Zhang 2021</a>, <a href="../papers.html#p-10-1002-adma-202500949">Lin 2025</a>(둘 다 계산)</td>
-<td>작아진다: <a href="../papers.html#p-10-1002-adfm-202407639">Hongkun Wang 2024</a></td>
+<td>접합 전위가 커진다: <a href="../papers.html#p-10-1002-adma-202103056">Qing Wang 2021</a>, <a href="../papers.html#p-10-1002-adma-202500949">Chang 2025</a>(둘 다 계산)</td>
+<td>작아진다: <a href="../papers.html#p-10-1002-adfm-202407639">Sui 2024</a></td>
 <td>젤의 탄성, 물의 이동, 전극 접촉이 섞인다</td>
 </tr>
 <tr class="odd">
 <td>늘이면</td>
-<td>정류비가 거의 일정: <a href="../papers.html#p-10-1063-5-0104765">S. W. Lee 2022</a>(500 %까지)</td>
-<td>약 두 배: <a href="../papers.html#p-10-1002-adfm-202503859">Wu 2025</a>(100 %). 사라짐: <a href="../papers.html#p-10-1002-adfm-201806909">H.-R. Lee 2019</a>(4배)</td>
+<td>정류비가 거의 일정: <a href="../papers.html#p-10-1063-5-0104765">박철민 2022</a>(500 %까지)</td>
+<td>약 두 배: <a href="../papers.html#p-10-1002-adfm-202503859">Xinyu Liu 2025</a>(100 %). 점점 줄다가 약 4배에서 사라짐: <a href="../papers.html#p-10-1002-adfm-201806909">선정윤 2019(Adv. Funct. Mater.)</a>(하이드로젤)</td>
 <td>재료, 층이 얇아지는 정도, 전극이 다르다</td>
 </tr>
 <tr class="even">
 <td>접합의 용량을 재면</td>
 <td>0.7–2.1 µF/cm²: 임피던스로 잰 여러 논문</td>
-<td>12 µF/cm²: <a href="../papers.html#p-10-1021-acsami-3c03392">Thomas 2023</a>(접착력). 19–58 µF/cm²: <a href="../papers.html#p-10-1126-sciadv-aea5656">Y. M. Kim 2025</a>(압력에 따라)</td>
+<td>12 µF/cm²: <a href="../papers.html#p-10-1021-acsami-3c03392">Crosby 2023</a>(접착력). 19–58 µF/cm²: <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a>(압력에 따라)</td>
 <td>회로 모형, 전압, 실제로 닿은 넓이가 다르다</td>
 </tr>
 <tr class="odd">
+<td>남은 단량체를 줄이면</td>
+<td>누설이 줄 것이라 기대: <a href="../papers.html#p-10-1002-adma-202000600">Hayward 2020(Adv. Mater.)</a></td>
+<td>정류가 나아지지 않음: <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a></td>
+<td>맞대기 전에 씻은 것과 굳힌 소자를 짧게 씻은 것의 차이일 수 있다</td>
+</tr>
+<tr class="even">
 <td>전류를 나르는 것</td>
-<td>전극 반응: <a href="../papers.html#p-10-1038-ncomms5162">Yamamoto·Doi 2014</a>, <a href="../papers.html#p-10-1063-5-0040838">Nyamayaro 2021</a></td>
-<td>쌓이는 전류: <a href="../papers.html#p-10-1126-science-aay8467">H. J. Kim 2020 (Science)</a></td>
+<td>전극 반응: <a href="../papers.html#p-10-1038-ncomms5162">Yamamoto–Doi 2014</a>, <a href="../papers.html#p-10-1063-5-0040838">Hatzikiriakos 2021</a></td>
+<td>쌓이는 전류: <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a></td>
 <td>물이 있는지와 전압의 범위</td>
 </tr>
 </tbody>
@@ -554,37 +644,49 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="../papers.html#p-10-1126-science-aay8467">H. J. Kim 2020 (Science)</a></td>
-<td>50</td>
+<td><a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a></td>
+<td>약 50 (다공성 탄소 전극 550)</td>
 <td>전하</td>
 <td>±0.35 V, 다 채워질 때까지</td>
 </tr>
 <tr class="even">
-<td><a href="../papers.html#p-10-1063-5-0104765">S. W. Lee 2022</a></td>
+<td><a href="../papers.html#p-10-1063-5-0104765">박철민 2022</a></td>
 <td>약 22</td>
 <td>전하</td>
 <td>±0.4 V, 액체금속 전극</td>
 </tr>
 <tr class="odd">
-<td><a href="../papers.html#p-10-1126-sciadv-aea5656">Y. M. Kim 2025</a></td>
+<td><a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a></td>
 <td>23.5 ± 2.2</td>
 <td>전류</td>
 <td>1.5 V, I–V 곡선</td>
 </tr>
 <tr class="even">
-<td><a href="../papers.html#p-10-1002-adfm-202503859">Wu 2025</a></td>
+<td><a href="../papers.html#p-10-1002-adfm-202503859">Xinyu Liu 2025</a></td>
 <td>46</td>
 <td>전류</td>
 <td>±0.3 V, 50초 뒤의 값</td>
 </tr>
 <tr class="odd">
-<td><a href="../papers.html#p-10-1021-acsnano-6c06135">Kane 2026</a></td>
-<td>최대 46.5</td>
+<td><a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a></td>
+<td>대표 소자 11.0–46.5 (인쇄 전극 2.2–2.4)</td>
 <td>전류</td>
 <td>I–V 최댓값, 속도에 따라 변함</td>
 </tr>
 <tr class="even">
-<td><a href="../papers.html#p-10-1038-s41467-022-34429-9">Jiang 2022</a></td>
+<td><a href="../papers.html#p-10-1038-s41467-023-37884-0">Gang Wang 2023</a></td>
+<td>약 30</td>
+<td>전류</td>
+<td>±3 V, 1 mV/s로 아주 천천히</td>
+</tr>
+<tr class="odd">
+<td><a href="../papers.html#p-10-1021-acsnano-5c17160">Truby 2026(MXene 전극)</a></td>
+<td>2.1–14.3</td>
+<td>전류</td>
+<td>훑는 속도에 따라. 접합이 없는 소자</td>
+</tr>
+<tr class="even">
+<td><a href="../papers.html#p-10-1038-s41467-022-34429-9">Pooi See Lee 2022</a></td>
 <td>23.1 / 6.7</td>
 <td>전류</td>
 <td>같은 소자. ±1 V 계단 / ±2 V 훑기</td>
