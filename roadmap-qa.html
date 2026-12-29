@@ -492,7 +492,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="q4" class="qa-card">
 <p><span class="qa-num">Q4</span> <strong>왜 τ를 굳이 소재로 조절해야 하나</strong></p>
 <div class="qa-ctx">
-<p><strong>그때 로드맵</strong> "이 응답이 사라지는 시간(τ, 타우)과 모양을 두께·고정전하·가소제 같은 <strong>소재 변수로 정할 수 있다면</strong>, 과제에 맞는 소자를 설계할 수 있습니다."</p>
+<p><strong>그때 로드맵</strong> "이 응답이 사라지는 시간(τ, 타우)과 모양을 두께·fixed charge·plasticizer 같은 <strong>소재 변수로 정할 수 있다면</strong>, 과제에 맞는 소자를 설계할 수 있습니다."</p>
 </div>
 <div class="qa-q">
 <p><strong>빨간 펜</strong> 연구의 필요성이 잘 안 나타남. 왜 τ를 조절하는 것이 필요하고 중요한가에 대한 설명이 없다시피 해. 추가해.</p>
@@ -503,7 +503,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>과제마다 간격이 다릅니다.</strong> 손목 동작은 0.3–2.5초, 박동은 0.6–1.2초입니다. 지금까지는 소재를 먼저 만들고 그 τ에 맞는 과제를 골랐습니다.</li>
 <li><strong>τ가 다른 소자를 여러 개 쓰려면</strong> τ를 원하는 값에 놓는 규칙이 필요합니다(<a href="#q5">Q5</a>).</li>
 </ol>
-<p><strong>조건.</strong> 좋은 τ는 과제만이 아니라 잡음과 읽는 조건에도 달려 있습니다. 너무 많이 샌 값은 잡음에 묻히기 때문입니다. 그리고 "τ를 맞춰야 한다"는 것과 "τ를 소재로 맞춰야 한다"는 것은 다른 주장입니다. 저항·커패시터나 디지털 계수로도 τ는 바꿀 수 있습니다. 소재로 정하는 것이 나은지는 크기·안정성·범위의 비교로 판단합니다(<a href="#q7">Q7</a>).</p>
+<p><strong>조건.</strong> 좋은 τ는 과제만이 아니라 잡음과 읽는 조건에도 달려 있습니다. 너무 많이 샌 값은 잡음에 묻히기 때문입니다. 그리고 "τ를 맞춰야 한다"는 것과 "τ를 소재로 맞춰야 한다"는 것은 다른 주장입니다. 저항·capacitor나 디지털 계수로도 τ는 바꿀 수 있습니다. 소재로 정하는 것이 나은지는 크기·안정성·범위의 비교로 판단합니다(<a href="#q7">Q7</a>).</p>
 <details class="qa-more">
 <summary>
 로드맵에서 바뀐 곳
@@ -601,7 +601,7 @@ ul.task-list li input[type="checkbox"] {
 <td>아래 조건 참고</td>
 </tr>
 <tr class="odd">
-<td>화학(두께·고정전하·가소제)으로 τ를 ms–분까지</td>
+<td>화학(두께·fixed charge·plasticizer)으로 τ를 ms–분까지</td>
 <td>RC 후보</td>
 <td>이 연구의 질문 2 <span class="tag tag-hypo">가설</span></td>
 </tr>
@@ -612,7 +612,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p><strong>조건.</strong> 앞 판의 "τ = 1초를 만들려면 칩 밖의 큰 부품이 필요하다"는 <strong>저항·커패시터 부품만 쓸 때</strong>의 이야기입니다(예: 1 MΩ × 1 µF). 칩 안에서도 아주 작은 전류(pA–nA)나 의사 저항으로 초 단위 τ를 만드는 회로가 있고, 디지털은 계수 하나로 τ를 바꿉니다. 이온 소자가 이 방법들보다 작거나 안정하거나 τ를 넓게 바꿀 수 있는지는 비교해 봐야 합니다.</p>
+<p><strong>조건.</strong> 앞 판의 "τ = 1초를 만들려면 칩 밖의 큰 부품이 필요하다"는 <strong>저항·capacitor 부품만 쓸 때</strong>의 이야기입니다(예: 1 MΩ × 1 µF). 칩 안에서도 아주 작은 전류(pA–nA)나 의사 저항으로 초 단위 τ를 만드는 회로가 있고, 디지털은 계수 하나로 τ를 바꿉니다. 이온 소자가 이 방법들보다 작거나 안정하거나 τ를 넓게 바꿀 수 있는지는 비교해 봐야 합니다.</p>
 <details class="qa-more">
 <summary>
 로드맵에서 바뀐 곳
@@ -1410,7 +1410,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>빨간 펜</strong> (하이라이트 처리) 그다음 단계는 어떻게 돼? 가중합(가중치를 input에 곱해서 합한 값 맞지?)을 가지고 MCU가 분류를 하나? 그건 이미 정해진 기준을 MCU에 넣어 놔야 하겠지? / 이게 무슨 말이지? 구체적으로 어떻게 하지? / 동작이 끝났다는 것을 알려면 계속 읽어야 하나?</p>
 </div>
 <p><strong>결론.</strong> 가중합(입력에 가중치를 곱해 더한 값)이 맞고, <strong>그 부호로 MCU가 명령 A/B를 정합니다.</strong> 가중치는 미리 Flash에 넣어 둔 것을 씁니다(<a href="#q17">Q17</a>).</p>
-<p><strong>윤곽으로 다듬기</strong>는 세 단계이고, 모두 아날로그 회로(다이오드·저항·커패시터·증폭기)로 합니다.</p>
+<p><strong>윤곽으로 다듬기</strong>는 세 단계이고, 모두 아날로그 회로(다이오드·저항·capacitor·증폭기)로 합니다.</p>
 <ol type="1">
 <li><strong>정류</strong>: 위아래로 떠는 신호의 음수 쪽을 뒤집어 모두 양수로.</li>
 <li><strong>평활</strong>: 빠른 떨림을 걸러 세기의 윤곽(envelope)만 남김.</li>
@@ -1499,7 +1499,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><strong>결론.</strong> 있습니다. 방향과 크기는 소재와 환경에 따라 다릅니다.</p>
 <ul>
-<li><strong>물이 빠지거나 들어옴:</strong> 하이드로겔이 마르면 전류가 줄 수 있고, 이온겔이 습기를 먹으면 커질 수 있습니다.</li>
+<li><strong>물이 빠지거나 들어옴:</strong> 하이드로젤이 마르면 전류가 줄 수 있고, ionogel이 습기를 먹으면 커질 수 있습니다.</li>
 <li><strong>온도:</strong> 이온의 움직임은 온도에 민감해, 피부 온도가 몇 °C만 바뀌어도 읽은 값이 달라질 수 있습니다.</li>
 <li><strong>오래 걸린 전압:</strong> 같은 방향의 전압이 오래 걸리면 이온이 한쪽에 쌓이거나 전극 반응이 조금씩 일어나 기준값이 옮겨 갑니다.</li>
 </ul>
@@ -1558,7 +1558,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="q36" class="qa-card">
 <p><span class="qa-num">Q36</span> <strong>문헌값을 확실히 조사 (D는 확정값이 아니라 설계 가정)</strong></p>
 <div class="qa-ctx">
-<p><strong>그때 로드맵</strong> "결핍층(지금 이름은 고갈층) 확산: τ ≈ ℓ²/D로 어림. D ≈ 10<sup>−10</sup> m²/s, ℓ = 1–30 µm로 잡으면 10 ms–10 s." / 그림: 청록 띠가 사슬 재배열까지 내려오지 않음.</p>
+<p><strong>그때 로드맵</strong> "결핍층(지금 이름은 depletion layer) 확산: τ ≈ ℓ²/D로 어림. D ≈ 10<sup>−10</sup> m²/s, ℓ = 1–30 µm로 잡으면 10 ms–10 s." / 그림: 청록 띠가 사슬 재배열까지 내려오지 않음.</p>
 </div>
 <div class="qa-q">
 <p><strong>빨간 펜</strong> 문헌값 확실히 조사해 줘. / 사슬·이온쌍 재배열까지 옅은 청록 띠가 내려오도록 해.</p>
@@ -1568,9 +1568,9 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>작은 예.</strong> D = 10<sup>−11</sup> m²/s, ℓ = 3 µm이면 τ ≈ (3 × 10<sup>−6</sup>)² ÷ 10<sup>−11</sup> ≈ 0.9초 <span class="tag tag-calc">계산</span>. 0.3–2.5초에 해당하는 ℓ은 D 가정에 따라 약 0.5–16 µm로 넓게 퍼집니다.</p>
 <figure class="rv-fig figure">
 <!-- QA:timescales -->
-<svg class="rv-svg" viewbox="0 0 720 574" role="img" aria-label="로그 시간축 위에 주파수 성분의 주기, 윤곽과 사건의 시간, 과제가 기억해야 할 과거, 소자 안 과정의 시간 범위를 네 묶음으로 나란히 둔 그림. 고갈층 확산 막대는 설계 가정이라 점선이다. 아래에 장치가 지킬 판정 지연을 따로 적었다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">시간의 지도: 소자가 맞출 것은 신호의 주파수가 아니라 과제의 기억 길이</text><rect x="473.5" y="252" width="59.2" height="182" rx="6" fill="#e6f4f2" opacity="0.7"></rect><text x="16.0" y="60.0" font-size="12.5" fill="#5f6368" font-weight="800">① 주파수 성분의 주기 (소자가 따라갈 필요 없음)</text><text x="240.0" y="87.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">EMG 성분 (20–450 Hz)</text><rect x="336.3" y="74" width="87.2" height="18" rx="5" fill="#9aa1ad" opacity="0.9"></rect><text x="433.5" y="87.5" font-size="12.5" fill="#5f6368">2–50 ms</text><text x="240.0" y="113.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">ECG 성분 (3–40 Hz)</text><rect x="404.2" y="100" width="72.0" height="18" rx="5" fill="#9aa1ad" opacity="0.9"></rect><text x="486.2" y="113.5" font-size="12.5" fill="#5f6368">25–330 ms</text><text x="16.0" y="138.0" font-size="12.5" fill="#5f6368" font-weight="800">② 윤곽과 사건 (설명용 가정)</text><text x="240.0" y="165.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">EMG 동작 하나의 윤곽</text><rect x="462.2" y="152" width="44.9" height="18" rx="5" fill="#7d8796" opacity="0.9"></rect><text x="517.1" y="165.5" font-size="12.5" fill="#5f6368">0.2–1 s</text><text x="240.0" y="191.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">두 동작 사이 간격</text><rect x="473.5" y="178" width="59.2" height="18" rx="5" fill="#7d8796" opacity="0.9"></rect><text x="542.7" y="191.5" font-size="12.5" fill="#5f6368">0.3–2.5 s</text><text x="240.0" y="217.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">ECG 박동 간격</text><rect x="492.9" y="204" width="14.3" height="18" rx="5" fill="#7d8796" opacity="0.9"></rect><text x="517.1" y="217.5" font-size="12.5" fill="#5f6368">0.6–1 s</text><text x="16.0" y="242.0" font-size="12.5" fill="#1d1d1f" font-weight="800">③ 과제가 기억해야 할 과거</text><text x="240.0" y="269.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">EMG 동작 순서</text><rect x="473.5" y="256" width="59.2" height="18" rx="5" fill="#1d1d1f" opacity="0.9"></rect><text x="542.7" y="269.5" font-size="12.5" fill="#5f6368">0.3–2.5 s</text><text x="240.0" y="295.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">ECG 박동 2–5개</text><rect x="507.1" y="282" width="44.9" height="18" rx="5" fill="#1d1d1f" opacity="0.9"></rect><text x="562.1" y="295.5" font-size="12.5" fill="#5f6368">1–5 s</text><text x="240.0" y="321.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">땀 lactate 추세</text><rect x="666.4" y="308" width="33.6" height="18" rx="5" fill="#1d1d1f" opacity="0.9"></rect><path d="M698.0,308 l10,9 l-10,9 Z" fill="#1d1d1f" opacity="0.9"></path><text x="658.4" y="321.5" font-size="12.5" fill="#5f6368" text-anchor="end">5–20분</text><text x="16.0" y="346.0" font-size="12.5" fill="#0e8a83" font-weight="800">④ 소자 안 과정 (어림·설계 가정, 내 소자에서 잰 값 아님)</text><text x="240.0" y="373.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">전극 표면 충전 (EDL)</text><rect x="250.0" y="360" width="128.6" height="18" rx="5" fill="#0e8a83" opacity="0.9"></rect><path d="M252.0,360 l-10,9 l10,9 Z" fill="#0e8a83" opacity="0.9"></path><text x="388.6" y="373.5" font-size="12.5" fill="#5f6368">&lt; 10 ms</text><text x="240.0" y="399.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">고갈층 확산 τ ≈ ℓ²/D (가정)</text><rect x="314.3" y="386" width="321.4" height="18" rx="5" fill="#e6f4f2" stroke="#0e8a83" stroke-width="1.6" stroke-dasharray="5 3"></rect><text x="645.7" y="399.5" font-size="12.5" fill="#5f6368">1 ms–100 s</text><text x="240.0" y="425.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">사슬·이온쌍 재배열</text><rect x="507.1" y="412" width="192.9" height="18" rx="5" fill="#0e8a83" opacity="0.9"></rect><path d="M698.0,412 l10,9 l-10,9 Z" fill="#0e8a83" opacity="0.9"></path><text x="499.1" y="425.5" font-size="12.5" fill="#5f6368" text-anchor="end">초–분</text><line x1="250.0" y1="446.0" x2="700.0" y2="446.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="250.0" y1="446.0" x2="250.0" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="250.0" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 ms</text><line x1="314.3" y1="446.0" x2="314.3" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="314.3" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 ms</text><line x1="378.6" y1="446.0" x2="378.6" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="378.6" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 ms</text><line x1="442.9" y1="446.0" x2="442.9" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="442.9" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 s</text><line x1="507.1" y1="446.0" x2="507.1" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="507.1" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 s</text><line x1="571.4" y1="446.0" x2="571.4" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="571.4" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 s</text><line x1="635.7" y1="446.0" x2="635.7" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="635.7" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">100 s</text><line x1="700.0" y1="446.0" x2="700.0" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="700.0" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1000 s</text><text x="228.0" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="end">로그 눈금: 한 칸 = 10배</text><text x="16.0" y="496.0" font-size="12.5" fill="#0e8a83" font-weight="700">옅은 청록 띠: 과제의 기억 길이(0.3–2.5 s)와 소자 과정의 후보 범위가 겹치는 곳. 후보를 고르는 조건일 뿐 성능의 증거는 아니다.</text><text x="16.0" y="520.0" font-size="12.5" fill="#2b2f36">⑤ 장치가 지킬 판정 지연(별도 조건): 실시간 의수 제어 약 0.1–0.13 s · 순서 명령은 '끝 확인 0.3 s + 계산' · 알림은 초 단위</text><text x="16.0" y="544.0" font-size="12.5" fill="#5f6368">①③: 문헌 범위 · ②: 설명용 가정 · EDL: 이온겔 박막 보고값 수 µs–약 1 ms · 고갈층: D를 10⁻¹²–10⁻¹⁰ m²/s로 둔 설계 가정, ℓ 0.3–10 µm</text><text x="16.0" y="564.0" font-size="12.5" fill="#5f6368">사슬·이온쌍 재배열: 이온겔 소자의 기억 시간 19–259 s 보고(Zhou 2025)를 근거로 그림</text></svg>
+<svg class="rv-svg" viewbox="0 0 720 594" role="img" aria-label="로그 시간축 위에 주파수 성분의 주기, 윤곽과 사건의 시간, 과제가 기억해야 할 과거, 소자 안 과정의 시간 범위를 네 묶음으로 나란히 둔 그림. depletion layer 확산 막대는 설계 가정이라 점선이다. 아래에 장치가 지킬 판정 지연을 따로 적었다."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">시간의 지도: 소자가 맞출 것은 신호의 주파수가 아니라 과제의 기억 길이</text><rect x="473.5" y="252" width="59.2" height="182" rx="6" fill="#e6f4f2" opacity="0.7"></rect><text x="16.0" y="60.0" font-size="12.5" fill="#5f6368" font-weight="800">① 주파수 성분의 주기 (소자가 따라갈 필요 없음)</text><text x="240.0" y="87.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">EMG 성분 (20–450 Hz)</text><rect x="336.3" y="74" width="87.2" height="18" rx="5" fill="#9aa1ad" opacity="0.9"></rect><text x="433.5" y="87.5" font-size="12.5" fill="#5f6368">2–50 ms</text><text x="240.0" y="113.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">ECG 성분 (3–40 Hz)</text><rect x="404.2" y="100" width="72.0" height="18" rx="5" fill="#9aa1ad" opacity="0.9"></rect><text x="486.2" y="113.5" font-size="12.5" fill="#5f6368">25–330 ms</text><text x="16.0" y="138.0" font-size="12.5" fill="#5f6368" font-weight="800">② 윤곽과 사건 (설명용 가정)</text><text x="240.0" y="165.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">EMG 동작 하나의 윤곽</text><rect x="462.2" y="152" width="44.9" height="18" rx="5" fill="#7d8796" opacity="0.9"></rect><text x="517.1" y="165.5" font-size="12.5" fill="#5f6368">0.2–1 s</text><text x="240.0" y="191.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">두 동작 사이 간격</text><rect x="473.5" y="178" width="59.2" height="18" rx="5" fill="#7d8796" opacity="0.9"></rect><text x="542.7" y="191.5" font-size="12.5" fill="#5f6368">0.3–2.5 s</text><text x="240.0" y="217.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">ECG 박동 간격</text><rect x="492.9" y="204" width="14.3" height="18" rx="5" fill="#7d8796" opacity="0.9"></rect><text x="517.1" y="217.5" font-size="12.5" fill="#5f6368">0.6–1 s</text><text x="16.0" y="242.0" font-size="12.5" fill="#1d1d1f" font-weight="800">③ 과제가 기억해야 할 과거</text><text x="240.0" y="269.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">EMG 동작 순서</text><rect x="473.5" y="256" width="59.2" height="18" rx="5" fill="#1d1d1f" opacity="0.9"></rect><text x="542.7" y="269.5" font-size="12.5" fill="#5f6368">0.3–2.5 s</text><text x="240.0" y="295.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">ECG 박동 2–5개</text><rect x="507.1" y="282" width="44.9" height="18" rx="5" fill="#1d1d1f" opacity="0.9"></rect><text x="562.1" y="295.5" font-size="12.5" fill="#5f6368">1–5 s</text><text x="240.0" y="321.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">땀 lactate 추세</text><rect x="666.4" y="308" width="33.6" height="18" rx="5" fill="#1d1d1f" opacity="0.9"></rect><path d="M698.0,308 l10,9 l-10,9 Z" fill="#1d1d1f" opacity="0.9"></path><text x="658.4" y="321.5" font-size="12.5" fill="#5f6368" text-anchor="end">5–20분</text><text x="16.0" y="346.0" font-size="12.5" fill="#0e8a83" font-weight="800">④ 소자 안 과정 (어림·설계 가정, 내 소자에서 잰 값 아님)</text><text x="240.0" y="373.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">전극 표면 충전 (EDL)</text><rect x="250.0" y="360" width="128.6" height="18" rx="5" fill="#0e8a83" opacity="0.9"></rect><path d="M252.0,360 l-10,9 l10,9 Z" fill="#0e8a83" opacity="0.9"></path><text x="388.6" y="373.5" font-size="12.5" fill="#5f6368">&lt; 10 ms</text><text x="240.0" y="399.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">depletion layer 확산 τ ≈ ℓ²/D (가정)</text><rect x="314.3" y="386" width="321.4" height="18" rx="5" fill="#e6f4f2" stroke="#0e8a83" stroke-width="1.6" stroke-dasharray="5 3"></rect><text x="645.7" y="399.5" font-size="12.5" fill="#5f6368">1 ms–100 s</text><text x="240.0" y="425.0" font-size="12.5" fill="#1d1d1f" text-anchor="end">사슬·ion pair 재배열</text><rect x="507.1" y="412" width="192.9" height="18" rx="5" fill="#0e8a83" opacity="0.9"></rect><path d="M698.0,412 l10,9 l-10,9 Z" fill="#0e8a83" opacity="0.9"></path><text x="499.1" y="425.5" font-size="12.5" fill="#5f6368" text-anchor="end">초–분</text><line x1="250.0" y1="446.0" x2="700.0" y2="446.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="250.0" y1="446.0" x2="250.0" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="250.0" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 ms</text><line x1="314.3" y1="446.0" x2="314.3" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="314.3" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 ms</text><line x1="378.6" y1="446.0" x2="378.6" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="378.6" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 ms</text><line x1="442.9" y1="446.0" x2="442.9" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="442.9" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">0.1 s</text><line x1="507.1" y1="446.0" x2="507.1" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="507.1" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1 s</text><line x1="571.4" y1="446.0" x2="571.4" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="571.4" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">10 s</text><line x1="635.7" y1="446.0" x2="635.7" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="635.7" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">100 s</text><line x1="700.0" y1="446.0" x2="700.0" y2="451.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><text x="700.0" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="middle">1000 s</text><text x="228.0" y="467.0" font-size="12.5" fill="#5f6368" text-anchor="end">로그 눈금: 한 칸 = 10배</text><text x="16.0" y="496.0" font-size="12.5" fill="#0e8a83" font-weight="700">옅은 청록 띠: 과제의 기억 길이(0.3–2.5 s)와 소자 과정의 후보 범위가 겹치는 곳. 후보를 고르는 조건일 뿐 성능의 증거는 아니다.</text><text x="16.0" y="520.0" font-size="12.5" fill="#2b2f36">⑤ 장치가 지킬 판정 지연(별도 조건): 실시간 의수 제어 약 0.1–0.13 s · 순서 명령은 '끝 확인 0.3 s + 계산' · 알림은 초 단위</text><text x="16.0" y="544.0" font-size="12.5" fill="#5f6368">①③: 문헌 범위 · ②: 설명용 가정 · EDL: ionogel 박막 보고값 수 µs–약 1 ms</text><text x="16.0" y="564.0" font-size="12.5" fill="#5f6368">depletion layer: D를 10⁻¹²–10⁻¹⁰ m²/s로 둔 설계 가정, ℓ 0.3–10 µm</text><text x="16.0" y="584.0" font-size="12.5" fill="#5f6368">사슬·ion pair 재배열: ionogel 소자의 기억 시간 19–259 s 보고(Zhou 2025)를 근거로 그림</text></svg>
 <!-- /QA:timescales -->
-<figcaption><b>로드맵 그림 9. 시간의 지도.</b> 고갈층 회복은 설계 가정이라 점선이다. 청록 띠는 사슬 재배열까지 내려온다.</figcaption>
+<figcaption><b>로드맵 그림 9. 시간의 지도.</b> depletion layer 회복은 설계 가정이라 점선이다. 청록 띠는 사슬 재배열까지 내려온다.</figcaption>
 </figure>
 <details class="qa-more">
 <summary>
@@ -1593,22 +1593,22 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>전극 표면 충전 (EDL)</td>
 <td>10 ms 아래</td>
-<td>이온겔 박막(2.2 µm) 수 µs, 이온겔 트랜지스터 약 1 ms 보고 <span class="tag tag-fact">논문</span></td>
+<td>ionogel 박막(2.2 µm) 수 µs, ionogel 트랜지스터 약 1 ms 보고 <span class="tag tag-fact">논문</span></td>
 </tr>
 <tr class="even">
-<td>고갈층 회복의 D</td>
+<td>depletion layer 회복의 D</td>
 <td>설계 가정 10<sup>−12</sup>–10<sup>−10</sup> m²/s</td>
-<td>이미다졸륨 이온 액체의 자기확산계수가 상온에서 약 10<sup>−11</sup> 규모라는 보고(PFG-NMR) — 원문 표 미확인 <span class="tag tag-unverified">미확인</span>. 겔 안에서 줄어든다는 보고(실리카 이온겔)와 늘어난다는 보고(아크릴산 이온겔의 Li⁺)가 함께 있음 <span class="tag tag-unverified">미확인</span></td>
+<td>이미다졸륨 이온 액체의 자기확산계수가 상온에서 약 10<sup>−11</sup> 규모라는 보고(PFG-NMR) — 원문 표 미확인 <span class="tag tag-unverified">미확인</span>. 겔 안에서 줄어든다는 보고(실리카 ionogel)와 늘어난다는 보고(아크릴산 ionogel의 Li⁺)가 함께 있음 <span class="tag tag-unverified">미확인</span></td>
 </tr>
 <tr class="odd">
-<td>사슬·이온쌍 재배열</td>
+<td>사슬·ion pair 재배열</td>
 <td>초–분</td>
-<td>이온겔 소자의 기억 시간 19–259 s, 자극 시간 50–500 s에 따라 달라짐 (Zhou 2025, 전문 확인) <span class="tag tag-fact">논문</span></td>
+<td>ionogel 소자의 기억 시간 19–259 s, 자극 시간 50–500 s에 따라 달라짐 (Zhou 2025, 전문 확인) <span class="tag tag-fact">논문</span></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>바뀐 곳:</strong> <a href="./roadmap.html#rm-idl">1.7절 고갈층 회복</a>, <a href="./roadmap.html#rm-idl-example">5절 숫자 예</a>, 그림 9(점선 막대, 청록 띠).</li>
+<li><strong>바뀐 곳:</strong> <a href="./roadmap.html#rm-idl">1.7절 depletion layer 회복</a>, <a href="./roadmap.html#rm-idl-example">5절 숫자 예</a>, 그림 9(점선 막대, 청록 띠).</li>
 </ul>
 </details>
 </div>
@@ -1913,7 +1913,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>19</td>
-<td>사슬·이온쌍 재배열까지 청록 띠</td>
+<td>사슬·ion pair 재배열까지 청록 띠</td>
 <td><a href="#q36">Q36</a></td>
 </tr>
 <tr class="odd">
