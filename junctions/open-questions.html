@@ -139,6 +139,18 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">연구의 흐름</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../junctions/hydrogel.html">
+ <span class="dropdown-text">흐름 · 하이드로젤 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/dry.html">
+ <span class="dropdown-text">흐름 · 물 없는 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/interface.html">
+ <span class="dropdown-text">흐름 · 계면을 다시 묻다</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../junctions/mechanisms.html">
  <span class="dropdown-text">왜 정류하나</span></a>
   </li>  
@@ -278,6 +290,24 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../junctions/hydrogel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 하이드로젤 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/dry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 물 없는 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 계면을 다시 묻다</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../junctions/mechanisms.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">왜 정류하나</span></a>
   </div>
@@ -354,8 +384,8 @@ ul.task-list li input[type="checkbox"] {
 <li>물이 있든 없든, 반대 전하의 두 층을 붙이면 정류합니다. 같은 층끼리는 거의 하지 않습니다.</li>
 <li>하이드로젤에서는 염을 빼면 정류가 좋아집니다.</li>
 <li>접합이 없어도 전극이 비대칭이면 정류가 나옵니다.</li>
-<li>온도, 이온성 액체, 정방향 전압은 모두 계면의 임피던스를 줄입니다. 정류비는 오를 수도 내릴 수도 있습니다.</li>
-<li>대체로 느립니다. 정방향으로 쌓인 이온이 빠지는 데 초에서 분이 걸립니다.</li>
+<li>온도, ionic liquid, forward bias 전압은 모두 계면의 임피던스를 줄입니다. 정류비는 오를 수도 내릴 수도 있습니다.</li>
+<li>대체로 느립니다. forward bias로 쌓인 이온이 빠지는 데 초에서 분이 걸립니다.</li>
 </ul>
 </section>
 <section id="stated" class="level2">
@@ -381,7 +411,7 @@ ul.task-list li input[type="checkbox"] {
 <td><strong>성능</strong></td>
 <td>12</td>
 <td>출력이 몇 자릿수 더 올라야 한다 <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a></td>
-<td>큰 전극, 두 층의 전도도 맞추기 <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a></td>
+<td>큰 전극, 두 층의 conductivity 맞추기 <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a></td>
 </tr>
 <tr class="odd">
 <td><strong>속도</strong></td>
@@ -404,7 +434,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td><strong>재료의 상충</strong></td>
 <td>9</td>
-<td>부드러우면 전도도가 낮다 <a href="../papers.html#p-10-1002-adfm-202503859">Xinyu Liu 2025</a></td>
+<td>부드러우면 conductivity가 낮다 <a href="../papers.html#p-10-1002-adfm-202503859">Xinyu Liu 2025</a></td>
 <td>무엇이 묶고 있는지까지 밝힌 예는 드물다</td>
 </tr>
 <tr class="odd">
@@ -419,16 +449,16 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="open" class="level2">
 <h2 class="anchored" data-anchor-id="open">저자들이 열어 둔 질문</h2>
-<p><strong>오래 켜고 끄면 왜 나빠지나.</strong> <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>에서 2시간 구동하자 정방향 전류가 0.051에서 0.015 µA로 줄었습니다. 저자들은 원인이 잘 이해되지 않았다고 적었습니다. 남은 단량체를 씻어도 정류가 나아지지 않았습니다.</p>
-<p><strong>시간에 따라 변하는 이론이 있나.</strong> 정상 상태의 이론은 있지만 이력과 느린 응답까지 맞히는 모형은 드뭅니다. 전하가 빽빽해서 묽은 용액의 이론을 그대로 쓰기 어렵습니다.</p>
-<p><strong>용량이 왜 방법마다 다른가.</strong> 임피던스로는 0.7–2.1 µF/cm²인데 접착력에서 구하면 12 µF/cm²입니다. <a href="../papers.html#p-10-1021-acsami-3c03392">Crosby 2023</a>도 이유가 분명하지 않다고 적었습니다.</p>
+<p><strong>오래 켜고 끄면 왜 나빠지나.</strong> <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>에서 2시간 구동하자 forward bias 전류가 0.051에서 0.015 µA로 줄었습니다. 저자들은 원인이 잘 이해되지 않았다고 적었습니다. 남은 monomer를 씻어도 정류가 나아지지 않았습니다.</p>
+<p><strong>시간에 따라 변하는 이론이 있나.</strong> 정상 상태의 이론은 있지만 hysteresis와 느린 응답까지 맞히는 모형은 드뭅니다. 전하가 빽빽해서 묽은 용액의 이론을 그대로 쓰기 어렵습니다.</p>
+<p><strong>capacitance가 왜 방법마다 다른가.</strong> 임피던스로는 0.7–2.1 µF/cm²인데 접착력에서 구하면 12 µF/cm²입니다. <a href="../papers.html#p-10-1021-acsami-3c03392">Crosby 2023</a>도 이유가 분명하지 않다고 적었습니다.</p>
 <p><strong>내부의 전압은 어디에 얼마나 걸리나.</strong> 이론(<a href="../papers.html#p-10-1038-ncomms5162">Yamamoto–Doi 2014</a>)과 실험(<a href="../papers.html#p-10-1063-5-0040838">Hatzikiriakos 2021</a>)이 모두 이 측정이 필요하다고 했습니다. 하이드로젤에서는 가는 전극을 찔러 넣어 읽은 예가 있습니다(<a href="../papers.html#p-10-1021-acs-macromol-5c00161">Kurokawa 2025</a>).</p>
 <p><strong>원하는 신호만 골라낼 수 있나.</strong> 압력, 온도, 습도, 늘어남이 한 소자에 함께 들어옵니다. <a href="../papers.html#p-10-1039-c9mh00715f">Jianyu Li 2020</a>의 젤 피부는 누르면 스스로 전류를 내지만 습도에도 반응합니다.</p>
 </section>
 <section id="compare" class="level2">
 <h2 class="anchored" data-anchor-id="compare">비교를 막는 것</h2>
 <p><strong>정류비.</strong> 무엇의 비인지, 몇 볼트에서, 얼마나 기다렸다 쟀는지가 다릅니다. 표로 정리한 것은 <a href="../junctions/mechanisms.html#ratio">왜 정류하나</a>에 있습니다.</p>
-<p><strong>접합 전위.</strong> 약 0.2에서 0.5 V까지 퍼져 있는데, 재는 것이 서로 다릅니다.</p>
+<p><strong>built-in potential.</strong> 약 0.2에서 0.5 V까지 퍼져 있는데, 재는 것이 서로 다릅니다.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">

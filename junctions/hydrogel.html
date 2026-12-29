@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>하이드로젤 접합 – Why Ions Compute?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../junctions/dry.html" rel="next">
+<link href="../junctions/history.html" rel="prev">
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-38b12a2c769cbf7df2ce7c55208cb0ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 2,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "keyboard-shortcut": [
+    "/"
+  ],
+  "language": {
+    "search-no-results-text": "일치 없음",
+    "search-matching-documents-text": "일치된 문서",
+    "search-copy-link-title": "검색 링크 복사",
+    "search-hide-matches-text": "추가 검색 결과 숨기기",
+    "search-more-match-text": "추가 검색결과",
+    "search-more-matches-text": "추가 검색결과",
+    "search-clear-button-title": "제거",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "취소",
+    "search-submit-button-title": "검색",
+    "search-label": "검색"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+  // 2026-11-03: 저장된 글자 크기를 그리기 전에 적용 (탭을 누를 때 글자가 잠깐 커졌다 돌아오는 깜빡임 방지)
+  try { var f = parseInt(localStorage.getItem('study-fs') || '2', 10); if (f >= 1 && f <= 4) document.documentElement.classList.add('study-fs-' + f); } catch (e) {}
+</script>
+<meta name="theme-color" content="#ffffff">
+<!-- 2026-11-02: 본문 글꼴은 Pretendard(study.css)라서 쓰지 않던 Noto Sans KR 내려받기를 뺐다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script>
+  // 사이트를 GitHub에 공개한 뒤 giscus 설정값을 넣으면 각 페이지 아래에 댓글창이 켜진다.
+  // https://giscus.app 에서 저장소를 고르면 아래 네 값이 나온다.
+  window.STUDY_CONFIG = {
+    giscus: null
+    // giscus: { repo: "아이디/저장소", repoId: "...", category: "Comments", categoryId: "..." }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../assets/study.css">
+<link rel="stylesheet" href="../assets/projects.css">
+<link rel="stylesheet" href="../assets/apple.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed research-page quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Why Ions Compute?</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="검색"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="탐색 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">홈</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">이온 접합</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../junctions/index.html">
+ <span class="dropdown-text">개요</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/basics.html">
+ <span class="dropdown-text">접합의 기초</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/measure.html">
+ <span class="dropdown-text">정류와 측정</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/history.html">
+ <span class="dropdown-text">연구의 흐름</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/hydrogel.html">
+ <span class="dropdown-text">흐름 · 하이드로젤 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/dry.html">
+ <span class="dropdown-text">흐름 · 물 없는 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/interface.html">
+ <span class="dropdown-text">흐름 · 계면을 다시 묻다</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/mechanisms.html">
+ <span class="dropdown-text">왜 정류하나</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/open-questions.html">
+ <span class="dropdown-text">남은 문제</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/reading.html">
+ <span class="dropdown-text">읽기 순서</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../questions/rectification-memory.html">
+ <span class="dropdown-text">두 축의 질문: 정류와 기억</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--1" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">레저버 컴퓨팅</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--1">    
+        <li>
+    <a class="dropdown-item" href="../research.html">
+ <span class="dropdown-text">연구 개요</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../roadmap.html">
+ <span class="dropdown-text">로드맵 본문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../roadmap-qa.html">
+ <span class="dropdown-text">1장 질문과 답</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../roadmap-proposal.html">
+ <span class="dropdown-text">발표 준비</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../signals/emg.html">
+ <span class="dropdown-text">근전도(EMG)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../signals/emg-fatigue.html">
+ <span class="dropdown-text">근전도 · 컨셉 A: 피로 시계</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../questions/rectification-memory.html">
+ <span class="dropdown-text">두 축의 질문: 정류와 기억</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--2" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">학습</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--2">    
+        <li>
+    <a class="dropdown-item" href="../plan.html">
+ <span class="dropdown-text">커리큘럼</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/reading.html">
+ <span class="dropdown-text">이온 접합 읽기 순서</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects/index.html">
+ <span class="dropdown-text">프로젝트</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu--3" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">자료</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu--3">    
+        <li>
+    <a class="dropdown-item" href="../papers.html">
+ <span class="dropdown-text">논문</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notes.html">
+ <span class="dropdown-text">연구 노트</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../ledger/terms.html">
+ <span class="dropdown-text">용어 사전</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../junctions/hydrogel.html">흐름 · 하이드로젤 접합</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="사이드바 전환" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">이온 접합 개요</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/basics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">접합의 기초</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/measure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">정류와 측정</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">연구의 흐름</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/hydrogel.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">흐름 · 하이드로젤 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/dry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 물 없는 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 계면을 다시 묻다</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/mechanisms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">왜 정류하나</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/open-questions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">남은 문제</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/reading.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">읽기 순서</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../questions/rectification-memory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">두 축의 질문: 정류와 기억</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">이 페이지</h2>
+   
+  <ul>
+  <li><a href="#electrode" id="toc-electrode" class="nav-link active" data-scroll-target="#electrode">읽기 전에: 전극에서 무슨 일이 일어나나</a></li>
+  <li><a href="#principle" id="toc-principle" class="nav-link" data-scroll-target="#principle">원리: 왜 정류하나 (2007–2021)</a>
+  <ul class="collapse">
+  <li><a href="#velev-2007" id="toc-velev-2007" class="nav-link" data-scroll-target="#velev-2007">2007: 젤 두 장이 다이오드가 된다</a></li>
+  <li><a href="#chung-2009" id="toc-chung-2009" class="nav-link" data-scroll-target="#chung-2009">2009: 전극이 아니라 접합이 정류한다</a></li>
+  <li><a href="#chung-2011" id="toc-chung-2011" class="nav-link" data-scroll-target="#chung-2011">2011: 늦게 따라오는 이유</a></li>
+  <li><a href="#yamamoto-2014" id="toc-yamamoto-2014" class="nav-link" data-scroll-target="#yamamoto-2014">2014: 전압이 접합에 걸리나, 전극에 걸리나</a></li>
+  <li><a href="#hatz-2021" id="toc-hatz-2021" class="nav-link" data-scroll-target="#hatz-2021">2021: 이론을 실험으로 시험하다</a></li>
+  </ul></li>
+  <li><a href="#use" id="toc-use" class="nav-link" data-scroll-target="#use">쓰임: 접합의 어떤 성질을 꺼내 쓰나 (2012–2026)</a>
+  <ul class="collapse">
+  <li><a href="#stretch" id="toc-stretch" class="nav-link" data-scroll-target="#stretch">회로 · 2019: 늘려도 정류하는 다이오드</a></li>
+  <li><a href="#amplifier" id="toc-amplifier" class="nav-link" data-scroll-target="#amplifier">신호 · 2019: 비어 있는 접합은 증폭기가 된다</a></li>
+  <li><a href="#drug" id="toc-drug" class="nav-link" data-scroll-target="#drug">몸속에서 · 2025: 약물을 막고 보내는 젤</a></li>
+  <li><a href="#memory" id="toc-memory" class="nav-link" data-scroll-target="#memory">몸속에서 · 2026: 쌓인 이온을 기억으로</a></li>
+  <li><a href="#power" id="toc-power" class="nav-link" data-scroll-target="#power">발전과 감지: 접합이 스스로 가진 전위</a></li>
+  </ul></li>
+  <li><a href="#no-fixed" id="toc-no-fixed" class="nav-link" data-scroll-target="#no-fixed">전하를 사슬에 묶지 않은 접합</a></li>
+  <li><a href="#not-junction" id="toc-not-junction" class="nav-link" data-scroll-target="#not-junction">이름은 다이오드지만 접합이 아닌 것</a></li>
+  <li><a href="#check" id="toc-check" class="nav-link" data-scroll-target="#check">스스로 확인</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">하이드로젤 접합</h1>
+<p class="subtitle lead">물을 머금은 젤로 정류를 이해하고, 정류하는 젤을 쓰기까지</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="unit-head">
+<p><strong>이 페이지의 질문</strong> 젤로 만든 접합에서 전압은 어디에 걸리고 이온은 어떻게 움직이나? 그 성질을 어디에 쓰나?</p>
+<p><strong>왜 배우나</strong> 하이드로젤에서 이온을 <span class="key">눈으로 보고</span> 전압의 자리를 따졌습니다. 물 없는 접합을 읽을 때도 이 그림을 바탕으로 씁니다.</p>
+<p><strong>한 줄 그림</strong> 젤 두 장이 정류 → 전극이 아니라 접합의 일 → 전압의 나뉨 → 회로·몸속·발전</p>
+<p><strong>꼭 가져갈 것</strong> <span class="key">하이드로젤에서는 전극 반응이 있어야 전류가 계속 흐른다. 재료와 전극을 먼저 확인한다.</span></p>
+</div>
+<p>논문의 원본 그림은 이 사이트에 옮기지 않고, <strong>어느 그림을 볼지</strong>만 적습니다. 여기 실은 그림은 논문의 설명을 바탕으로 새로 그린 것입니다.</p>
+<section id="electrode" class="level2">
+<h2 class="anchored" data-anchor-id="electrode">읽기 전에: 전극에서 무슨 일이 일어나나</h2>
+<p><strong>왜 먼저 보나.</strong> 전선에서는 전자가, 젤에서는 이온이 전류를 나릅니다. 이온은 전극 속으로 들어갈 수 없습니다. 그래서 전류가 계속 흐르려면 <span class="key">전극 표면에서 전자와 이온을 이어 주는 반응</span>이 필요합니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 31%">
+<col style="width: 31%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>전극</th>
+<th>+ 전극에서</th>
+<th>− 전극에서</th>
+<th>필요한 전압</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>백금, ITO (반응하지 않는 전극)</td>
+<td>2H<sub>2</sub>O → O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup></td>
+<td>2H<sub>2</sub>O + 2e<sup>−</sup> → H<sub>2</sub> + 2OH<sup>−</sup></td>
+<td>크다. 물을 나누는 데 1.23 V가 든다</td>
+</tr>
+<tr class="even">
+<td>Ag/AgCl</td>
+<td>Ag + Cl<sup>−</sup> → AgCl + e<sup>−</sup></td>
+<td>AgCl + e<sup>−</sup> → Ag + Cl<sup>−</sup></td>
+<td>작다</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>H<sup>+</sup>는 + 전극에서만, OH<sup>−</sup>는 − 전극에서만 생깁니다.</strong> 한 전극에서 둘이 함께 나오지 않습니다.</li>
+<li><strong>Ag/AgCl은 은선의 겉을 염화은으로 덮은 전극입니다.</strong> 물 대신 은과 Cl<sup>−</sup>가 반응합니다. 한 방향으로만 오래 쓰면 한쪽 전극의 AgCl이 다 닳습니다.</li>
+<li><strong>Ionoelastomer와 탄소 전극에서는 낮은 전압에서 이런 반응이 없습니다.</strong> 이온이 전극 앞에 쌓일 뿐입니다. 아래의 물 분해 이야기를 그쪽에 옮기지 않습니다.</li>
+</ul>
+</section>
+<section id="principle" class="level2">
+<h2 class="anchored" data-anchor-id="principle">원리: 왜 정류하나 (2007–2021)</h2>
+<section id="velev-2007" class="level3">
+<h3 class="anchored" data-anchor-id="velev-2007">2007: 젤 두 장이 다이오드가 된다</h3>
+<p><strong>하이드로젤 · 백금 전극, 물 분해</strong> · <a href="../papers.html#p-10-1021-ja072449z">Velev 2007</a></p>
+<p><strong>질문.</strong> 수조에 담근 막이 아니라, 손에 들 수 있는 소자로 이온을 정류할 수 있을까?</p>
+<p><strong>한 일.</strong> 아가로스 젤에 PSS와 PDAC를 각각 녹여 두 장을 맞댔습니다. 젤을 순수한 물에 담가 염을 빼는 시간을 0시간에서 20시간까지 바꿨습니다.</p>
+<p><strong>밝힌 것.</strong> 염을 뺄수록 전류는 줄었지만 정류비는 7에서 약 37로 커졌습니다. reverse bias로 새는 전류가 더 많이 줄었기 때문입니다. 전하를 띤 젤이 한 장뿐이면 거의 정류하지 않았습니다. "염을 빼라"는 규칙이 여기서 나왔습니다.</p>
+<p><strong>읽을 때 조심할 것.</strong> 물에 오래 담그면 전극에서 반응하던 불순물도 함께 빠집니다. 정류비는 접합만의 값이 아니라 전극 반응까지 합친 소자 전체의 값입니다 <span class="tag tag-interp">해석</span>.</p>
+<p><strong>논문에서 볼 그림.</strong> Fig. 1은 구조와 작동, Fig. 3은 염을 빼는 시간과 정류비입니다.</p>
+</section>
+<section id="chung-2009" class="level3">
+<h3 class="anchored" data-anchor-id="chung-2009">2009: 전극이 아니라 접합이 정류한다</h3>
+<p><strong>하이드로젤 · Ag/AgCl 전극, Cl<sup>−</sup> 반응</strong> · <a href="../papers.html#p-10-1002-anie-200900045">정택동 2009</a></p>
+<p><strong>질문.</strong> 정류가 전극 반응이 아니라 접합에서 나온다는 것을 어떻게 보이나?</p>
+<p><strong>유로를 좁힌 이유.</strong> 유리 칩의 유로 한가운데를 깊이 약 30 µm, 폭 약 100 µm로 좁히고 그 자리에 두 젤을 만들었습니다. <span class="key">저항은 단면적에 반비례합니다.</span> 가장 좁은 곳에 접합을 두면 저항이 그곳에 모이고, 걸어 준 전압도 대부분 그곳에서 떨어집니다.</p>
+<p><strong>대조 실험.</strong> 전극만 두 가지로 바꾸며 I–V 곡선을 견주었습니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>바꾼 것</th>
+<th>결과</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>전극의 재료: Ag/AgCl과 백금</td>
+<td>둘 다 정류하고, 전류가 솟기 시작하는 전압도 거의 같다</td>
+<td>특정한 전극 반응 때문이 아니다</td>
+</tr>
+<tr class="even">
+<td>전극이 용액에 닿는 넓이</td>
+<td>넓은 전극과 좁은 전극의 곡선이 겹친다</td>
+<td>전류를 정하는 곳이 전극이 아니다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>왜 이것이 증거인가.</strong> 전극 반응이 전류를 정한다면, 반응할 자리가 넓을수록 전류도 커야 합니다. ★ <span class="key">넓이를 바꿔도 전류가 같으므로 전류를 정하는 곳은 좁은 접합입니다.</span></p>
+<p><strong>이온을 본 방법.</strong> 음이온 형광 염료를 넣었습니다. forward bias에서 염료가 어두워지는데, 이온이 줄어서가 아닙니다. Cl<sup>−</sup>가 접합에 잔뜩 모여 염료를 밀어냈기 때문입니다. reverse bias에서 Cl<sup>−</sup>가 빠지면 염료가 돌아와 밝아집니다.</p>
+<p><strong>AND 회로는 어떻게 만드나.</strong> AND는 두 입력이 모두 높을 때만 출력이 높은 회로입니다. 다이오드 두 개의 p쪽을 한 점에 모으고, 이 점을 저항을 거쳐 전원에 잇습니다. 이 점의 전위가 출력입니다. 입력은 4 V(높음)나 0 V(낮음)입니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>두 입력</th>
+<th>다이오드</th>
+<th>출력</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>하나라도 0 V</td>
+<td>그쪽 다이오드가 forward bias로 열린다. 전류가 빠져나가 전원의 전압이 대부분 저항에서 떨어진다</td>
+<td>0.35–0.4 V (낮음)</td>
+</tr>
+<tr class="even">
+<td>둘 다 4 V</td>
+<td>둘 다 reverse bias로 막힌다. 전류가 빠질 길이 없다</td>
+<td>1.0 V (높음)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>읽을 때 조심할 것.</strong> 전극의 넓이와 무관하다는 결과는 저항을 좁은 곳에 몰아넣은 모양 덕분입니다. 넓은 필름 두 장을 전극 사이에 끼운 소자에는 그대로 옮길 수 없습니다 <span class="tag tag-interp">해석</span>.</p>
+<p><strong>논문에서 볼 그림.</strong> Fig. 2가 전극을 바꾼 대조 실험, Fig. 3이 형광, Fig. 4가 AND 회로입니다. 가로축은 오른쪽이 음전압이고 그쪽이 forward bias입니다.</p>
+</section>
+<section id="chung-2011" class="level3">
+<h3 class="anchored" data-anchor-id="chung-2011">2011: 늦게 따라오는 이유</h3>
+<p><strong>하이드로젤 · Ag/AgCl 전극, Cl<sup>−</sup> 반응</strong> · <a href="../papers.html#p-10-1002-smll-201100827">정택동 2011</a></p>
+<p><strong>질문.</strong> 전압을 올릴 때와 내릴 때 전류가 왜 다른가?</p>
+<p><strong>밝힌 것.</strong> forward bias에서 접합에 쌓인 이온이 늦게 빠지기 때문입니다. 전압을 되돌리면 쌓인 이온이 먼저 되돌아 흐르고, 다 빠진 뒤에야 depletion layer가 생겨 전류가 막힙니다. 이렇게 올릴 때와 내릴 때가 벌어지는 것을 <strong>hysteresis</strong>라 합니다.</p>
+<p>★ <span class="key">느린 응답이 재료의 결함이 아니라 접합의 원리에서 나온다</span>는 관점입니다. scan rate(전압을 훑는 속도)를 적지 않은 정류비는 비교할 수 없다는 교훈도 여기서 나옵니다.</p>
+<p><strong>남긴 것.</strong> 시간에 따라 변하는 양을 계산하는 이론은 없습니다.</p>
+<p><strong>논문에서 볼 그림.</strong> Fig. 5가 벌어진 I–V 곡선, Fig. 6이 봉우리가 생기는 과정입니다.</p>
+</section>
+<section id="yamamoto-2014" class="level3">
+<h3 class="anchored" data-anchor-id="yamamoto-2014">2014: 전압이 접합에 걸리나, 전극에 걸리나</h3>
+<p><strong>하이드로젤 · 반응하지 않는 전극, 물 분해. 이론</strong> · <a href="../papers.html#p-10-1038-ncomms5162">Yamamoto–Doi 2014</a></p>
+<p><strong>질문.</strong> 하이드로젤 다이오드는 반도체 다이오드와 같은 원리로 정류하나?</p>
+<p><strong>주장은 네 걸음입니다.</strong> 기호가 많아 어려워 보이지만 이 네 걸음이 전부입니다.</p>
+<ol type="1">
+<li><strong>전류가 계속 흐르려면 전극 반응이 있어야 합니다.</strong> 물이 나뉘어 생긴 H<sup>+</sup>와 OH<sup>−</sup>가 전류를 나릅니다.</li>
+<li><strong>반응의 속도는 전극 바로 앞에 걸린 전압이 정합니다.</strong> 걸어 준 전압은 접합과 전극 앞에 나뉘어 걸립니다.</li>
+<li><strong>reverse bias에서는 접합이 전압을 가져갑니다.</strong> n젤 앞의 + 전극에서 생긴 H<sup>+</sup>는 n젤의 fixed charge ⊕와 부호가 같습니다. 중성을 지키려면 음이온이 더 필요하고, 접합에 있던 음이온을 불러옵니다. 접합의 빈 층이 두꺼워져 큰 전압이 걸리고, 전극에는 남는 전압이 없어 전류가 작습니다.</li>
+<li><strong>forward bias에서는 전극 앞이 전압을 가져갑니다.</strong> 이번에는 n젤 앞이 − 전극이라 OH<sup>−</sup>가 생깁니다. 바로 옆의 fixed charge ⊕가 짝이 되어 주므로 접합에서 이온을 불러올 필요가 없습니다. 더 걸어 준 전압은 전극 앞에 걸리고, 반응이 빨라져 전류가 가파르게 늡니다.</li>
+</ol>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/yd.webp" width="1699" height="739" loading="lazy" alt="왼쪽은 reverse bias로 빈 층이 접합에 있고 전위가 접합에서 크게 오른다. 오른쪽은 forward bias로 빈 층이 두 전극 앞에 있고 전위가 전극 앞에서 크게 떨어진다." class="figure-img">
+<figcaption><b>그림 1. 이온의 분포와 위치에 따른 전위.</b> 속이 빈 원은 사슬에 묶인 fixed charge, 채운 원은 움직이는 counterion이다. 진하게 칠한 곳이 counterion이 빠져 fixed charge만 남은 층이다. H<sup>+</sup>와 OH<sup>−</sup>는 그리지 않았다. 논문의 Fig. 1은 이 소자의 오른쪽 절반만 그린 것이다.</figcaption>
+</figure>
+<p><strong>전위가 왜 이런 모양인가.</strong> 규칙 두 개면 됩니다.</p>
+<ul>
+<li><span class="key">짝을 잃은 전하가 있는 곳에서만 전위가 가파르게 변합니다.</span> 양전하가 드러난 쪽이 높고 음전하가 드러난 쪽이 낮습니다.</li>
+<li>중성이고 이온이 많은 곳은 평평합니다. 기울기가 생기면 이온이 움직여 곧 지웁니다.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>그림의 자리</th>
+<th>reverse bias (오른쪽이 + 전극)</th>
+<th>forward bias (오른쪽이 − 전극)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>① 접합</td>
+<td>크게 오른다. 빈 층이 두꺼워졌다</td>
+<td>조금 오른다. 처음부터 있던 built-in potential이다</td>
+</tr>
+<tr class="even">
+<td>② n젤 안쪽</td>
+<td>평평하다</td>
+<td>평평하다</td>
+</tr>
+<tr class="odd">
+<td>③ 전극 앞</td>
+<td>조금 더 오른다. + 전극이 음이온을 끌어모아 얇은 EDL을 만든다</td>
+<td>크게 떨어진다. − 전극이 음이온을 밀어내 fixed charge ⊕만 남는다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>forward bias에서 전극 앞이 비는 이유.</strong> − 전극은 음이온을 밀어냅니다. n젤에서 움직이는 이온은 음이온뿐이므로 전극 앞에는 묶인 ⊕만 남습니다. depletion layer가 접합에서 전극 앞으로 자리를 옮긴 셈입니다. 전위는 드러난 ⊕에서 − 전극으로 가며 뚝 떨어집니다.</p>
+<p><strong>가로축 40은 40 V가 아닙니다.</strong> 논문의 전류 그래프는 전압을 열전압 kT/q(25 °C에서 25.7 mV)의 몇 배인지로 적었습니다. 이온의 행동은 전기 에너지와 열에너지의 비가 정하기 때문입니다. 볼트로 바꾸면 40 × 25.7 mV ≈ 1.03 V입니다 <span class="tag tag-interp">계산</span>.</p>
+<p><strong>이론의 예측.</strong> reverse bias 전류는 전압의 제곱근 <span class="math inline">\(\sqrt{V}\)</span>를 따라 아주 천천히 늘고, forward bias 전류는 지수로 솟습니다. 염이 fixed charge의 절반을 넘으면 정류가 사라집니다.</p>
+<p><strong>맞지 않는 곳.</strong> 물이 분해되지 않는 낮은 전압에서 <strong>충전 전류만으로</strong> 정류하는 물 없는 접합은 이 이론으로 설명되지 않습니다. 충분히 기다린 정상 상태에만 맞습니다.</p>
+<p><strong>논문에서 볼 그림.</strong> Fig. 1이 전위와 이온 농도, Fig. 3이 계산한 전류입니다. 이 논문의 식에서는 reverse bias 전압이 음수입니다.</p>
+</section>
+<section id="hatz-2021" class="level3">
+<h3 class="anchored" data-anchor-id="hatz-2021">2021: 이론을 실험으로 시험하다</h3>
+<p><strong>하이드로젤 · ITO 전극, 물 분해</strong> · <a href="../papers.html#p-10-1063-5-0040838">Hatzikiriakos 2021</a></p>
+<p><strong>한 일.</strong> 전하를 띤 셀룰로오스 나노결정을 아가로스에 섞어 접합을 만들고, 전류를 위 이론의 식에 맞춰 보았습니다.</p>
+<p><strong>밝힌 것.</strong> forward bias 전류는 약 1.23 V 위에서 지수로 늘고, reverse bias 전류는 <span class="math inline">\(\sqrt{V}\)</span>를 따랐습니다. 두 모양이 모두 맞았습니다. 전하 농도를 바꿨을 때의 변화는 확인하지 못했습니다.</p>
+<p><strong>읽을 때 조심할 것.</strong> 모양이 맞는 것과 원인이 증명된 것은 다릅니다. 이론의 핵심은 전압의 나뉨인데, 두 전극 사이의 전류만으로는 그 몫을 알 수 없습니다. 저자들도 전극의 몫을 떼려면 3전극 측정이 필요하다고 적었습니다.</p>
+</section>
+</section>
+<section id="use" class="level2">
+<h2 class="anchored" data-anchor-id="use">쓰임: 접합의 어떤 성질을 꺼내 쓰나 (2012–2026)</h2>
+<p>원리 연구와 같은 시기에, 같은 접합을 다른 곳에 쓰려는 연구가 이어졌습니다. <span class="key">"이 논문은 접합의 무엇을 쓰는가"를 물으면 길을 잃지 않습니다.</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>묶음</th>
+<th>꺼내 쓰는 성질</th>
+<th>되는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>회로와 신호</td>
+<td>정류, reverse bias에서 비어 있는 접합</td>
+<td>늘어나는 다이오드, 증폭기</td>
+</tr>
+<tr class="even">
+<td>몸속에서</td>
+<td>fixed charge가 이온을 고르는 힘, 접합에 쌓인 이온</td>
+<td>약물 방출, 기억</td>
+</tr>
+<tr class="odd">
+<td>발전과 감지</td>
+<td>접합이 스스로 가진 전위</td>
+<td>발전기, 압력 센서</td>
+</tr>
+</tbody>
+</table>
+<section id="stretch" class="level3">
+<h3 class="anchored" data-anchor-id="stretch">회로 · 2019: 늘려도 정류하는 다이오드</h3>
+<p><strong>하이드로젤 · Ag/AgCl 전극, Cl<sup>−</sup> 반응</strong> · <a href="../papers.html#p-10-1002-adfm-201806909">선정윤 2019(Adv. Funct. Mater.)</a></p>
+<p><strong>한 일.</strong> 잘 늘어나는 고무(VHB) 기판의 유로 안에서 p젤과 n젤을 차례로 굳혔습니다.</p>
+<p><strong>밝힌 것.</strong> 3배까지 늘려도 정류했습니다. 정류비는 늘이기 전 31에서 4배로 늘이면 1 근처로 떨어집니다. 500번 되풀이하면 늘이지 않은 상태에서도 약 12로 줄었습니다.</p>
+<p><strong>읽을 때 조심할 것.</strong> 많이 늘어나는 것은 기판 덕분입니다. 젤만으로는 약 1.4배가 한계입니다. 정류가 약해진 까닭이 젤이 가늘어져 저항이 커진 탓인지, 접합이 상한 탓인지는 나누지 않았습니다.</p>
+</section>
+<section id="amplifier" class="level3">
+<h3 class="anchored" data-anchor-id="amplifier">신호 · 2019: 비어 있는 접합은 증폭기가 된다</h3>
+<p><strong>하이드로젤 · Ag/AgCl 전극, Cl<sup>−</sup> 반응</strong> · <a href="../papers.html#p-10-1073-pnas-1903900116">선정윤 2019(PNAS)</a></p>
+<p><strong>질문.</strong> 이온 신호로 더 큰 이온 신호를 만들 수 있을까?</p>
+<p><strong>구조.</strong> 유리 칩의 유로 하나에 KCl 용액 | p젤 | n젤 | KCl 용액이 <strong>옆으로 나란히</strong> 놓여 있습니다. KCl 용액을 담은 곳을 reservoir라 부릅니다. 접합 바로 위의 유리에만 지름 약 50 µm의 구멍이 있습니다.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/inject.webp" width="1615" height="812" loading="lazy" alt="전압을 걸기 전, reverse bias로 젤이 빈 상태, 구멍으로 KCl을 넣은 순간, reservoir의 이온이 두 젤을 지나 건너가는 네 그림." class="figure-img">
+<figcaption><b>그림 2. 이온 주입의 네 단계.</b> 속이 빈 원은 fixed charge, 채운 주황은 K<sup>+</sup>, 채운 파랑은 Cl<sup>−</sup>다. 전극은 양 끝의 reservoir에 있다. 논문의 Fig. 1은 이온을 일부만 그렸으므로 여기서는 모두 그렸다.</figcaption>
+</figure>
+<p><strong>넣는 동안에도 reverse bias를 걸어 둡니다.</strong> 비어 있어 전류가 거의 없는 상태에서 KCl 한 방울(113 pL)을 구멍으로 떨어뜨립니다. K<sup>+</sup>와 Cl<sup>−</sup>가 <strong>함께</strong> 들어갑니다.</p>
+<p><strong>reservoir의 이온은 왜 전에는 못 들어갔나.</strong> 전기장은 오히려 이온을 젤 안쪽으로 끕니다. 막는 것은 fixed charge입니다. Cl<sup>−</sup>가 p젤에 들어가려 하면 빽빽이 묶인 음전하가 밀어냅니다. 같은 부호의 이온을 밀어내는 이 현상을 <strong>Donnan 배제(co-ion exclusion)</strong>라 합니다. 넣어 준 K<sup>+</sup>가 p젤의 음전하를 중화하면 <span class="key">그 자리에서만 배제가 풀리고, 기다리던 Cl<sup>−</sup>가 지나갑니다.</span></p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/amp.webp" width="1110" height="410" loading="lazy" alt="주입 뒤 전류가 커졌다가 천천히 돌아오는 곡선. 곡선과 기준 전류 사이의 넓이가 검출된 전하이고, 90 퍼센트 되돌아올 때까지가 응답 시간이다." class="figure-img">
+<figcaption><b>그림 3. amplification ratio와 응답 시간의 뜻.</b> 정의를 보이려고 그린 모식도이며 측정값이 아니다.</figcaption>
+</figure>
+<ul>
+<li><strong>amplification ratio</strong>는 전류의 비가 아니라 <strong>전하의 비</strong>입니다. 주입한 뒤 1분 동안 흐른 전류를 시간으로 더한 전하를, 넣은 이온의 전하로 나눕니다.</li>
+<li><strong>응답 시간</strong>은 커진 전류가 주입 전의 값으로 <strong>90 % 되돌아올 때까지</strong> 걸린 시간입니다.</li>
+</ul>
+<p><strong>늘어난 전하는 정말 reservoir에서 왔나.</strong> 두 가지로 확인했습니다. 첫째, 넣은 양은 그대로 두고 reservoir의 농도만 바꿨습니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>reservoir의 KCl</th>
+<th>검출된 전하</th>
+<th>넣은 전하 2.16 µC의 몇 배</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 mM</td>
+<td>1.93 µC</td>
+<td>약 1배</td>
+</tr>
+<tr class="even">
+<td>10 mM</td>
+<td>3.75 µC</td>
+<td>약 1.7배</td>
+</tr>
+<tr class="odd">
+<td>0.1 M</td>
+<td>10.81 µC</td>
+<td>약 5배</td>
+</tr>
+</tbody>
+</table>
+<p>둘째, 색으로 보았습니다. 한쪽 reservoir에만 넣은 Cu<sup>2+</sup>가 주입 뒤 반대쪽에서 색을 냈고, OH<sup>−</sup>도 반대 방향으로 건너왔습니다.</p>
+<p><strong>작게 만들면.</strong> 젤의 폭을 850 µm에서 150 µm로 줄이자 amplification ratio가 최대 18.9배(−2 V)가 되고, 응답 시간은 약 55초에서 약 9초로 줄었습니다(−1 V, 그래프에서 읽은 값). 저자들은 이온이 갈 거리가 짧아지고 전기장이 커지기 때문이라고 설명했습니다.</p>
+<p><strong>읽을 때 조심할 것.</strong> 늘어난 전하의 에너지는 넣어 준 이온이 아니라 바깥에서 건 전압이 냅니다. 입력은 액체 방울이고 출력은 전류라서, 출력을 다음 소자의 입력으로 잇는 일은 남아 있습니다 <span class="tag tag-interp">해석</span>.</p>
+<p><strong>논문에서 볼 그림.</strong> Fig. 1이 구조, Fig. 3이 색으로 본 이온, Fig. 4가 전하, Fig. 5가 크기를 줄인 결과입니다.</p>
+</section>
+<section id="drug" class="level3">
+<h3 class="anchored" data-anchor-id="drug">몸속에서 · 2025: 약물을 막고 보내는 젤</h3>
+<p><strong>하이드로젤 · Ag/AgCl 전극, Cl<sup>−</sup> 반응. p–n 접합은 아님</strong> · <a href="../papers.html#p-10-1002-adma-202412377">선정윤 2025</a></p>
+<p><strong>질문.</strong> 원하는 때에만 약물을 몸에 넣을 수 있을까?</p>
+<p><strong>구조.</strong> 젤 셋을 이었습니다. 항암제 doxorubicin(DOX, 물에서 양이온)을 담은 중성 젤, <strong>양전하가 묶인 젤</strong>, 조직에 닿는 중성 젤입니다. <span class="key">fixed charge가 있는 젤은 가운데 하나뿐이므로 p–n 접합이 아닙니다.</span></p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/drug.webp" width="1534" height="556" loading="lazy" alt="왼쪽의 약물 저장부, 가운데의 좁은 양전하 젤, 오른쪽의 조직 쪽 젤이 이어진 모래시계 모양. 전위는 좁은 가운데에서 대부분 떨어진다." class="figure-img">
+<figcaption><b>그림 4. 전압을 걸었을 때 이온의 이동과 전위.</b> 파란 원은 음이온이다. 크기의 비는 실제와 다르다.</figcaption>
+</figure>
+<p><strong>전압이 없으면</strong> 묶인 양전하가 같은 양전하인 DOX를 밀어냅니다. 14일 동안 샌 양이 0.16 %였습니다. 확산이 완전히 0이 되는 것은 아니고 크게 줄어듭니다. <strong>3.7 V를 걸면</strong> DOX가 가운데 젤을 지나 나갑니다. 5분 켜고 55분 끄기를 되풀이하자 방출량이 계단처럼 늘었습니다.</p>
+<p>자주 막히는 질문에 차례로 답합니다.</p>
+<ul>
+<li><strong>왜 모래시계 모양인가.</strong> 좁은 곳에 저항이 모이므로 전압이 대부분 가운데 젤에서 떨어집니다. 그래서 몇 V로도 큰 약물 분자를 끌어 넘길 만큼 센 전기장이 생깁니다.</li>
+<li><strong>전극은 아무 데나 꽂아도 되나.</strong> 양쪽의 넓은 젤은 저항이 작아 전위가 거의 평평합니다. 그 안이라면 어디에 꽂아도 차이가 작습니다 <span class="tag tag-interp">해석</span>.</li>
+<li><strong>음이온은 무엇을 하나.</strong> DOX의 짝으로 중성을 맞춥니다. 전압이 없으면 혼자 넘어갈 수 없어 멈춰 있고, 전압을 걸면 + 전극 쪽으로 갑니다.</li>
+<li><strong>약이 입구에 뭉치는 문제.</strong> DOX를 물에 녹이면 좁은 젤의 입구에 뭉칩니다. 물에서는 전하 젤 안에서보다 약 210배 빨라, 들어오는 양이 빠져나가는 양보다 많기 때문입니다. 젤에 담으면 이 차이가 약 13배로 줄어 뭉치지 않습니다. 모래시계 모양은 전압을 모으려는 것이고, 막힘은 그 모양에서 생긴 별도의 문제입니다.</li>
+<li><strong>3.7 V면 물이 분해되지 않나.</strong> 전극 앞에 걸린 전압으로 따져야 합니다. 대부분이 좁은 젤에서 떨어지고 Ag/AgCl이 물보다 먼저 반응하므로 전극 앞의 전압은 훨씬 작습니다 <span class="tag tag-interp">해석</span>. 저자들도 Ag/AgCl로 원치 않는 반응을 피했다고 적었습니다. 다만 pH나 기체를 재어 물 분해가 없음을 보이지는 않았습니다.</li>
+<li><strong>V<sub>eff</sub>는 무엇인가.</strong> 소자에 걸어 준 전압(effective voltage)입니다. 1 V에서 4 V까지 시험했습니다.</li>
+</ul>
+<p><strong>남긴 것.</strong> 한 방향으로만 쓰면 Ag/AgCl이 닳습니다. 몸속 실험에서는 +3.7 V를 6분 건 뒤 −3.7 V를 55분 걸어 전극을 되돌렸습니다.</p>
+</section>
+<section id="memory" class="level3">
+<h3 class="anchored" data-anchor-id="memory">몸속에서 · 2026: 쌓인 이온을 기억으로</h3>
+<p><strong>하이드로젤</strong> · <a href="../papers.html#p-10-1002-adfm-76901">선정윤 2026</a></p>
+<p><strong>한 일.</strong> 음전하의 히알루론산 젤과 양전하의 키토산 젤을 이었습니다. ±1 V 펄스를 네 개씩 넣고 마지막 전류를 읽었습니다.</p>
+<p><strong>밝힌 것.</strong> 0과 1로 된 네 자리 입력 16가지가 마지막 전류로 구별되었습니다. 같은 젤끼리 붙인 소자는 되풀이해도 전류가 변하지 않았으므로, <span class="key">기억은 접합에서 나옵니다.</span> 쥐에 5일 이식한 뒤에도 작동했습니다.</p>
+<p>레저버 컴퓨팅과 만나는 이 결과는 <a href="../questions/rectification-memory.html#now">정류와 기억</a>에서 다시 봅니다.</p>
+</section>
+<section id="power" class="level3">
+<h3 class="anchored" data-anchor-id="power">발전과 감지: 접합이 스스로 가진 전위</h3>
+<p>여기까지는 전압을 걸어 전류를 다루었습니다. 이 묶음은 반대로 <span class="key">접합이 스스로 가진 전위를 꺼내 씁니다.</span> 누르거나 습기를 주면 이온의 분포가 바뀌고, 바깥 회로로 전자가 흐릅니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>논문</th>
+<th>자극</th>
+<th>결과</th>
+<th>읽을 때 조심할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../papers.html#p-10-1002-adma-202103056">Qing Wang 2021</a></td>
+<td>압력(2.2 kPa까지)</td>
+<td>전압이 약 40에서 100 mV로 오른다</td>
+<td>두 젤 사이에 다공성 막이 끼어 있다. built-in potential이 커진다는 설명은 계산이다</td>
+</tr>
+<tr class="even">
+<td><a href="../papers.html#p-10-1038-s41565-021-00903-6">Qu 2021</a></td>
+<td>공기의 습기</td>
+<td>소자 하나가 습도 25 %에서 약 0.95 V, 1600개를 이어 1000 V</td>
+<td>전류가 아주 작다. 이온이 다 섞이면 멈춘다</td>
+</tr>
+<tr class="odd">
+<td><a href="../papers.html#p-10-1002-adfm-202407639">Sui 2024</a></td>
+<td>압력(50 kPa)</td>
+<td>층 안에 전하의 기울기를 만들어 전압이 189에서 307 mV로 커졌다. 누르면 약 25 mV 준다</td>
+<td>누를 때의 방향이 위의 압력 논문과 반대다</td>
+</tr>
+<tr class="even">
+<td><a href="../papers.html#p-10-1002-adma-202500949">Chang 2025</a></td>
+<td>압력</td>
+<td>경계 없이 전하가 이어지게 만들어 최소 0.8 Pa를 느낀다</td>
+<td>뚜렷한 경계가 없어 IDL의 두께를 정하기 어렵다</td>
+</tr>
+</tbody>
+</table>
+<p>누르면 전위가 커진다는 보고와 작아진다는 보고는 <a href="../junctions/mechanisms.html#pressure">왜 정류하나</a>에서 나란히 비교합니다.</p>
+<p><strong>그 밖의 쓰임.</strong> <a href="../papers.html#p-10-1039-c9mh00715f">Jianyu Li 2020</a>은 겹친 두 젤을 함께 굳혀 질긴 인공 피부를 만들었고, <a href="../papers.html#p-10-1039-d3mh00198a">Tao Chen 2023</a>은 접합을 supercapacitor의 전해질로 써서 저절로 방전되는 것을 늦췄습니다. <a href="../papers.html#p-10-1038-s41467-024-55030-2">Xu 2025</a>는 한쪽을 전도성 고분자로 바꿔 습기와 전자기파에서 전기를 얻었습니다.</p>
+<p><strong>하이드로젤의 공통된 약점은 물입니다.</strong> 마르면 멈추고, 전압을 올리면 분해되고, 얼면 굳습니다. <a href="../junctions/dry.html">물 없는 접합</a>은 이 물을 없애면서 시작됩니다.</p>
+</section>
+</section>
+<section id="no-fixed" class="level2">
+<h2 class="anchored" data-anchor-id="no-fixed">전하를 사슬에 묶지 않은 접합</h2>
+<p><strong>중성 고분자 젤(유기 용매) · FTO 유리 전극</strong> · <a href="../papers.html#p-10-1038-s41467-022-34429-9">Pooi See Lee 2022</a></p>
+<p><strong>질문.</strong> 전하가 없는 보통의 고분자 젤만으로도 IDL을 만들 수 있을까?</p>
+<p><strong>한 일.</strong> PVDF-HFP 젤에는 [EMIM]Cl을, PMMA 젤에는 Zn(OTf)<sub>2</sub>를 녹여 맞댔습니다. 이온마다 녹는 젤이 다릅니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>이온</th>
+<th>PVDF-HFP 젤</th>
+<th>PMMA 젤</th>
+<th>그래서</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>EMIM<sup>+</sup>, OTf<sup>−</sup></td>
+<td>녹는다</td>
+<td>녹는다</td>
+<td>경계를 건넌다</td>
+</tr>
+<tr class="even">
+<td>Cl<sup>−</sup></td>
+<td>녹는다</td>
+<td>녹지 않는다</td>
+<td>경계의 PVDF-HFP 쪽에 −로 남는다</td>
+</tr>
+<tr class="odd">
+<td>Zn<sup>2+</sup></td>
+<td>녹지 않는다</td>
+<td>녹는다</td>
+<td>경계의 PMMA 쪽에 +로 남는다</td>
+</tr>
+</tbody>
+</table>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/lee22.webp" width="1699" height="522" loading="lazy" alt="왼쪽은 전하를 사슬에 묶은 보통의 접합, 오른쪽은 이온마다 녹는 젤이 달라 경계 양쪽에 염화 이온과 아연 이온이 남는 접합." class="figure-img">
+<figcaption><b>그림 5. 경계에 무엇이 남는가.</b> 오른쪽에서 색을 채운 것은 건너는 이온, 테두리만 있는 것은 남는 전하다.</figcaption>
+</figure>
+<p><strong>의의.</strong> IDL에 필요한 것이 "사슬에 묶인 전하"가 아니라 <span class="key">"경계를 건너지 못하는 전하"</span>임을 보여 줍니다 <span class="tag tag-interp">해석</span>. ±1 V에서 정류비는 23.1이었고 같은 젤끼리는 정류하지 않았습니다.</p>
+<p><strong>약점.</strong> 남는 이온이 묶여 있지 않아 정류비가 114초 만에 절반이 됩니다.</p>
+</section>
+<section id="not-junction" class="level2">
+<h2 class="anchored" data-anchor-id="not-junction">이름은 다이오드지만 접합이 아닌 것</h2>
+<p>정류비를 비교하기 전에 <span class="key">정류가 어디에서 생기는지</span>를 먼저 봅니다.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>논문</th>
+<th>정류비</th>
+<th>정류가 생기는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../papers.html#p-10-1002-adfm-202112432">Pu 2022</a></td>
+<td>1201</td>
+<td>아연과 타이타늄, 두 전극의 반응 차이. 전극이 녹으며 정류한다</td>
+</tr>
+<tr class="even">
+<td><a href="../papers.html#p-10-1002-adfm-201101967">Dickey 2012</a></td>
+<td>약 450</td>
+<td>액체금속 표면의 산화막이 생기고 없어지는 것</td>
+</tr>
+<tr class="odd">
+<td><a href="../papers.html#p-10-1021-jp301924g">Deng 2012</a></td>
+<td>약 15</td>
+<td>반대 전하를 붙인 종이 두 겹. 전하의 비대칭</td>
+</tr>
+<tr class="even">
+<td><a href="../papers.html#p-10-1039-c8cc04539a">Jia Huang 2018</a></td>
+<td>최대 15</td>
+<td>H<sup>+</sup>의 분포가 비대칭인 PVA 필름 두 겹</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="check" class="level2">
+<h2 class="anchored" data-anchor-id="check">스스로 확인</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="백지 회상: 아무것도 보지 않고 답해 보세요 (펼치면 답)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">노트</span>백지 회상: 아무것도 보지 않고 답해 보세요 (펼치면 답)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>H<sup>+</sup>와 OH<sup>−</sup>는 각각 어느 전극에서 생기나?</strong> H<sup>+</sup>는 + 전극, OH<sup>−</sup>는 − 전극. 물이 있고 전극이 반응하지 않을 때의 이야기다.</li>
+<li><strong>전극의 넓이를 바꿔도 전류가 같았다. 무슨 뜻인가?</strong> 전류를 정하는 곳이 전극 반응이 아니라 좁은 접합이다.</li>
+<li><strong>forward bias에서 전극 앞에 depletion layer가 생기는 까닭은?</strong> n젤 앞의 − 전극이 움직이는 음이온을 밀어내 묶인 양전하만 남기 때문이다. p젤 앞에서는 부호만 반대다.</li>
+<li><strong>증폭기에서 reservoir의 Cl<sup>−</sup>는 왜 처음에 p젤로 못 들어가나?</strong> 묶인 음전하가 같은 부호의 이온을 밀어낸다(Donnan 배제). 넣어 준 K<sup>+</sup>가 그 전하를 중화하면 들어간다.</li>
+<li><strong>amplification ratio 5는 전류가 5배라는 뜻인가?</strong> 아니다. 넣은 전하의 5배가 흘렀다는 뜻이다.</li>
+<li><strong>약물 소자는 p–n 접합인가?</strong> 아니다. fixed charge가 있는 젤은 양전하 젤 하나뿐이다.</li>
+</ol>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  (function () {
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var offset = meta ? meta.getAttribute("content") : "./";
+    window.STUDY_OFFSET = offset;
+    var s = document.createElement("script");
+    s.src = offset + "assets/study.js";
+    document.body.appendChild(s);
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "복사완료!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "복사완료!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../junctions/history.html" class="pagination-link" aria-label="연구의 흐름">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">연구의 흐름</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../junctions/dry.html" class="pagination-link" aria-label="흐름 · 물 없는 접합">
+        <span class="nav-page-text">흐름 · 물 없는 접합</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><span class="ft-links"><a href="../index.html">Home</a> <a href="../junctions/index.html">Ionic Junctions</a> <a href="../research.html">Reservoir Computing</a> <a href="../roadmap.html">Roadmap</a> <a href="../plan.html">Curriculum</a> <a href="../projects/index.html">Projects</a> <a href="../notes.html">Notes</a> <a href="../papers.html">Papers</a> <a href="../ledger/terms.html">Glossary</a></span><span class="ft-copy">Copyright © 2026 All rights reserved · Hyeon Woo Yang · KAIST</span></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

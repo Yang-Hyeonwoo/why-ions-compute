@@ -168,6 +168,18 @@ window.Quarto = {
  <span class="dropdown-text">연구의 흐름</span></a>
   </li>  
         <li>
+    <a class="dropdown-item" href="../junctions/hydrogel.html">
+ <span class="dropdown-text">흐름 · 하이드로젤 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/dry.html">
+ <span class="dropdown-text">흐름 · 물 없는 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/interface.html">
+ <span class="dropdown-text">흐름 · 계면을 다시 묻다</span></a>
+  </li>  
+        <li>
     <a class="dropdown-item" href="../junctions/mechanisms.html">
  <span class="dropdown-text">왜 정류하나</span></a>
   </li>  
@@ -307,6 +319,24 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../junctions/hydrogel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 하이드로젤 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/dry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 물 없는 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 계면을 다시 묻다</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../junctions/mechanisms.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">왜 정류하나</span></a>
   </div>
@@ -339,13 +369,14 @@ window.Quarto = {
     <h2 id="toc-title">이 페이지</h2>
    
   <ul class="collapse">
-  <li><a href="#rectify" id="toc-rectify" class="nav-link active" data-scroll-target="#rectify">정류: 전압의 방향에 따라 달라지는 접합</a></li>
-  <li><a href="#divider" id="toc-divider" class="nav-link" data-scroll-target="#divider">역방향 전압은 왜 거의 전부 접합에 걸리나</a></li>
+  <li><a href="#drop" id="toc-drop" class="nav-link active" data-scroll-target="#drop">"전압이 걸린다"는 말의 뜻</a></li>
+  <li><a href="#rectify" id="toc-rectify" class="nav-link" data-scroll-target="#rectify">정류: 전압의 방향에 따라 달라지는 접합</a></li>
+  <li><a href="#divider" id="toc-divider" class="nav-link" data-scroll-target="#divider">reverse bias 전압은 왜 거의 전부 접합에 걸리나</a></li>
   <li><a href="#ratio" id="toc-ratio" class="nav-link" data-scroll-target="#ratio">정류비: 얼마나 한쪽으로만 흐르나</a></li>
   <li><a href="#iv" id="toc-iv" class="nav-link" data-scroll-target="#iv">I–V 곡선</a></li>
   <li><a href="#qv" id="toc-qv" class="nav-link" data-scroll-target="#qv">Q–V 곡선</a></li>
-  <li><a href="#eis" id="toc-eis" class="nav-link" data-scroll-target="#eis">임피던스: 저항과 축전기는 교류에 다르게 답한다</a></li>
-  <li><a href="#ocv" id="toc-ocv" class="nav-link" data-scroll-target="#ocv">개방 회로 전압(OCV): 접합 전위가 아니다</a></li>
+  <li><a href="#eis" id="toc-eis" class="nav-link" data-scroll-target="#eis">임피던스: 저항과 capacitor는 교류에 다르게 답한다</a></li>
+  <li><a href="#ocv" id="toc-ocv" class="nav-link" data-scroll-target="#ocv">개방 회로 전압(OCV): built-in potential이 아니다</a></li>
   <li><a href="#check" id="toc-check" class="nav-link" data-scroll-target="#check">스스로 확인</a></li>
   </ul>
 </nav>
@@ -375,28 +406,78 @@ window.Quarto = {
 
 <div class="unit-head">
 <p><strong>이 페이지의 질문</strong> 전압의 방향에 따라 접합은 왜 다르게 행동하고, 그것을 무엇으로 재나?</p>
-<p><strong>왜 배우나</strong> 이온 접합 논문은 거의 <span class="key">네 가지 측정</span>으로 말합니다. 각 곡선에서 무엇을 읽는지 알면 어느 논문이든 따라갈 수 있습니다.</p>
-<p><strong>한 줄 그림</strong> 역방향 = 접합이 비어 축전기처럼 막음 · 정방향 = 접합이 메워져 저항처럼 통과</p>
-<p><strong>꼭 가져갈 것</strong> <span class="key">역방향에서는 걸어 준 전압의 대부분이 접합에 걸린다. 그래서 막 속에는 이온을 밀 전압이 남지 않는다.</span></p>
+<p><strong>왜 배우나</strong> 이온 접합 논문은 거의 <span class="key">전압이 어디에 걸리나</span>를 묻고, 네 가지 측정으로 답합니다. 각 곡선에서 무엇을 읽는지 알면 어느 논문이든 따라갈 수 있습니다.</p>
+<p><strong>한 줄 그림</strong> reverse bias = 접합이 비어 capacitor처럼 막음 · forward bias = 접합이 메워져 저항처럼 통과</p>
+<p><strong>꼭 가져갈 것</strong> <span class="key">reverse bias에서는 걸어 준 전압의 대부분이 접합에 걸린다. 그래서 막 속에는 이온을 밀 전압이 남지 않는다.</span></p>
 </div>
+<section id="drop" class="level2">
+<h2 class="anchored" data-anchor-id="drop">"전압이 걸린다"는 말의 뜻</h2>
+<p><strong>왜 먼저 보나.</strong> "전압이 접합에 걸린다", "전극 앞에서 떨어진다"는 말이 거의 모든 논문에 나옵니다. 이 말이 흐리면 정류의 설명도 흐려집니다.</p>
+<p><strong>전위차(전압)</strong>는 전하 1 C을 한 곳에서 다른 곳으로 옮길 때 달라지는 에너지입니다(1 V = 1 J/C). 두 곳의 전위가 다르면 그 사이에 전압이 걸려 있다고 합니다. 영어로는 그곳에서 <strong>potential drop</strong>이 일어난다고 씁니다.</p>
+<p>★ <span class="key">한 전극에서 반대쪽 전극까지 가며 생긴 potential drop을 모두 더하면 걸어 준 전압이 됩니다.</span> 1 V를 걸었는데 접합에서 0.9 V가 떨어지면 나머지에는 0.1 V만 남습니다. "전압이 어디에 걸리나"는 이 몫을 묻는 말입니다.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/drop.webp" width="1684" height="532" loading="lazy" alt="첫째는 전류가 흐르는 capacitor로 전해질 안에서 전위가 비스듬히 준다. 둘째는 다 충전된 capacitor로 두 전극 앞에서만 전위가 떨어진다. 셋째는 reverse bias의 접합으로 전위가 거의 접합에서만 떨어진다." class="figure-img">
+<figcaption><b>그림 1. potential drop이 생기는 세 자리.</b> 굵은 선이 위치에 따른 전위이고, 왼쪽 끝과 오른쪽 끝의 차이가 걸어 준 전압이다. 앞의 둘은 보통의 supercapacitor, 셋째는 이온 접합이다.</figcaption>
+</figure>
+<section id="ir-drop" class="level3">
+<h3 class="anchored" data-anchor-id="ir-drop">IR drop과 무엇이 다른가</h3>
+<p>IR drop도 potential drop의 한 종류입니다. 생기는 까닭과 사라지는 때가 다릅니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>IR drop</th>
+<th>전하가 갈라진 층의 potential drop</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>어디서</td>
+<td>저항이 있는 곳. 막 속</td>
+<td>전극 앞의 EDL, 접합의 IDL</td>
+</tr>
+<tr class="even">
+<td>왜</td>
+<td>이온을 저항 속으로 밀어 움직이는 데 쓰인다. 크기는 전류 × 저항</td>
+<td>양전하와 음전하가 갈라져 마주 보고 있다</td>
+</tr>
+<tr class="odd">
+<td>전류가 멎으면</td>
+<td><span class="key">사라진다</span></td>
+<td><span class="key">남는다</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bulk" class="level3">
+<h3 class="anchored" data-anchor-id="bulk">왜 p층이나 n층의 안쪽에는 거의 안 걸리나</h3>
+<p>층의 안쪽(bulk, 벌크)에는 움직이는 이온이 많습니다. 아주 약한 전기장으로도 전류가 충분히 흐릅니다. conductivity가 2 S/m인 하이드로젤에 1 mA/cm²가 흐를 때 필요한 전압은 두께 1 mm에 5 mV뿐입니다 <span class="tag tag-interp">계산</span>. 전류가 멎으면 그마저 0이 됩니다.</p>
+<p><strong>늘 무시해도 되는 것은 아닙니다.</strong> Ionoelastomer는 conductivity가 천 배쯤 낮습니다. forward bias로 큰 전류가 흐르면 안쪽의 IR drop도 커집니다 <span class="tag tag-interp">해석</span>.</p>
+</section>
+</section>
 <section id="rectify" class="level2">
 <h2 class="anchored" data-anchor-id="rectify">정류: 전압의 방향에 따라 달라지는 접합</h2>
 <figure class="rv-fig jx-img figure">
-<img src="../assets/junctions/bias.webp" width="1681" height="621" loading="lazy" alt="왼쪽은 p층 전극이 전원의 − 극인 역방향으로 접합의 빈 층이 넓어지고 전위가 접합에서 크게 변한다. 오른쪽은 p층 전극이 + 극인 정방향으로 이온이 접합에 모이고 전위가 막 속과 전극 앞으로 나뉜다." class="figure-img">
-<figcaption><b>그림 1. 역방향과 정방향.</b> 바깥의 ⊕와 ⊖는 전극에 연결한 <strong>전원의 극</strong>이다. 층 안에 고정된 전하의 부호와는 다른 것이다. 아래는 위치에 따른 전위다. 그림의 “벌크”는 접합과 전극에서 떨어진 막 속을 말한다.</figcaption>
+<img src="../assets/junctions/bias.webp" width="1683" height="760" loading="lazy" alt="왼쪽은 p층 전극이 전원의 − 극인 reverse bias로 접합의 빈 층이 넓어지고 전위가 접합에서 크게 변한다. 오른쪽은 p층 전극이 + 극인 forward bias로 이온이 접합에 모이고 전위가 막 속과 전극 앞으로 나뉜다." class="figure-img">
+<figcaption><b>그림 2. reverse bias와 forward bias.</b> 바깥의 ⊕와 ⊖는 전극에 연결한 <strong>전원의 극</strong>이다. 층 안에 있는 fixed charge의 부호와는 다른 것이다. 아래는 위치에 따른 전위다. 그림의 “벌크”는 접합과 전극에서 떨어진 막 속을 말한다.</figcaption>
 </figure>
 <ul>
-<li><strong>역방향(reverse bias)</strong>: p층의 전극이 전원의 − 극입니다. 양이온은 − 극으로, 음이온은 + 극으로 끌려가 <span class="key">두 이온이 모두 접합에서 멀어집니다.</span> 빈 층이 넓어집니다.</li>
-<li><strong>정방향(forward bias)</strong>: p층의 전극이 + 극입니다. 두 이온이 모두 접합으로 몰려와 빈 층을 메웁니다.</li>
+<li><strong>reverse bias</strong>(역방향): p층의 전극이 전원의 − 극입니다. 양이온은 − 극으로, 음이온은 + 극으로 끌려가 <span class="key">두 이온이 모두 접합에서 멀어집니다.</span> 빈 층이 넓어집니다.</li>
+<li><strong>forward bias</strong>(정방향): p층의 전극이 + 극입니다. 두 이온이 모두 접합으로 몰려와 빈 층을 메웁니다.</li>
 </ul>
-<p><strong>역방향에서 왜 전위가 접합에서만 크게 변하나.</strong> 막 속에는 움직이는 이온이 많습니다. 조금만 전기장이 생겨도 이온이 움직여 곧 지웁니다. 빈 층에는 전기장을 지울 이온이 없습니다. 그래서 전기장이 그대로 남고 전위는 그곳에서만 변합니다.</p>
-<p><strong>왜 전류가 곧 멈추나.</strong> 빈 층은 두께가 수 nm인 축전기와 같습니다. 용량이 작아 조금만 채워져도 걸어 준 전압을 다 떠맡습니다. 그 뒤로는 막 속에 이온을 밀어 줄 전압이 남지 않습니다.</p>
-<p><strong>정방향에서는</strong> 접합이 저항처럼 이온을 통과시키고, 이온은 용량이 훨씬 큰 전극까지 가서 쌓입니다. 그래서 전류가 크고 오래 흐릅니다.</p>
-<p>여기까지는 거의 모든 논문이 같습니다. <span class="key">역방향에서 이온을 막는 것이 정확히 무엇인지에서 설명이 갈립니다.</span> 그 비교가 <a href="../junctions/mechanisms.html">왜 정류하나</a>의 내용입니다.</p>
+<p><strong>reverse bias에서 왜 전위가 접합에서만 크게 변하나.</strong> 막 속에는 움직이는 이온이 많습니다. 조금만 전기장이 생겨도 이온이 움직여 곧 지웁니다. 빈 층에는 전기장을 지울 이온이 없습니다. 그래서 전기장이 그대로 남고 전위는 그곳에서만 변합니다.</p>
+<p><strong>왜 전류가 곧 멈추나.</strong> 빈 층은 두께가 수 nm인 capacitor와 같습니다. capacitance가 작아 조금만 채워져도 걸어 준 전압을 다 떠맡습니다. 그 뒤로는 막 속에 이온을 밀어 줄 전압이 남지 않습니다.</p>
+<p><strong>forward bias에서는</strong> 접합이 저항처럼 이온을 통과시키고, 이온은 capacitance가 훨씬 큰 전극까지 가서 쌓입니다. 그래서 전류가 크고 오래 흐릅니다.</p>
+<p>여기까지는 거의 모든 논문이 같습니다. <span class="key">reverse bias에서 이온을 막는 것이 정확히 무엇인지에서 설명이 갈립니다.</span> 그 비교가 <a href="../junctions/mechanisms.html">왜 정류하나</a>의 내용입니다.</p>
 </section>
 <section id="divider" class="level2">
-<h2 class="anchored" data-anchor-id="divider">역방향 전압은 왜 거의 전부 접합에 걸리나</h2>
-<p>역방향의 소자를 전극 | 접합 | 전극이라는 축전기 셋이 막의 저항 R과 한 줄로 이어진 회로로 봅니다.</p>
+<h2 class="anchored" data-anchor-id="divider">reverse bias 전압은 왜 거의 전부 접합에 걸리나</h2>
+<p>reverse bias의 소자를 전극 | 접합 | 전극이라는 capacitor 셋이 막의 저항 R과 한 줄로 이어진 회로로 봅니다.</p>
 <div class="jx-eq">
 <p><span class="math display">\[\frac{V_{\text{junction}}}{V_{\text{total}}}=\frac{1/C_{IDL}}{1/C_{IDL}+1/C_{EDL,p}+1/C_{EDL,n}}\approx0.99\]</span></p>
 </div>
@@ -411,12 +492,12 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>C<sub>IDL</sub></td>
-<td>접합(이온이 빠진 층)의 넓이당 용량</td>
+<td>접합(이온이 빠진 층)의 넓이당 capacitance</td>
 <td>0.7 µF/cm² <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a></td>
 </tr>
 <tr class="even">
 <td>C<sub>EDL</sub></td>
-<td>전극과 고분자 사이 전기이중층의 넓이당 용량</td>
+<td>전극과 고분자 사이 전기이중층의 넓이당 capacitance</td>
 <td>약 100 µF/cm² <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>. 넓은 탄소 나노튜브 전극이라 크다</td>
 </tr>
 </tbody>
@@ -424,13 +505,13 @@ window.Quarto = {
 <div class="jx-derive">
 <p><strong>유도</strong></p>
 <ol type="1">
-<li><strong>한 줄로 이은 축전기에는 같은 전하 Q가 쌓입니다.</strong> 전압은 V = Q/C이므로 <span class="key">용량이 작을수록 전압을 많이 떠맡습니다.</span> <span class="math display">\[V_i=\frac{Q}{C_i}\]</span></li>
+<li><strong>한 줄로 이은 capacitor에는 같은 전하 Q가 쌓입니다.</strong> 전압은 V = Q/C이므로 <span class="key">capacitance가 작을수록 전압을 많이 떠맡습니다.</span> <span class="math display">\[V_i=\frac{Q}{C_i}\]</span></li>
 <li><strong>전체 전압은 셋의 합입니다.</strong> 접합의 몫을 전체로 나누면 Q가 지워져 위의 식이 됩니다. 값을 넣습니다. <span class="math display">\[\frac{1/0.7}{1/0.7+1/100+1/100}=\frac{1.429}{1.449}=0.99\]</span></li>
-<li><strong>"전류가 곧 멈춘다"를 식으로 씁니다.</strong> 축전기는 채워지는 동안만 전류가 흐릅니다. 저항 R과 이어진 축전기에 전압 V를 걸면 전류는 지수로 줄어듭니다. <span class="math display">\[V=IR+\frac QC,\quad I=\frac{dQ}{dt}\quad\Longrightarrow\quad I(t)=\frac VR\,e^{-t/\tau},\qquad\tau=RC\]</span></li>
+<li><strong>"전류가 곧 멈춘다"를 식으로 씁니다.</strong> capacitor는 채워지는 동안만 전류가 흐릅니다. 저항 R과 이어진 capacitor에 전압 V를 걸면 전류는 지수로 줄어듭니다. <span class="math display">\[V=IR+\frac QC,\quad I=\frac{dQ}{dt}\quad\Longrightarrow\quad I(t)=\frac VR\,e^{-t/\tau},\qquad\tau=RC\]</span></li>
 </ol>
 </div>
-<p><strong>실제 값.</strong> <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>에서 같은 소자의 전류가 줄어드는 시간상수 τ는 +0.35 V에서 71초, −0.35 V에서 0.32초였습니다 <span class="tag tag-fact">논문</span>. 정방향에서는 용량이 큰 전극까지 채우고, 역방향에서는 용량이 작은 접합만 채우고 끝나기 때문입니다 <span class="tag tag-interp">해석</span>.</p>
-<p><strong>조심할 것.</strong> 전극에서 산화·환원이 일어나지 않는 낮은 전압의 이야기입니다. 하이드로젤처럼 전극 반응으로 전류가 계속 흐르면 축전기 대신 저항으로 따집니다. 넓이당 저항은 아래처럼 위치마다 더한 값이고, 이온이 가장 적은 층에서 가장 큽니다. 그래서 이때도 전압은 접합에 몰립니다. u는 이동도입니다.</p>
+<p><strong>실제 값.</strong> <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>에서 같은 소자의 전류가 줄어드는 시간상수 τ는 +0.35 V에서 71초, −0.35 V에서 0.32초였습니다 <span class="tag tag-fact">논문</span>. forward bias에서는 capacitance가 큰 전극까지 채우고, reverse bias에서는 capacitance가 작은 접합만 채우고 끝나기 때문입니다 <span class="tag tag-interp">해석</span>.</p>
+<p><strong>조심할 것.</strong> 전극에서 산화·환원이 일어나지 않는 낮은 전압의 이야기입니다. 하이드로젤처럼 전극 반응으로 전류가 계속 흐르면 capacitor 대신 저항으로 따집니다. 넓이당 저항은 아래처럼 위치마다 더한 값이고, 이온이 가장 적은 층에서 가장 큽니다. 그래서 이때도 전압은 접합에 몰립니다. u는 mobility입니다.</p>
 <p><span class="math display">\[R_{\text{layer}}=\int\frac{dx}{q\,u\,(c_++c_-)}\]</span></p>
 </section>
 <section id="ratio" class="level2">
@@ -438,49 +519,49 @@ window.Quarto = {
 <div class="jx-eq">
 <p><span class="math display">\[RR(V)=\left|\frac{I(+V)}{I(-V)}\right|\qquad\text{or}\qquad RR_Q(V)=\left|\frac{Q(+V)}{Q(-V)}\right|\]</span></p>
 </div>
-<p>I(+V)는 정방향으로 V를 걸었을 때의 전류, I(−V)는 같은 크기를 역방향으로 걸었을 때의 전류입니다. Q는 그 전압에서 흘러간 전하, 곧 전류를 시간으로 더한 값입니다.</p>
+<p>I(+V)는 forward bias로 V를 걸었을 때의 전류, I(−V)는 같은 크기를 reverse bias로 걸었을 때의 전류입니다. Q는 그 전압에서 흘러간 전하, 곧 전류를 시간으로 더한 값입니다.</p>
 <p><a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>의 ES/AT 접합은 +0.35 V에서 33 µC/cm², −0.35 V에서 0.7 µC/cm²가 흘렀습니다. 전하로 센 정류비는 33 ÷ 0.7 ≈ 47입니다 <span class="tag tag-interp">계산</span>.</p>
-<p><span class="key">정류비는 재료의 상수가 아닙니다.</span> 이온이 느리므로 전압의 크기, 훑는 속도, 전류를 읽는 시각에 따라 값이 달라집니다. 이 셋을 적지 않은 정류비끼리는 비교할 수 없습니다. 논문마다 어떻게 다른지는 <a href="../junctions/mechanisms.html#ratio">왜 정류하나</a>에 표로 모았습니다.</p>
+<p><span class="key">정류비는 재료의 상수가 아닙니다.</span> 이온이 느리므로 전압의 크기, scan rate, 전류를 읽는 시각에 따라 값이 달라집니다. 이 셋을 적지 않은 정류비끼리는 비교할 수 없습니다. 논문마다 어떻게 다른지는 <a href="../junctions/mechanisms.html#ratio">왜 정류하나</a>에 표로 모았습니다.</p>
 </section>
 <section id="iv" class="level2">
 <h2 class="anchored" data-anchor-id="iv">I–V 곡선</h2>
 <figure class="rv-fig figure">
 <!-- JX:ivocv -->
-<svg class="rv-svg" viewbox="0 0 720 344" role="img" aria-label="왼쪽은 정방향에서만 전류가 크고 올릴 때와 내릴 때가 벌어진 I–V 곡선. 오른쪽은 전극과 p층, p층과 n층, n층과 전극 세 계면에서 전위가 계단처럼 뛰고 그 합이 OCV로 읽히는 그림."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">전류를 재는 곡선과, 전류 없이 읽는 전압</text><rect x="16.0" y="44.0" width="338.0" height="262.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="32.0" y="70.0" font-size="14" fill="#1d1d1f" font-weight="800">I–V 곡선</text><line x1="44.0" y1="226.0" x2="318.0" y2="226.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="178.0" y1="88.0" x2="178.0" y2="262.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><polyline points="60.0,231.0 65.9,230.8 71.8,230.5 77.7,230.2 83.6,230.0 89.5,229.8 95.4,229.5 101.3,229.2 107.2,229.0 113.1,228.8 119.0,228.5 124.9,228.2 130.8,228.0 136.7,227.8 142.6,227.5 148.5,227.2 154.4,227.0 160.3,226.8 166.2,226.5 172.1,226.2 178.0,226.0 183.9,226.0 189.8,226.0 195.7,225.9 201.6,225.5 207.5,224.7 213.4,223.3 219.3,221.3 225.2,218.8 231.1,215.7 237.0,212.0 242.9,207.6 248.8,202.5 254.7,196.8 260.6,190.4 266.5,183.3 272.4,175.5 278.3,167.0 284.2,157.7 290.1,147.7 296.0,136.9" fill="none" stroke="#2b59c3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="60.0,241.0 65.9,241.0 71.8,241.0 77.7,241.0 83.6,241.0 89.5,241.0 95.4,241.0 101.3,240.9 107.2,240.9 113.1,240.8 119.0,240.8 124.9,240.6 130.8,240.5 136.7,240.2 142.6,239.8 148.5,239.1 154.4,238.2 160.3,236.7 166.2,234.5 172.1,231.1 178.0,226.0 183.9,225.4 189.8,224.0 195.7,222.0 201.6,219.3 207.5,216.1 213.4,212.4 219.3,208.2 225.2,203.5 231.1,198.3 237.0,192.7 242.9,186.7 248.8,180.2 254.7,173.3 260.6,166.0 266.5,158.3 272.4,150.2 278.3,141.7 284.2,132.9 290.1,123.6 296.0,114.0" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"></polyline><text x="170.0" y="100.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="end">전류</text><text x="318.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="end">전압</text><text x="286.0" y="122.0" font-size="12.5" fill="#2b59c3" font-weight="700" text-anchor="end">정방향</text><text x="60.0" y="204.0" font-size="12.5" fill="#5f6368" font-weight="700">역방향: 막힘</text><line x1="44.0" y1="284.0" x2="66.0" y2="284.0" stroke="#2b59c3" stroke-width="2.6" stroke-linecap="round"></line><text x="72.0" y="288.5" font-size="12.5" fill="#2b2f36">올릴 때</text><line x1="136.0" y1="284.0" x2="158.0" y2="284.0" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 3"></line><text x="164.0" y="288.5" font-size="12.5" fill="#2b2f36">내릴 때. 벌어진 폭이 이력</text><rect x="366.0" y="44.0" width="338.0" height="262.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="382.0" y="70.0" font-size="14" fill="#1d1d1f" font-weight="800">개방 회로 전압 (OCV)</text><rect x="400.0" y="90.0" width="20.0" height="40.0" rx="0" fill="#59636f"></rect><rect x="420.0" y="90.0" width="115.0" height="40.0" rx="0" fill="#e4eefd"></rect><text x="477.5" y="115.0" font-size="12.5" fill="#2f6bd6" font-weight="700" text-anchor="middle">p층</text><rect x="535.0" y="90.0" width="115.0" height="40.0" rx="0" fill="#fdeae2"></rect><text x="592.5" y="115.0" font-size="12.5" fill="#d9522f" font-weight="700" text-anchor="middle">n층</text><rect x="650.0" y="90.0" width="20.0" height="40.0" rx="0" fill="#59636f"></rect><polyline points="400.0,238.0 418.0,238.0 424.0,252.0 522.0,252.0 548.0,192.0 646.0,192.0 652.0,208.0 670.0,208.0" fill="none" stroke="#0e8a83" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="400.0" y="160.0" font-size="12.5" fill="#5f6368" font-weight="700">전위</text><text x="405.0" y="280.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="start">전극 | p층</text><text x="535.0" y="172.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="middle">접합 V<tspan baseline-shift="sub" font-size="72%">j</tspan></text><text x="649.0" y="176.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">n층 | 전극</text><line x1="421.0" y1="134.0" x2="421.0" y2="266.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="535.0" y1="134.0" x2="535.0" y2="158.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="649.0" y1="134.0" x2="649.0" y2="160.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="420.0" y1="238.0" x2="696.0" y2="238.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="670.0" y1="208.0" x2="696.0" y2="208.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="688.0" y1="238.0" x2="688.0" y2="216.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><path d="M691.9,216.0 L688.0,209.0 L684.1,216.0 Z" fill="#1d1d1f"></path><text x="696.0" y="256.0" font-size="12.5" fill="#1d1d1f" font-weight="800" text-anchor="end">OCV</text><text x="16.0" y="332.0" font-size="12.5" fill="#5f6368">모양만 보인 개념도 · 계단의 높이와 방향은 전극과 재료에 따라 달라진다</text></svg>
+<svg class="rv-svg" viewbox="0 0 720 344" role="img" aria-label="왼쪽은 forward bias에서만 전류가 크고 올릴 때와 내릴 때가 벌어진 I–V 곡선. 오른쪽은 전극과 p층, p층과 n층, n층과 전극 세 계면에서 전위가 계단처럼 뛰고 그 합이 OCV로 읽히는 그림."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">전류를 재는 곡선과, 전류 없이 읽는 전압</text><rect x="16.0" y="44.0" width="338.0" height="262.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="32.0" y="70.0" font-size="14" fill="#1d1d1f" font-weight="800">I–V 곡선</text><line x1="44.0" y1="226.0" x2="318.0" y2="226.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><line x1="178.0" y1="88.0" x2="178.0" y2="262.0" stroke="#5f6368" stroke-width="1.2" stroke-linecap="round"></line><polyline points="60.0,231.0 65.9,230.8 71.8,230.5 77.7,230.2 83.6,230.0 89.5,229.8 95.4,229.5 101.3,229.2 107.2,229.0 113.1,228.8 119.0,228.5 124.9,228.2 130.8,228.0 136.7,227.8 142.6,227.5 148.5,227.2 154.4,227.0 160.3,226.8 166.2,226.5 172.1,226.2 178.0,226.0 183.9,226.0 189.8,226.0 195.7,225.9 201.6,225.5 207.5,224.7 213.4,223.3 219.3,221.3 225.2,218.8 231.1,215.7 237.0,212.0 242.9,207.6 248.8,202.5 254.7,196.8 260.6,190.4 266.5,183.3 272.4,175.5 278.3,167.0 284.2,157.7 290.1,147.7 296.0,136.9" fill="none" stroke="#2b59c3" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"></polyline><polyline points="60.0,241.0 65.9,241.0 71.8,241.0 77.7,241.0 83.6,241.0 89.5,241.0 95.4,241.0 101.3,240.9 107.2,240.9 113.1,240.8 119.0,240.8 124.9,240.6 130.8,240.5 136.7,240.2 142.6,239.8 148.5,239.1 154.4,238.2 160.3,236.7 166.2,234.5 172.1,231.1 178.0,226.0 183.9,225.4 189.8,224.0 195.7,222.0 201.6,219.3 207.5,216.1 213.4,212.4 219.3,208.2 225.2,203.5 231.1,198.3 237.0,192.7 242.9,186.7 248.8,180.2 254.7,173.3 260.6,166.0 266.5,158.3 272.4,150.2 278.3,141.7 284.2,132.9 290.1,123.6 296.0,114.0" fill="none" stroke="#2b59c3" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 3"></polyline><text x="170.0" y="100.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="end">전류</text><text x="318.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="end">전압</text><text x="286.0" y="122.0" font-size="12.5" fill="#2b59c3" font-weight="700" text-anchor="end">forward bias</text><text x="60.0" y="204.0" font-size="12.5" fill="#5f6368" font-weight="700">reverse bias: 막힘</text><line x1="44.0" y1="284.0" x2="66.0" y2="284.0" stroke="#2b59c3" stroke-width="2.6" stroke-linecap="round"></line><text x="72.0" y="288.5" font-size="12.5" fill="#2b2f36">올릴 때</text><line x1="136.0" y1="284.0" x2="158.0" y2="284.0" stroke="#2b59c3" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 3"></line><text x="164.0" y="288.5" font-size="12.5" fill="#2b2f36">내릴 때. 벌어진 폭이 hysteresis</text><rect x="366.0" y="44.0" width="338.0" height="262.0" rx="12" fill="#fff" stroke="#d9dde3" stroke-width="1.2"></rect><text x="382.0" y="70.0" font-size="14" fill="#1d1d1f" font-weight="800">개방 회로 전압 (OCV)</text><rect x="400.0" y="90.0" width="20.0" height="40.0" rx="0" fill="#59636f"></rect><rect x="420.0" y="90.0" width="115.0" height="40.0" rx="0" fill="#e4eefd"></rect><text x="477.5" y="115.0" font-size="12.5" fill="#2f6bd6" font-weight="700" text-anchor="middle">p층</text><rect x="535.0" y="90.0" width="115.0" height="40.0" rx="0" fill="#fdeae2"></rect><text x="592.5" y="115.0" font-size="12.5" fill="#d9522f" font-weight="700" text-anchor="middle">n층</text><rect x="650.0" y="90.0" width="20.0" height="40.0" rx="0" fill="#59636f"></rect><polyline points="400.0,238.0 418.0,238.0 424.0,252.0 522.0,252.0 548.0,192.0 646.0,192.0 652.0,208.0 670.0,208.0" fill="none" stroke="#0e8a83" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"></polyline><text x="400.0" y="160.0" font-size="12.5" fill="#5f6368" font-weight="700">전위</text><text x="405.0" y="280.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="start">전극 | p층</text><text x="535.0" y="172.0" font-size="12.5" fill="#a86a12" font-weight="700" text-anchor="middle">접합 V<tspan baseline-shift="sub" font-size="72%">j</tspan></text><text x="649.0" y="176.0" font-size="12.5" fill="#5f6368" font-weight="700" text-anchor="middle">n층 | 전극</text><line x1="421.0" y1="134.0" x2="421.0" y2="266.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="535.0" y1="134.0" x2="535.0" y2="158.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="649.0" y1="134.0" x2="649.0" y2="160.0" stroke="#d9dde3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="420.0" y1="238.0" x2="696.0" y2="238.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="670.0" y1="208.0" x2="696.0" y2="208.0" stroke="#5f6368" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3 3"></line><line x1="688.0" y1="238.0" x2="688.0" y2="216.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"></line><path d="M691.9,216.0 L688.0,209.0 L684.1,216.0 Z" fill="#1d1d1f"></path><text x="696.0" y="256.0" font-size="12.5" fill="#1d1d1f" font-weight="800" text-anchor="end">OCV</text><text x="16.0" y="332.0" font-size="12.5" fill="#5f6368">모양만 보인 개념도 · 계단의 높이와 방향은 전극과 재료에 따라 달라진다</text></svg>
 <!-- /JX:ivocv -->
-<figcaption><b>그림 2. I–V 곡선과 OCV.</b> 왼쪽은 전압을 훑으며 전류를 재는 곡선, 오른쪽은 전류 없이 전압만 읽는 값이다.</figcaption>
+<figcaption><b>그림 3. I–V 곡선과 OCV.</b> 왼쪽은 전압을 훑으며 전류를 재는 곡선, 오른쪽은 전류 없이 전압만 읽는 값이다.</figcaption>
 </figure>
 <ul>
 <li><strong>어떻게 재나.</strong> 전압을 일정한 속도로 올렸다 내리며 전류를 잽니다. <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>는 1 mV/s로 −1 V에서 +1 V까지 훑었습니다.</li>
-<li><strong>무엇을 읽나.</strong> 오른쪽(정방향)만 솟으면 정류입니다. +1 V와 −1 V의 전류의 비가 정류비입니다.</li>
-<li><strong>왜 두 갈래로 벌어지나.</strong> 이온이 느려 전압을 바로 따라오지 못합니다. 올릴 때와 내릴 때가 벌어진 것을 <strong>이력(hysteresis)</strong>이라 합니다.</li>
+<li><strong>무엇을 읽나.</strong> 오른쪽(forward bias)만 솟으면 정류입니다. +1 V와 −1 V의 전류의 비가 정류비입니다.</li>
+<li><strong>왜 두 갈래로 벌어지나.</strong> 이온이 느려 전압을 바로 따라오지 못합니다. 올릴 때와 내릴 때가 벌어진 것을 <strong>hysteresis</strong>라 합니다.</li>
 </ul>
 </section>
 <section id="qv" class="level2">
 <h2 class="anchored" data-anchor-id="qv">Q–V 곡선</h2>
 <figure class="rv-fig jx-img jx-narrow figure">
-<img src="../assets/junctions/qv.webp" width="918" height="516" loading="lazy" alt="같은 층끼리 붙인 ES/ES와 AT/AT는 원점을 지나는 직선이고, ES/AT 접합은 음전압에서 거의 0이다가 약 0.2 V에서 꺾여 오르는 그래프." class="figure-img">
-<figcaption><b>그림 3. 흘러간 전하와 전압.</b> 점은 평균, 세로선은 표준편차다. <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>가 공개한 원자료로 다시 그렸다.</figcaption>
+<img src="../assets/junctions/qv.webp" width="871" height="499" loading="lazy" alt="같은 층끼리 붙인 ES/ES와 AT/AT는 원점을 지나는 직선이고, ES/AT 접합은 음전압에서 거의 0이다가 약 0.2 V에서 꺾여 오르는 그래프." class="figure-img">
+<figcaption><b>그림 4. 흘러간 전하와 전압.</b> 점은 평균, 세로선은 표준편차다. <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>가 공개한 원자료로 다시 그렸다.</figcaption>
 </figure>
 <ul>
-<li><strong>무엇인가.</strong> 그 전압까지 채우는 데 흘러간 전하의 총량입니다. 기울기 dQ/dV가 용량입니다.</li>
+<li><strong>무엇인가.</strong> 그 전압까지 채우는 데 흘러간 전하의 총량입니다. 기울기 dQ/dV가 capacitance입니다.</li>
 <li><strong>어떻게 재나.</strong> 전압을 계단처럼 걸고 전류가 멎을 때까지 기록합니다. 전류를 시간으로 적분한 Q = ∫ I dt가 점 하나입니다. 전압을 바꿔 되풀이합니다.</li>
-<li><strong>무엇을 읽나.</strong> 같은 필름끼리 붙인 ES/ES와 AT/AT는 직선입니다. 전극의 이중층만 채워지기 때문입니다. ES/AT는 음전압에서 거의 0입니다. 용량이 작은 접합이 막습니다. 0.2 V 근처를 넘으면 전극까지 채워집니다. 저자들은 이 꺾임을 접합 전위로 읽었습니다 <span class="tag tag-fact">논문</span>.</li>
+<li><strong>무엇을 읽나.</strong> 같은 필름끼리 붙인 ES/ES와 AT/AT는 직선입니다. 전극의 이중층만 채워지기 때문입니다. ES/AT는 음전압에서 거의 0입니다. capacitance가 작은 접합이 막습니다. 0.2 V 근처를 넘으면 전극까지 채워집니다. 저자들은 이 꺾임을 built-in potential로 읽었습니다 <span class="tag tag-fact">논문</span>.</li>
 </ul>
 </section>
 <section id="eis" class="level2">
-<h2 class="anchored" data-anchor-id="eis">임피던스: 저항과 축전기는 교류에 다르게 답한다</h2>
+<h2 class="anchored" data-anchor-id="eis">임피던스: 저항과 capacitor는 교류에 다르게 답한다</h2>
 <figure class="rv-fig jx-img jx-narrow figure">
-<img src="../assets/junctions/phase.webp" width="918" height="486" loading="lazy" alt="0.1 Hz에서 1 MHz까지의 위상각 곡선. 저주파에서 역방향은 −68도 근처, 정방향 전압을 올릴수록 0도에 가까워진다. 가운데 주파수는 모두 0도 근처의 막 저항이다." class="figure-img">
-<figcaption><b>그림 4. 주파수에 따른 위상각.</b> ES/AT 접합에 직류 전압을 걸고 쟀다. 이 그림은 위쪽이 −90°다. 논문마다 위아래가 다르므로 축을 먼저 본다. <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>가 공개한 원자료로 다시 그렸다.</figcaption>
+<img src="../assets/junctions/phase.webp" width="819" height="462" loading="lazy" alt="0.1 Hz에서 1 MHz까지의 phase angle 곡선. 저주파에서 reverse bias는 −68도 근처, forward bias 전압을 올릴수록 0도에 가까워진다. 가운데 주파수는 모두 0도 근처의 막 저항이다." class="figure-img">
+<figcaption><b>그림 5. 주파수에 따른 phase angle.</b> ES/AT 접합에 직류 전압을 걸고 쟀다. 이 그림은 위쪽이 −90°다. 논문마다 위아래가 다르므로 축을 먼저 본다. <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>가 공개한 원자료로 다시 그렸다.</figcaption>
 </figure>
 <ul>
 <li><strong>어떻게 재나.</strong> 직류 전압 위에 작은 교류(40 mV)를 얹고, 주파수를 1 MHz에서 0.1 Hz까지 바꾸며 전류의 크기와 시간 차이를 잽니다.</li>
-<li><strong>위상각은 무엇인가.</strong> <span class="key">0°면 저항, −90°면 이상적인 축전기입니다.</span></li>
+<li><strong>phase angle은 무엇인가.</strong> <span class="key">0°면 저항, −90°면 이상적인 capacitor입니다.</span></li>
 <li><strong>왜 낮은 주파수를 보나.</strong> 주파수가 높으면 이온이 접합까지 갈 시간이 없어 막 속만 보입니다. 낮으면 이온이 접합에 쌓여 접합이 드러납니다.</li>
-<li><strong>무엇을 읽나.</strong> 0.1 Hz에서 −0.35 V의 위상각은 −68°로 축전기 쪽입니다. 정방향으로 올리면 +0.2 V에서 −24°, +0.5 V에서 −2°가 됩니다. 접합이 열려 저항이 된 것입니다.</li>
+<li><strong>무엇을 읽나.</strong> 0.1 Hz에서 −0.35 V의 phase angle은 −68°로 capacitor 쪽입니다. forward bias로 올리면 +0.2 V에서 −24°, +0.5 V에서 −2°가 됩니다. 접합이 열려 저항이 된 것입니다.</li>
 </ul>
-<p>왜 저항은 0°이고 축전기는 −90°인지 식으로 봅니다.</p>
+<p>왜 저항은 0°이고 capacitor는 −90°인지 식으로 봅니다.</p>
 <div class="jx-eq">
 <p><span class="math display">\[Z_R=R,\qquad Z_C=\frac{1}{j\omega C},\qquad f_c=\frac{1}{2\pi RC}\]</span></p>
 </div>
@@ -510,17 +591,17 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td>j</td>
-<td>√−1. j를 곱하면 위상이 90° 앞선다</td>
+<td><span class="math inline">\(\sqrt{-1}\)</span>. j를 곱하면 위상이 90° 앞선다</td>
 <td>–</td>
 </tr>
 <tr class="even">
 <td>θ</td>
-<td>위상각. 복소수 Z가 가리키는 방향</td>
+<td>phase angle. 복소수 Z가 가리키는 방향</td>
 <td>°</td>
 </tr>
 <tr class="odd">
 <td>f<sub>c</sub></td>
-<td>저항에서 축전기로 넘어가는 주파수</td>
+<td>저항에서 capacitor로 넘어가는 주파수</td>
 <td>Hz</td>
 </tr>
 </tbody>
@@ -530,13 +611,13 @@ window.Quarto = {
 <ol type="1">
 <li><strong>작은 교류 전압을 겁니다.</strong> <span class="math display">\[V(t)=V_0\,e^{j\omega t}\]</span></li>
 <li><strong>저항의 전류는 그 순간의 전압만 따릅니다.</strong> 나누면 e<sup>jωt</sup>가 지워져 ω가 남지 않습니다. <span class="key">"저항은 주파수와 무관하다"가 이 뜻입니다.</span> 초당 몇 번을 흔들든 같은 값이 나옵니다. <span class="math display">\[I=\frac VR\quad\Longrightarrow\quad Z_R=\frac VI=R,\qquad\theta=0^\circ\]</span></li>
-<li><strong>축전기의 전류는 전하가 변하는 속도입니다.</strong> 미분하면 jω가 나옵니다. 느리게 흔들면 변화가 느려 전류가 거의 없고 임피던스가 커집니다. <span class="math display">\[I=\frac{dQ}{dt}=C\frac{dV}{dt}=j\omega C\,V\quad\Longrightarrow\quad Z_C=\frac{1}{j\omega C}=-\frac{j}{\omega C},\qquad\theta=-90^\circ\]</span></li>
-<li><strong>역방향의 소자는 막의 저항 R과 접합의 축전기 C가 한 줄로 이어집니다.</strong> 주파수를 낮출수록 둘째 항이 커져 θ가 −90°로 갑니다. 두 항의 크기가 같은 곳이 f<sub>c</sub>이고, 그때 θ는 −45°입니다. <span class="math display">\[Z=R+\frac{1}{j\omega C},\qquad\tan\theta=-\frac{1}{\omega RC}\]</span></li>
-<li><strong>정방향의 소자에는 접합에 이온이 지나는 길이 생깁니다.</strong> 이 길의 저항 R<sub>I</sub>가 축전기와 나란히 있습니다. R<sub>I</sub>가 작아지면 낮은 주파수에서도 저항만 남아 θ가 0°로 돌아옵니다. <span class="math display">\[Z=R+\frac{R_I}{1+j\omega R_IC}\;\xrightarrow{\;\omega\to0\;}\;R+R_I,\qquad\theta\to0^\circ\]</span></li>
+<li><strong>capacitor의 전류는 전하가 변하는 속도입니다.</strong> 미분하면 jω가 나옵니다. 느리게 흔들면 변화가 느려 전류가 거의 없고 임피던스가 커집니다. <span class="math display">\[I=\frac{dQ}{dt}=C\frac{dV}{dt}=j\omega C\,V\quad\Longrightarrow\quad Z_C=\frac{1}{j\omega C}=-\frac{j}{\omega C},\qquad\theta=-90^\circ\]</span></li>
+<li><strong>reverse bias의 소자는 막의 저항 R과 접합의 capacitor C가 한 줄로 이어집니다.</strong> 주파수를 낮출수록 둘째 항이 커져 θ가 −90°로 갑니다. 두 항의 크기가 같은 곳이 f<sub>c</sub>이고, 그때 θ는 −45°입니다. <span class="math display">\[Z=R+\frac{1}{j\omega C},\qquad\tan\theta=-\frac{1}{\omega RC}\]</span></li>
+<li><strong>forward bias의 소자에는 접합에 이온이 지나는 길이 생깁니다.</strong> 이 길의 저항 R<sub>I</sub>가 capacitor와 나란히 있습니다. R<sub>I</sub>가 작아지면 낮은 주파수에서도 저항만 남아 θ가 0°로 돌아옵니다. <span class="math display">\[Z=R+\frac{R_I}{1+j\omega R_IC}\;\xrightarrow{\;\omega\to0\;}\;R+R_I,\qquad\theta\to0^\circ\]</span></li>
 </ol>
 </div>
-<p><strong>숫자로.</strong> R = 80 kΩ, C = 0.7 µF이면 f<sub>c</sub> ≈ 2.8 Hz입니다. 그림 4에서 0 V 곡선이 −45°를 지나는 자리와 비슷합니다 <span class="tag tag-interp">계산</span>.</p>
-<p><strong>실제 접합은 −90°까지 가지 않습니다.</strong> 고르지 않은 계면은 이상적인 축전기가 아니라서 −70° 근처에 머뭅니다. 이런 축전기를 CPE(constant phase element)라 부릅니다. 정방향 곡선이 왼쪽 끝에서 조금 올라오는 것은 접합이 아니라 전극의 이중층 때문입니다.</p>
+<p><strong>숫자로.</strong> R = 80 kΩ, C = 0.7 µF이면 f<sub>c</sub> ≈ 2.8 Hz입니다. 위의 phase angle 그래프에서 0 V 곡선이 −45°를 지나는 자리와 비슷합니다 <span class="tag tag-interp">계산</span>.</p>
+<p><strong>실제 접합은 −90°까지 가지 않습니다.</strong> 고르지 않은 계면은 이상적인 capacitor가 아니라서 −70° 근처에 머뭅니다. 이런 capacitor를 CPE(constant phase element)라 부릅니다. forward bias 곡선이 왼쪽 끝에서 조금 올라오는 것은 접합이 아니라 전극의 이중층 때문입니다.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="더 알아보기: 봉우리가 안 보여도 접합은 있을 수 있다">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -549,19 +630,19 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>접합의 저항 R<sub>I</sub>와 용량 C가 함께 만드는 봉우리는 주파수 1/(2πR<sub>I</sub>C) 근처에 나타납니다. 역방향으로 갈수록 R<sub>I</sub>가 커져 봉우리가 낮은 주파수로 옮겨 갑니다. <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a>의 보충자료에 있는 맞춤값으로 계산하면 다음과 같습니다. 용량은 CPE 값을 환산했습니다 <span class="tag tag-interp">계산</span>.</p>
+<p>접합의 저항 R<sub>I</sub>와 capacitance C가 함께 만드는 봉우리는 주파수 1/(2πR<sub>I</sub>C) 근처에 나타납니다. reverse bias로 갈수록 R<sub>I</sub>가 커져 봉우리가 낮은 주파수로 옮겨 갑니다. <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a>의 보충자료에 있는 맞춤값으로 계산하면 다음과 같습니다. capacitance는 CPE 값을 환산했습니다 <span class="tag tag-interp">계산</span>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>걸어 준 전압</th>
 <th>접합 저항</th>
-<th>접합 용량</th>
+<th>접합 capacitance</th>
 <th>봉우리의 주파수</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>+2 V (정방향)</td>
+<td>+2 V (forward bias)</td>
 <td>30.9 kΩ</td>
 <td>3.3 µF</td>
 <td>1.6 Hz</td>
@@ -573,20 +654,20 @@ window.Quarto = {
 <td>0.07 Hz</td>
 </tr>
 <tr class="odd">
-<td>−1 V (역방향)</td>
+<td>−1 V (reverse bias)</td>
 <td>153.8 kΩ</td>
 <td>298 µF</td>
 <td>0.0035 Hz</td>
 </tr>
 </tbody>
 </table>
-<p>0.1 Hz까지만 쟀다면 역방향의 봉우리는 화면 밖에 있고 꼬리만 보입니다. <span class="key">잰 주파수의 범위를 먼저 확인해야 "접합이 사라졌다"와 "범위 밖으로 나갔다"를 구별할 수 있습니다.</span></p>
+<p>0.1 Hz까지만 쟀다면 reverse bias의 봉우리는 화면 밖에 있고 꼬리만 보입니다. <span class="key">잰 주파수의 범위를 먼저 확인해야 "접합이 사라졌다"와 "범위 밖으로 나갔다"를 구별할 수 있습니다.</span></p>
 </div>
 </div>
 </div>
 </section>
 <section id="ocv" class="level2">
-<h2 class="anchored" data-anchor-id="ocv">개방 회로 전압(OCV): 접합 전위가 아니다</h2>
+<h2 class="anchored" data-anchor-id="ocv">개방 회로 전압(OCV): built-in potential이 아니다</h2>
 <p><strong>어떻게 재나.</strong> 아무 전압도 걸지 않고 두 전극 사이의 전압만 읽습니다. 전류가 거의 흐르지 않도록 입력 저항이 큰 전압계를 씁니다.</p>
 <div class="jx-eq">
 <p><span class="math display">\[OCV=\underbrace{\Delta\phi_{\text{electrode}|p}}_{\text{left electrode}}+\underbrace{V_j}_{\text{junction}}+\underbrace{\Delta\phi_{n|\text{electrode}}}_{\text{right electrode}}\]</span></p>
@@ -595,13 +676,13 @@ window.Quarto = {
 <div class="jx-derive">
 <p><strong>유도</strong></p>
 <ol type="1">
-<li><strong>전류가 0이면 막 속에는 전기장이 없습니다.</strong> 전도도를 σ, 넓이를 A라 하면 I = σEA = 0이므로 E = 0입니다. 그래서 전위는 물질이 바뀌는 계면에서만 뜁니다.</li>
+<li><strong>전류가 0이면 막 속에는 전기장이 없습니다.</strong> conductivity를 σ, 넓이를 A라 하면 I = σEA = 0이므로 E = 0입니다. 그래서 전위는 물질이 바뀌는 계면에서만 뜁니다.</li>
 <li><strong>왼쪽 전극에서 오른쪽 전극까지 뛴 값을 더합니다.</strong> 가운데 항들은 서로 지워지므로 등식이 성립합니다. <span class="math display">\[\phi_{\text{right}}-\phi_{\text{left}}=(\phi_p-\phi_{\text{left}})+(\phi_n-\phi_p)+(\phi_{\text{right}}-\phi_n)\]</span></li>
 <li><strong>두 전극이 같은 금속이어도 양 끝은 지워지지 않습니다.</strong> 한쪽은 p층과, 다른 쪽은 n층과 닿기 때문입니다. <span class="math display">\[\Delta\phi_{\text{electrode}|p}\neq-\Delta\phi_{n|\text{electrode}}\quad\Longrightarrow\quad OCV\neq V_j\]</span></li>
 </ol>
 </div>
 <p><strong>자료로 확인하기.</strong> <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>는 소자를 여러 개 한 줄로 이어 OCV를 쟀습니다. 소자 하나의 몫은 인쇄 전극이 없을 때 0.23 V, 있을 때 0.32 V였습니다 <span class="tag tag-fact">논문</span>. <span class="key">접합은 같은데 전극이 다르면 OCV가 다릅니다.</span></p>
-<p><strong>한 걸음 더.</strong> 두 전극과 두 층이 모두 완전한 평형이고 전극이 접합과 같은 이온을 주고받는다면, 접합 전위는 양 끝의 전위차와 정확히 상쇄되어 OCV가 0이 됩니다. 그래서 0이 아닌 OCV는 접합 전위의 증거라기보다 "전극 쪽이 평형이 아니거나 다른 반응이 있다"는 표시일 수 있습니다 <span class="tag tag-interp">해석</span>.</p>
+<p><strong>한 걸음 더.</strong> 두 전극과 두 층이 모두 완전한 평형이고 전극이 접합과 같은 이온을 주고받는다면, built-in potential은 양 끝의 전위차와 정확히 상쇄되어 OCV가 0이 됩니다. 그래서 0이 아닌 OCV는 built-in potential의 증거라기보다 "전극 쪽이 평형이 아니거나 다른 반응이 있다"는 표시일 수 있습니다 <span class="tag tag-interp">해석</span>.</p>
 </section>
 <section id="check" class="level2">
 <h2 class="anchored" data-anchor-id="check">스스로 확인</h2>
@@ -618,12 +699,13 @@ window.Quarto = {
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li><strong>역방향에서 p층의 전극은 전원의 어느 극인가?</strong> − 극. 양이온이 전극 쪽으로 끌려가 접합이 빈다.</li>
-<li><strong>역방향 전압이 왜 접합에 몰리나?</strong> 한 줄로 이은 축전기에서는 용량이 작은 쪽이 전압을 많이 떠맡는다. 접합의 용량이 전극보다 100배 넘게 작다.</li>
+<li><strong>IR drop과 접합의 potential drop은 전류가 멎으면 각각 어떻게 되나?</strong> IR drop은 사라지고, 전하가 갈라진 접합의 potential drop은 남는다.</li>
+<li><strong>reverse bias에서 p층의 전극은 전원의 어느 극인가?</strong> − 극. 양이온이 전극 쪽으로 끌려가 접합이 빈다.</li>
+<li><strong>reverse bias 전압이 왜 접합에 몰리나?</strong> 한 줄로 이은 capacitor에서는 capacitance가 작은 쪽이 전압을 많이 떠맡는다. 접합의 capacitance가 전극보다 100배 넘게 작다.</li>
 <li><strong>저항의 임피던스가 주파수와 무관한 이유는?</strong> 전류가 그 순간의 전압만 따르므로 나누면 시간에 따른 부분이 지워진다.</li>
-<li><strong>저주파의 위상각이 −70°에서 0°로 갔다. 무슨 뜻인가?</strong> 접합이 축전기처럼 막던 상태에서 저항처럼 통과시키는 상태로 바뀌었다.</li>
-<li><strong>OCV가 0.4 V다. 접합 전위도 0.4 V인가?</strong> 그렇게 말할 수 없다. 전극 두 곳의 몫이 섞여 있다.</li>
-<li><strong>역방향에서 임피던스 봉우리가 사라졌다. 접합이 없어졌나?</strong> 봉우리가 잰 주파수보다 낮은 쪽으로 옮겨 갔을 수 있다.</li>
+<li><strong>저주파의 phase angle이 −70°에서 0°로 갔다. 무슨 뜻인가?</strong> 접합이 capacitor처럼 막던 상태에서 저항처럼 통과시키는 상태로 바뀌었다.</li>
+<li><strong>OCV가 0.4 V다. built-in potential도 0.4 V인가?</strong> 그렇게 말할 수 없다. 전극 두 곳의 몫이 섞여 있다.</li>
+<li><strong>reverse bias에서 임피던스 봉우리가 사라졌다. 접합이 없어졌나?</strong> 봉우리가 잰 주파수보다 낮은 쪽으로 옮겨 갔을 수 있다.</li>
 </ol>
 </div>
 </div>

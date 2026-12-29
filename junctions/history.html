@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../junctions/mechanisms.html" rel="next">
+<link href="../junctions/hydrogel.html" rel="next">
 <link href="../junctions/measure.html" rel="prev">
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -137,6 +137,18 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="../junctions/history.html">
  <span class="dropdown-text">연구의 흐름</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/hydrogel.html">
+ <span class="dropdown-text">흐름 · 하이드로젤 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/dry.html">
+ <span class="dropdown-text">흐름 · 물 없는 접합</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../junctions/interface.html">
+ <span class="dropdown-text">흐름 · 계면을 다시 묻다</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../junctions/mechanisms.html">
@@ -278,6 +290,24 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../junctions/hydrogel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 하이드로젤 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/dry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 물 없는 접합</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../junctions/interface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">흐름 · 계면을 다시 묻다</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../junctions/mechanisms.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">왜 정류하나</span></a>
   </div>
@@ -310,12 +340,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">이 페이지</h2>
    
   <ul class="collapse">
-  <li><a href="#membrane" id="toc-membrane" class="nav-link active" data-scroll-target="#membrane">막의 시대: 정류의 발견 (1959–1970년대)</a></li>
-  <li><a href="#hydrogel" id="toc-hydrogel" class="nav-link" data-scroll-target="#hydrogel">하이드로젤: 소자가 되고, 이온을 눈으로 보다 (2007–2021)</a></li>
-  <li><a href="#use" id="toc-use" class="nav-link" data-scroll-target="#use">쓰임이 넓어지다 (2012–2026)</a></li>
-  <li><a href="#dry" id="toc-dry" class="nav-link" data-scroll-target="#dry">물을 없애다 (2020–2024)</a></li>
-  <li><a href="#interface" id="toc-interface" class="nav-link" data-scroll-target="#interface">계면을 다시 묻다 (2024–2026)</a></li>
-  <li><a href="#recent" id="toc-recent" class="nav-link" data-scroll-target="#recent">최근의 소자: 자극으로 바뀌는 접합 (2025–2026)</a></li>
+  <li><a href="#criterion" id="toc-criterion" class="nav-link active" data-scroll-target="#criterion">무엇을 기준으로 나누었나</a></li>
+  <li><a href="#material-first" id="toc-material-first" class="nav-link" data-scroll-target="#material-first">재료를 먼저 확인하는 이유</a></li>
+  <li><a href="#membrane" id="toc-membrane" class="nav-link" data-scroll-target="#membrane">막의 시대: 정류의 발견 (1959–1970년대)</a></li>
+  <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">그다음 이야기</a></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">정리</a></li>
   </ul>
 </nav>
@@ -326,7 +354,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">연구의 흐름</h1>
-<p class="subtitle lead">막에서 시작해 하이드로젤, 무용매 고분자를 거쳐 계면으로</p>
+<p class="subtitle lead">재료로 먼저 나누고, 그 안에서 시간 순서로</p>
 </div>
 
 
@@ -346,158 +374,169 @@ ul.task-list li input[type="checkbox"] {
 <div class="unit-head">
 <p><strong>이 페이지의 질문</strong> 1959년부터 지금까지 이온 접합의 질문은 어떻게 바뀌었나?</p>
 <p><strong>왜 배우나</strong> <span class="key">앞 논문이 남긴 한계가 다음 논문의 질문이 됩니다.</span> 순서대로 읽으면 지금 논문이 왜 그 실험을 하는지 보입니다.</p>
-<p><strong>한 줄 그림</strong> 막 → 하이드로젤 → 무용매 고분자 → 계면</p>
+<p><strong>한 줄 그림</strong> 막 → 하이드로젤 → 물 없는 고분자 → 계면</p>
 <p><strong>꼭 가져갈 것</strong> <span class="key">정류의 발견, 소자가 됨, 물을 없앰, 계면을 다시 봄. 네 번의 전환이 있었다.</span></p>
 </div>
 <figure class="rv-fig figure">
 <!-- JX:flow -->
-<svg class="rv-svg" viewbox="0 0 720 352" role="img" aria-label="막, 하이드로젤, 쓰임의 확장, 무용매 고분자, 계면의 재검토로 이어지는 다섯 시기의 질문과 새로 안 것."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">질문은 이렇게 바뀌어 왔다</text><line x1="16.0" y1="62.0" x2="704.0" y2="62.0" stroke="#d9dde3" stroke-width="3" stroke-linecap="round"></line><circle cx="24.0" cy="62.0" r="7" fill="#2b59c3"></circle><text x="16.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">1959–70년대</text><text x="16.0" y="111.0" font-size="14" fill="#2b59c3" font-weight="800">막</text><rect x="16.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="26.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="26.0" y="164.0" font-size="12.5" fill="#2b2f36">두 막을 맞대면 왜</text><text x="26.0" y="182.0" font-size="12.5" fill="#2b2f36">한쪽으로 흐르나?</text><rect x="16.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#2b59c3" stroke-width="1.4"></rect><text x="26.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="26.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">이온이 빠진</text><text x="26.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">층이라는 그림</text><circle cx="164.0" cy="62.0" r="7" fill="#2b59c3"></circle><text x="156.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2007–2021</text><text x="156.0" y="111.0" font-size="14" fill="#2b59c3" font-weight="800">하이드로젤</text><rect x="156.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="166.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="166.0" y="164.0" font-size="12.5" fill="#2b2f36">젤로도 되나?</text><text x="166.0" y="182.0" font-size="12.5" fill="#2b2f36">이온은 어떻게</text><text x="166.0" y="200.0" font-size="12.5" fill="#2b2f36">움직이나?</text><rect x="156.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#2b59c3" stroke-width="1.4"></rect><text x="166.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="166.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">소자가 되고,</text><text x="166.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">이온의 움직임을</text><text x="166.0" y="300.0" font-size="12.5" fill="#1d1d1f" font-weight="600">눈으로 봄</text><circle cx="304.0" cy="62.0" r="7" fill="#5f6368"></circle><text x="296.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2012–2025</text><text x="296.0" y="111.0" font-size="14" fill="#1d1d1f" font-weight="800">쓰임의 확장</text><rect x="296.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="306.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="306.0" y="164.0" font-size="12.5" fill="#2b2f36">늘이고, 증폭하고,</text><text x="306.0" y="182.0" font-size="12.5" fill="#2b2f36">몸에 쓸 수 있나?</text><rect x="296.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#d9dde3" stroke-width="1.4"></rect><text x="306.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="306.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">신축 · 증폭 · 약물</text><text x="306.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">방출 · 발전</text><circle cx="444.0" cy="62.0" r="7" fill="#0e8a83"></circle><text x="436.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2020–2024</text><text x="436.0" y="111.0" font-size="14" fill="#0e8a83" font-weight="800">무용매 고분자</text><rect x="436.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="446.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="446.0" y="164.0" font-size="12.5" fill="#2b2f36">물과 전극 반응</text><text x="446.0" y="182.0" font-size="12.5" fill="#2b2f36">없이도 되나?</text><rect x="436.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#0e8a83" stroke-width="1.4"></rect><text x="446.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="446.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">충전 전류만으로</text><text x="446.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">정류</text><circle cx="584.0" cy="62.0" r="7" fill="#a86a12"></circle><text x="576.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2024–2026</text><text x="576.0" y="111.0" font-size="14" fill="#a86a12" font-weight="800">계면의 재검토</text><rect x="576.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="586.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="586.0" y="164.0" font-size="12.5" fill="#2b2f36">접합에는 실제로</text><text x="586.0" y="182.0" font-size="12.5" fill="#2b2f36">무엇이 있나?</text><rect x="576.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#a86a12" stroke-width="1.4"></rect><text x="586.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="586.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">약 1 µm의 고분자</text><text x="586.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">복합체 층</text><text x="16.0" y="340.0" font-size="12.5" fill="#5f6368">시기별로 묶은 정리 · 시기는 서로 겹친다</text></svg>
+<svg class="rv-svg" viewbox="0 0 720 352" role="img" aria-label="막, 하이드로젤, 쓰임의 확장, 무용매 고분자, 계면의 재검토로 이어지는 다섯 시기의 질문과 새로 안 것."><text x="16.0" y="26.0" font-size="16" fill="#1d1d1f" font-weight="800">질문은 이렇게 바뀌어 왔다</text><line x1="16.0" y1="62.0" x2="704.0" y2="62.0" stroke="#d9dde3" stroke-width="3" stroke-linecap="round"></line><circle cx="24.0" cy="62.0" r="7" fill="#2b59c3"></circle><text x="16.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">1959–70년대</text><text x="16.0" y="111.0" font-size="14" fill="#2b59c3" font-weight="800">막</text><rect x="16.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="26.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="26.0" y="164.0" font-size="12.5" fill="#2b2f36">두 막을 맞대면 왜</text><text x="26.0" y="182.0" font-size="12.5" fill="#2b2f36">한쪽으로 흐르나?</text><rect x="16.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#2b59c3" stroke-width="1.4"></rect><text x="26.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="26.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">이온이 빠진</text><text x="26.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">층이라는 그림</text><circle cx="164.0" cy="62.0" r="7" fill="#2b59c3"></circle><text x="156.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2007–2021</text><text x="156.0" y="111.0" font-size="14" fill="#2b59c3" font-weight="800">하이드로젤</text><rect x="156.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="166.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="166.0" y="164.0" font-size="12.5" fill="#2b2f36">젤로도 되나?</text><text x="166.0" y="182.0" font-size="12.5" fill="#2b2f36">이온은 어떻게</text><text x="166.0" y="200.0" font-size="12.5" fill="#2b2f36">움직이나?</text><rect x="156.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#2b59c3" stroke-width="1.4"></rect><text x="166.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="166.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">소자가 되고,</text><text x="166.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">이온의 움직임을</text><text x="166.0" y="300.0" font-size="12.5" fill="#1d1d1f" font-weight="600">눈으로 봄</text><circle cx="304.0" cy="62.0" r="7" fill="#5f6368"></circle><text x="296.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2012–2026</text><text x="296.0" y="111.0" font-size="14" fill="#1d1d1f" font-weight="800">쓰임의 확장</text><rect x="296.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="306.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="306.0" y="164.0" font-size="12.5" fill="#2b2f36">늘이고, 증폭하고,</text><text x="306.0" y="182.0" font-size="12.5" fill="#2b2f36">몸에 쓸 수 있나?</text><rect x="296.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#d9dde3" stroke-width="1.4"></rect><text x="306.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="306.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">신축 · 증폭 · 약물</text><text x="306.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">방출 · 발전</text><circle cx="444.0" cy="62.0" r="7" fill="#0e8a83"></circle><text x="436.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2020–2024</text><text x="436.0" y="111.0" font-size="14" fill="#0e8a83" font-weight="800">무용매 고분자</text><rect x="436.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="446.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="446.0" y="164.0" font-size="12.5" fill="#2b2f36">물과 전극 반응</text><text x="446.0" y="182.0" font-size="12.5" fill="#2b2f36">없이도 되나?</text><rect x="436.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#0e8a83" stroke-width="1.4"></rect><text x="446.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="446.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">충전 전류만으로</text><text x="446.0" y="282.0" font-size="12.5" fill="#1d1d1f" font-weight="600">정류</text><circle cx="584.0" cy="62.0" r="7" fill="#a86a12"></circle><text x="576.0" y="90.0" font-size="12.5" fill="#5f6368" font-weight="700">2024–2026</text><text x="576.0" y="111.0" font-size="14" fill="#a86a12" font-weight="800">계면의 재검토</text><rect x="576.0" y="124.0" width="128.0" height="92.0" rx="9" fill="#f5f5f7"></rect><text x="586.0" y="144.0" font-size="12.5" fill="#5f6368" font-weight="700">그때의 질문</text><text x="586.0" y="164.0" font-size="12.5" fill="#2b2f36">접합에는 실제로</text><text x="586.0" y="182.0" font-size="12.5" fill="#2b2f36">무엇이 있나?</text><rect x="576.0" y="224.0" width="128.0" height="92.0" rx="9" fill="#fff" stroke="#a86a12" stroke-width="1.4"></rect><text x="586.0" y="244.0" font-size="12.5" fill="#5f6368" font-weight="700">새로 안 것</text><text x="586.0" y="264.0" font-size="12.5" fill="#1d1d1f" font-weight="600">약 1 µm의 PEC 층</text><text x="16.0" y="340.0" font-size="12.5" fill="#5f6368">시기별로 묶은 정리 · 시기는 서로 겹친다</text></svg>
 <!-- /JX:flow -->
 <figcaption><b>그림 1. 다섯 시기의 질문.</b> 위 상자가 그때의 질문, 아래 상자가 새로 안 것이다. 쓰임을 넓히는 연구(가운데)는 원리 연구와 나란히 이어졌다.</figcaption>
 </figure>
+<section id="criterion" class="level2">
+<h2 class="anchored" data-anchor-id="criterion">무엇을 기준으로 나누었나</h2>
+<p>★ <span class="key">기준은 연도가 아니라 재료와 질문입니다.</span> 연도로만 늘어놓으면 하이드로젤과 물 없는 고분자가 뒤섞입니다. 둘은 전극에서 일어나는 일이 다르므로 섞이면 헷갈립니다.</p>
+<ol type="1">
+<li><strong>먼저 재료로 나눕니다.</strong> 막, 하이드로젤, 물 없는 고분자입니다.</li>
+<li><strong>하이드로젤은 질문으로 한 번 더 나눕니다.</strong> "왜 정류하나"와 "어디에 쓰나"입니다.</li>
+<li><strong>연도 순서는 각 묶음 안에서만 지킵니다.</strong> 그래서 묶음이 바뀔 때 연도가 뒤로 돌아가기도 합니다.</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>묶음</th>
+<th>재료</th>
+<th>묻는 것</th>
+<th>시기</th>
+<th>큰 흐름에서의 자리</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#membrane">막</a></td>
+<td>물에 담근 이온교환막</td>
+<td>왜 한쪽으로만 흐르나</td>
+<td>1959–1970년대</td>
+<td>정류와 depletion layer의 발견</td>
+</tr>
+<tr class="even">
+<td><a href="../junctions/hydrogel.html#principle">하이드로젤<br>원리</a></td>
+<td>물을 머금은 젤</td>
+<td>전압은 어디에 걸리고 이온은 어떻게 움직이나</td>
+<td>2007–2021</td>
+<td>막이 손에 드는 소자가 됨</td>
+</tr>
+<tr class="odd">
+<td><a href="../junctions/hydrogel.html#use">하이드로젤<br>쓰임</a></td>
+<td>물을 머금은 젤</td>
+<td>회로, 몸속, 발전에 어떻게 쓰나</td>
+<td>2012–2026</td>
+<td>원리 연구와 나란히 진행</td>
+</tr>
+<tr class="even">
+<td><a href="../junctions/dry.html">물 없는 접합</a></td>
+<td>주로 ionoelastomer</td>
+<td>물과 전극 반응 없이도 되나</td>
+<td>2020–2024</td>
+<td>물 때문에 생긴 한계를 없앰</td>
+</tr>
+<tr class="odd">
+<td><a href="../junctions/interface.html">계면</a></td>
+<td>주로 ionoelastomer</td>
+<td>맞닿은 면에 실제로 무엇이 있나</td>
+<td>2024–2026</td>
+<td>원리를 다시 묻는 단계</td>
+</tr>
+<tr class="even">
+<td><a href="../junctions/dry.html#recent">최근의 소자</a></td>
+<td>주로 물 없는 고분자</td>
+<td>자극으로 접합을 바꿀 수 있나</td>
+<td>2025–2026</td>
+<td>지금 진행 중</td>
+</tr>
+</tbody>
+</table>
+<p><strong>두 줄기로 보아도 됩니다.</strong> 하나는 원리를 묻는 줄기, 다른 하나는 쓰임을 넓히는 줄기입니다. 최근의 원리 연구는 물 없는 접합의 계면에 몰려 있습니다 <span class="tag tag-interp">해석</span>.</p>
+<figure class="rv-fig jx-img figure">
+<img src="../assets/junctions/map.webp" width="1699" height="880" loading="lazy" alt="가로 다섯 시기, 세로 일곱 갈래(원리와 이론, 계면의 정체, 전극과 EDL, 무용매 소자와 접착, 회로와 생체, 발전과 자가 감지, 시냅스와 촉각)에 대표 논문을 놓은 표." class="figure-img">
+<figcaption><b>그림 2. 갈래와 시기의 지도.</b> 가로가 시기, 세로가 갈래다. 위의 세 줄이 원리, 아래의 네 줄이 쓰임이다. 대표 논문만 적었다.</figcaption>
+</figure>
+</section>
+<section id="material-first" class="level2">
+<h2 class="anchored" data-anchor-id="material-first">재료를 먼저 확인하는 이유</h2>
+<p>이온 접합이라는 이름은 같아도 <span class="key">젤에 물이 있는지, 전극이 무엇인지에 따라 전류의 정체가 다릅니다.</span> 그래서 이 사이트에서는 논문마다 <strong>재료 · 전극</strong>을 먼저 적습니다.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>재료 · 전극</th>
+<th>전극에서 일어나는 일</th>
+<th>오래 걸어 두면</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>하이드로젤 · 백금 같은 반응하지 않는 전극</td>
+<td>물이 분해된다</td>
+<td>forward bias 전류가 계속 흐른다</td>
+</tr>
+<tr class="even">
+<td>하이드로젤 · Ag/AgCl</td>
+<td>은과 염화 이온이 반응한다</td>
+<td>forward bias 전류가 계속 흐른다</td>
+</tr>
+<tr class="odd">
+<td>Ionoelastomer · 탄소</td>
+<td>낮은 전압에서는 반응이 없다. 이온이 쌓일 뿐이다</td>
+<td>다 채워지면 전류가 0에 가까워진다</td>
+</tr>
+</tbody>
+</table>
+<p><strong>물 분해를 걱정해야 하는 것은 하이드로젤입니다.</strong> 물 없는 고분자를 읽을 때 H<sup>+</sup>와 OH<sup>−</sup>를 떠올리면 길을 잃습니다. 전극마다 어떤 반응이 일어나는지는 <a href="../junctions/hydrogel.html#electrode">하이드로젤 접합</a>에 식으로 적었습니다.</p>
+</section>
 <section id="membrane" class="level2">
 <h2 class="anchored" data-anchor-id="membrane">막의 시대: 정류의 발견 (1959–1970년대)</h2>
 <p>두 막 사이의 전위차를 재는 연구는 그 전부터 있었습니다. Donnan이 막 사이의 평형과 전위를 다룬 논문을 낸 것이 <a href="https://doi.org/10.1002/bbpc.19110171405">1911년</a>입니다.</p>
 <ul>
-<li><strong><a href="../papers.html#p-10-1021-j150575a030">Lovreček 1959</a></strong>: 양이온교환막과 음이온교환막을 맞대면 전류가 한쪽으로만 잘 흐른다고 보고했습니다.</li>
-<li><strong><a href="../papers.html#p-10-1016-s0006-3495-62-86848-9">Mauro 1962</a>, <a href="../papers.html#p-10-1016-s0006-3495-65-86745-5">Coster 1965</a></strong>: 반도체 p–n 접합의 공간 전하 이론을 옮겨 와 설명했습니다. 지금 쓰는 고갈층의 그림이 이때 나왔습니다.</li>
+<li><strong><a href="../papers.html#p-10-1021-j150575a030">Lovreček 1959</a></strong>: 양이온교환막과 음이온교환막을 맞대면 전류가 한쪽으로만 잘 흐른다고 보고했습니다. 이온교환막도 fixed charge를 가진 고분자이므로 원리는 <a href="../junctions/basics.html">접합의 기초</a>와 같습니다.</li>
+<li><strong><a href="../papers.html#p-10-1016-s0006-3495-62-86848-9">Mauro 1962</a>, <a href="../papers.html#p-10-1016-s0006-3495-65-86745-5">Coster 1965</a></strong>: 반도체 p–n 접합의 공간 전하 이론을 옮겨 와 설명했습니다. 지금 쓰는 depletion layer의 그림이 이때 나왔습니다.</li>
 </ul>
-<p>이 갈래는 두 막을 한 장으로 붙인 <strong>바이폴라 막(bipolar membrane)</strong>으로 이어져 전기투석과 물 분해에 쓰입니다.</p>
-<p><strong>남긴 것.</strong> 물속에서는 역방향의 강한 전기장이 물을 H<sup>+</sup>와 OH<sup>−</sup>로 나눕니다. 없던 이온이 새로 생겨 전류를 나르므로, <span class="key">물이 있으면 접합만의 성질을 떼어 보기 어렵습니다.</span></p>
+<p>이 갈래는 두 막을 한 장으로 붙인 <strong>bipolar membrane</strong>으로 이어져 전기투석과 물 분해에 쓰입니다.</p>
+<p><strong>남긴 것.</strong> 물속에서는 reverse bias의 강한 전기장이 물을 H<sup>+</sup>와 OH<sup>−</sup>로 나눕니다. 없던 이온이 새로 생겨 전류를 나르므로, <span class="key">물이 있으면 접합만의 성질을 떼어 보기 어렵습니다.</span> 이 문제가 60년 뒤 물 없는 접합의 동기가 됩니다.</p>
 </section>
-<section id="hydrogel" class="level2">
-<h2 class="anchored" data-anchor-id="hydrogel">하이드로젤: 소자가 되고, 이온을 눈으로 보다 (2007–2021)</h2>
-<p><strong>2007년, 젤 두 장이 다이오드가 됩니다.</strong> <a href="../papers.html#p-10-1021-ja072449z">Velev 2007</a>은 아가로스 젤에 PSS와 PDAC를 각각 녹여 맞대고, 젤을 물에 담가 염을 빼는 시간을 바꿨습니다. 염을 뺄수록 전류는 줄었지만 정류비는 7에서 약 37로 커졌습니다. 역방향으로 새는 전류가 더 많이 줄었기 때문입니다. 전하를 띤 젤이 한 장뿐인 소자는 거의 정류하지 않았습니다. "염을 빼라"는 규칙이 여기서 나왔습니다.</p>
-<p><strong>2009년, 전극의 영향을 줄이고 이온을 봅니다.</strong> <a href="../papers.html#p-10-1002-anie-200900045">정택동 2009</a>는 유리 칩의 좁은 목에 두 젤을 만들어 전압이 거의 접합에 걸리게 했습니다. 전류는 전극의 넓이와 무관했고, 정방향에서 이온이 접합에 쌓이고 역방향에서 빠지는 것을 형광으로 보았습니다. 다이오드를 이어 AND 논리 회로도 만들었습니다.</p>
-<p><strong>2011년, 이력의 이유를 찾습니다.</strong> <a href="../papers.html#p-10-1002-smll-201100827">정택동 2011</a>은 전압을 올릴 때와 내릴 때 전류가 다른 까닭이 접합에 쌓인 이온이 늦게 빠지기 때문임을 보였습니다. ★ <span class="key">느린 응답이 재료의 결함이 아니라 접합의 원리에서 나온다</span>는 관점입니다. 훑는 속도를 적지 않은 정류비는 비교할 수 없다는 교훈도 여기서 나옵니다.</p>
-<p><strong>2014년, 이론이 전압의 자리를 묻습니다.</strong> <a href="../papers.html#p-10-1038-ncomms5162">Yamamoto–Doi 2014</a>의 주장은 네 걸음입니다.</p>
-<ol type="1">
-<li>이온 전류가 계속 흐르려면 전극에서 반응이 일어나야 합니다. 이온은 전극 속으로 들어갈 수 없기 때문입니다.</li>
-<li>반응의 속도는 전극 바로 앞에 걸린 전압이 정합니다. 걸어 준 전압은 접합과 전극 앞에 나뉘어 걸립니다.</li>
-<li>역방향에서는 접합이 전압을 가져갑니다. 전극에 남는 전압이 없어 전류가 작습니다.</li>
-<li>정방향에서는 전극이 전압을 가져갑니다. 반응이 빨라져 전류가 가파르게 늡니다.</li>
-</ol>
-<p>이 이론은 역방향 전류가 √V를 따르고 정방향 전류가 지수로 는다고 예측합니다. <a href="../papers.html#p-10-1063-5-0040838">Hatzikiriakos 2021</a>은 실제 젤에서 두 모양을 확인했습니다. 다만 이론은 충분히 기다린 <strong>정상 상태</strong>에만 맞고, 전하 농도에 따른 변화는 확인되지 않았습니다. 이론은 염이 고정 전하의 절반을 넘으면 정류가 사라진다고도 예측합니다.</p>
-</section>
-<section id="use" class="level2">
-<h2 class="anchored" data-anchor-id="use">쓰임이 넓어지다 (2012–2026)</h2>
-<p>같은 접합에서 저마다 다른 성질을 꺼내 씁니다. <span class="key">"이 논문은 접합의 무엇을 쓰는가"를 물으면 길을 잃지 않습니다.</span></p>
+<section id="next" class="level2">
+<h2 class="anchored" data-anchor-id="next">그다음 이야기</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>꺼내 쓰는 성질</th>
-<th>무엇이 되나</th>
-<th>논문</th>
+<th>페이지</th>
+<th>이런 질문에 답합니다</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>정류</td>
-<td>늘어나는 다이오드. 3배까지 늘려도 정류한다</td>
-<td><a href="../papers.html#p-10-1002-adfm-201806909">선정윤 2019(Adv. Funct. Mater.)</a></td>
+<td><a href="../junctions/hydrogel.html">하이드로젤 접합</a></td>
+<td>정류가 전극이 아니라 접합에서 나온다는 것을 어떻게 보였나? 비어 있는 접합이 어떻게 증폭기가 되나? 약물은 어떻게 막고 보내나?</td>
 </tr>
 <tr class="even">
-<td>역방향에서 비어 있는 접합</td>
-<td>증폭기. 넣은 전하의 최대 약 19배를 흘린다</td>
-<td><a href="../papers.html#p-10-1073-pnas-1903900116">선정윤 2019(PNAS)</a></td>
+<td><a href="../junctions/dry.html">물 없는 접합</a></td>
+<td>액체 없이도 정류하나? 1 V로 어떻게 붙이나? 늘이면 왜 전기가 나오나?</td>
 </tr>
 <tr class="odd">
-<td>고정 전하로 큰 이온 막아 두기</td>
-<td>약물 방출. 3.7 V를 걸 때만 항암제를 내보낸다. p–n 접합은 아니다</td>
-<td><a href="../papers.html#p-10-1002-adma-202412377">선정윤 2025</a></td>
-</tr>
-<tr class="even">
-<td>접합에 쌓인 이온</td>
-<td>기억. 몸에 넣는 이온 멤리스터</td>
-<td><a href="../papers.html#p-10-1002-adfm-76901">선정윤 2026</a></td>
-</tr>
-<tr class="odd">
-<td>길게 뽑은 접합</td>
-<td>섬유. 정류비 약 30, 쥐의 신경을 자극했다</td>
-<td><a href="../papers.html#p-10-1038-s41467-023-37884-0">Gang Wang 2023</a></td>
-</tr>
-<tr class="even">
-<td>접합 전위 자체</td>
-<td>발전과 감지. 누르거나 습기를 주면 전압이 나온다</td>
-<td><a href="../papers.html#p-10-1002-adma-202103056">Qing Wang 2021</a>, <a href="../papers.html#p-10-1038-s41565-021-00903-6">Qu 2021</a>, <a href="../papers.html#p-10-1002-adma-202500949">Chang 2025</a></td>
+<td><a href="../junctions/interface.html">계면을 다시 묻다</a></td>
+<td>맞닿은 면에 있는 것은 빈 층인가, 엉긴 고분자인가?</td>
 </tr>
 </tbody>
 </table>
-<p><a href="../papers.html#p-10-1073-pnas-1903900116">선정윤 2019(PNAS)</a>의 결과는 속도 면에서도 중요합니다. 접합을 이루는 젤의 폭을 850 µm에서 150 µm로 줄이자 90 % 회복에 걸리는 시간이 약 55초에서 약 9초로 줄었습니다(−1 V, 그래프에서 읽은 값). 저자들은 이온이 갈 거리가 짧아지고 전기장이 커지기 때문이라고 설명했습니다.</p>
-<p><strong><a href="../papers.html#p-10-1002-adma-202412377">선정윤 2025</a>는 p–n 접합이 아닙니다.</strong> 전하를 띤 젤은 한 종류뿐이고, 양쪽의 중성 젤과 만나는 두 경계가 비대칭이라 정류합니다. 접합을 쓰지 않고도 고정 전하로 이온을 고르는 예로 읽습니다.</p>
-<p><strong><a href="../papers.html#p-10-1002-adfm-76901">선정윤 2026</a>은 접합의 느린 이온을 기억으로 씁니다.</strong> 음전하의 히알루론산 젤과 양전하의 키토산 젤을 이었습니다. 펄스 네 개의 순서 16가지를 마지막 전류로 구별했고, 같은 젤끼리 붙인 소자에서는 이 변화가 나타나지 않았습니다. 레저버 컴퓨팅과 만나는 이 결과는 <a href="../questions/rectification-memory.html#now">정류와 기억</a>에서 다시 봅니다.</p>
-<p><strong>"이온 다이오드"가 모두 접합은 아닙니다.</strong> <a href="../papers.html#p-10-1002-adfm-202112432">Pu 2022</a>의 정류비 1201은 아연과 타이타늄 전극의 반응 차이에서, <a href="../papers.html#p-10-1002-adfm-201101967">Dickey 2012</a>의 약 450은 액체금속 표면의 산화막에서 나옵니다. <a href="../papers.html#p-10-1021-acsnano-5c17160">Truby 2026(MXene 전극)</a>은 접합 없이 양쪽 전극의 두께만 다르게 해도 정류했습니다. 정류비를 비교하기 전에 정류가 어디에서 생기는지를 먼저 봅니다.</p>
-<p><strong>공통된 약점은 물입니다.</strong> 마르면 멈추고, 전압을 올리면 분해되고, 얼면 굳습니다.</p>
-</section>
-<section id="dry" class="level2">
-<h2 class="anchored" data-anchor-id="dry">물을 없애다 (2020–2024)</h2>
-<p><strong>2020년, 액체 없이 정류합니다.</strong> <a href="../papers.html#p-10-1126-science-aay8467">Hayward 2020(Science)</a>는 물도 이온성 액체도 없는 고분자만으로 접합을 만들었습니다. +0.35 V에서는 전류가 71초에 걸쳐 천천히 줄고, −0.35 V에서는 0.3초 만에 사라졌습니다. 흐른 전하의 비가 약 50입니다. 전극 반응 없이 <strong>이온이 쌓이는 전류만으로</strong> 정류한다는 뜻입니다. 이후 많은 무용매 논문이 같은 양이온 고분자(AT)와 비슷한 등가 회로를 씁니다. 음이온 쪽은 물을 덜 머금는 EA로 옮겨 갔습니다.</p>
-<p>접합은 아주 얇은 축전기이므로 1 V만 걸려도 강하게 당깁니다. <a href="../papers.html#p-10-1002-adma-202000600">Hayward 2020(Adv. Mater.)</a>는 ±1 V로 떼는 힘을 약 2.6배 바꿨고, <a href="../papers.html#p-10-1002-adma-202304455">Pikul 2023</a>은 ±7.5 V에서 102 N/cm²를 버티는 클러치를 만들었습니다. <a href="../papers.html#p-10-1002-adfm-202409443">김형준 2024(Adv. Funct. Mater.)</a>는 끈적이지 않는 이온교환막을 써서 붙었을 때와 떨어질 때의 힘을 250배 넘게 벌렸습니다. <a href="../papers.html#p-10-1063-5-0104765">박철민 2022</a>는 500 % 늘려도 정류비가 약 22로 거의 일정한 회로를 만들었습니다.</p>
-<p><strong>대가는 속도입니다.</strong> 이온이 물속이 아니라 고분자 사슬 사이를 지나므로 전도도가 몇 자릿수 낮습니다. 그리고 숫자가 맞지 않기 시작했습니다. <span class="key">접합의 용량은 재는 방법에 따라 0.7에서 12 µF/cm²까지, 접합 전위는 0.2에서 0.5 V까지 달랐습니다.</span> 접합에 고갈층 말고 무엇이 더 있을까요?</p>
-</section>
-<section id="interface" class="level2">
-<h2 class="anchored" data-anchor-id="interface">계면을 다시 묻다 (2024–2026)</h2>
-<p>맞댄 두 고분자는 서로 반대 전하를 띤 사슬입니다. 사슬끼리 닿으면 직접 짝을 이뤄 <strong>고분자 전해질 복합체(polyelectrolyte complex, PEC)</strong>가 될 수 있습니다. 이 층이 실온에서 유리처럼 굳어 있다면 이온은 거의 지나지 못합니다. 다섯 논문이 차례로 답을 쌓았습니다.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>논문</th>
-<th>한 일</th>
-<th>새로 안 것</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="../papers.html#p-10-1021-accountsmr-3c00240">김형준 2024(Acc. Mater. Res.)</a></td>
-<td>기존 결과를 모아 정리</td>
-<td>접합 이론에 복합체가 빠져 있다고 지적</td>
-</tr>
-<tr class="even">
-<td><a href="../papers.html#p-10-1021-acsmacrolett-5c00207">Hayward 2025</a></td>
-<td>실록산 사슬을 0, 25, 50 wt% 넣어 사슬을 빠르게 함(가교 밀도도 함께 달라짐)</td>
-<td>용량은 약 2 µF/cm²로 거의 같은데, 계면의 전도도가 전압에 따라 약 1만 배 변함</td>
-</tr>
-<tr class="odd">
-<td><a href="../papers.html#p-10-1021-acs-macromol-5c00161">Kurokawa 2025</a></td>
-<td>하이드로젤에 끝이 150 nm인 전극을 찔러 넣어 전위를 위치마다 읽음</td>
-<td>약 −170 mV에서 +160 mV로 바뀌는 것을 직접 잼. 정류가 아니라 접착 연구</td>
-</tr>
-<tr class="even">
-<td><a href="../papers.html#p-10-1021-acs-nanolett-6c02638">김형준 2026(Nano Lett.)</a></td>
-<td>맞댄 접합의 짝이온을 형광 이온으로 바꿈</td>
-<td>물들지 않는 0.9 ± 0.2 µm의 층이 있고, 주변보다 단단함</td>
-</tr>
-<tr class="odd">
-<td><a href="../papers.html#p-10-1038-s41467-026-79559-6">김형준 2026(Nat. Commun.)</a></td>
-<td>73 µm의 복합체 막을 일부러 끼움</td>
-<td>복합체의 굳고 풀림만으로도 정류함</td>
-</tr>
-</tbody>
-</table>
-<p>★ 질문이 <span class="key">"이온이 얼마나 빠졌나"에서 "계면의 고분자가 무엇이 되었나"</span>로 옮겨 갔습니다. 다만 계면에 복합체가 있다는 것과 그것이 정류의 원인이라는 것은 다른 주장입니다. 이 비교는 <a href="../junctions/mechanisms.html">왜 정류하나</a>에서 이어집니다.</p>
-</section>
-<section id="recent" class="level2">
-<h2 class="anchored" data-anchor-id="recent">최근의 소자: 자극으로 바뀌는 접합 (2025–2026)</h2>
-<ul>
-<li><strong>압력</strong>: <a href="../papers.html#p-10-1126-sciadv-aea5656">문홍철 2025</a>는 두 층의 전도도를 맞추고 전도도 자체도 높게 유지하면 정류비가 커지고(23.5 ± 2.2), 누르면 역방향이 열려 정류비가 21.7에서 5.0으로 줄어드는 것을 촉각 신호로 썼습니다.</li>
-<li><strong>빛</strong>: <a href="../papers.html#p-10-1021-acsnano-5c13433">박철민 2025</a>는 MXene을 1 wt% 넣어 정류비를 9.8에서 25.4로 키우고, 근적외선으로 데워 같은 회로를 AND에서 OR로 바꿨습니다.</li>
-<li><strong>부드러움</strong>: <a href="../papers.html#p-10-1002-adfm-202503859">Xinyu Liu 2025</a>는 생체 조직만큼 무른(23 kPa 이하) 다이오드에서 정류비 46을 얻었습니다. 두 배로 늘이면 93입니다.</li>
-<li><strong>짧은 펄스</strong>: <a href="../papers.html#p-10-1021-acsnano-6c07651">Pooi See Lee 2026</a>은 10 µs, 5 mV의 펄스에도 반응하는 시냅스 소자를 만들었습니다. 정류가 10 µs 만에 바뀐다는 뜻은 아닙니다. <a href="../papers.html#p-10-1038-s41467-025-59944-3">Peiyi Wu 2025</a>는 양전하 젤과 중성 젤을 붙여, 빠른 응답과 느린 완화를 함께 기억에 썼습니다.</li>
-<li><strong>인쇄</strong>: <a href="../papers.html#p-10-1021-acsnano-6c06135">Truby 2026(인쇄)</a>는 다이오드를 3D 프린팅으로 많이 만들어 오래 써 보았습니다. ±1 V를 되풀이하자 정류비가 약 36에서 70번쯤 뒤 7로 줄었고, 원인은 잘 이해되지 않았다고 적었습니다.</li>
-</ul>
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">정리</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 23%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>시기</th>
+<th>묶음</th>
 <th>그때의 질문</th>
+<th>새로 밝힌 것</th>
 <th>다음으로 넘겨진 것</th>
 </tr>
 </thead>
@@ -505,31 +544,42 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>막</td>
 <td>두 막을 맞대면 왜 정류하나</td>
+<td>depletion layer, reverse bias의 물 분해</td>
 <td>고체 소자로 쓸 수 있나</td>
 </tr>
 <tr class="even">
-<td>하이드로젤</td>
+<td>하이드로젤의 원리</td>
 <td>젤로도 되나, 이온은 어떻게 움직이나</td>
-<td>느린 응답, 전극의 몫, 시간에 따른 이론</td>
+<td>이온이 쌓이고 빠지는 모습. 전압이 접합과 전극에 나뉜다는 이론</td>
+<td>hysteresis, 느린 응답, 전극의 몫</td>
 </tr>
 <tr class="odd">
-<td>쓰임의 확장</td>
+<td>하이드로젤의 쓰임</td>
 <td>어디에 쓸 수 있나</td>
+<td>신축, 증폭, 약물 방출, 발전, 이식형 멤리스터</td>
 <td>물의 손실, 전극의 소모, 낮은 출력</td>
 </tr>
 <tr class="even">
-<td>무용매 고분자</td>
+<td>물 없는 접합</td>
 <td>물과 전극 반응 없이도 되나</td>
-<td>낮은 전도도, 방법마다 다른 숫자</td>
+<td>충전 전류만으로 정류한다. 1 V 접착, 논리 회로, 섬유</td>
+<td>낮은 conductivity, 방법마다 다른 숫자</td>
 </tr>
 <tr class="odd">
-<td>계면의 재검토</td>
+<td>계면</td>
 <td>접합에는 실제로 무엇이 있나</td>
-<td>다른 재료에서도 그런가, 오래 써도 그런가</td>
+<td>약 0.9 µm의 PEC 층</td>
+<td>다른 재료에서도 그런가, 그것이 정류의 원인인가</td>
+</tr>
+<tr class="even">
+<td>최근의 소자</td>
+<td>자극으로 바꿀 수 있나</td>
+<td>압력·빛·펄스로 바뀌는 정류, 인쇄</td>
+<td>시간에 따른 저하, 재현성</td>
 </tr>
 </tbody>
 </table>
-<p>논문은 <strong>교수 이름과 연도</strong>로 부릅니다. 한 해에 두 편이면 학술지를 함께 적습니다. 이 페이지는 50편의 문헌을 바탕으로 정리했습니다. 전체 목록은 <a href="../papers.html">논문</a>에서 "이온 접합"을 누르면 볼 수 있습니다.</p>
+<p>논문은 <strong>교수 이름과 연도</strong>로 부릅니다. 한 해에 두 편이면 학술지를 함께 적습니다. 전체 목록은 <a href="../papers.html">논문</a>에서 "이온 접합"을 누르면 볼 수 있습니다.</p>
 
 
 </section>
@@ -957,8 +1007,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../junctions/mechanisms.html" class="pagination-link" aria-label="왜 정류하나">
-        <span class="nav-page-text">왜 정류하나</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../junctions/hydrogel.html" class="pagination-link" aria-label="흐름 · 하이드로젤 접합">
+        <span class="nav-page-text">흐름 · 하이드로젤 접합</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
